@@ -155,7 +155,10 @@ def main():
     if nolink:
         fails.append(f"references without an external link: {nolink[:10]}")
 
-    words = len(re.findall(r"[A-Za-z0-9가-힣]+", " ".join(s.text_parts)))
+    body_text = " ".join(s.text_parts)
+    words = len(re.findall(r"[A-Za-z0-9가-힣]+", body_text))
+    chars_nospace = len(re.sub(r"\s", "", body_text))   # visible characters (Korean: 자 단위)
+    hangul = len(re.findall(r"[가-힣]", body_text))
     # Length is an OUTPUT of breadth (perspectives + sources), not a capped dial.
     # FAIL only catches a truncated/broken body; there is no upper limit — a richer,
     # longer report is never penalized. Drive length via perspective/source floors.
@@ -176,6 +179,7 @@ def main():
         warns.append(f"only {len(refs)} references — thin for a deep run (target >= 60; run another fan-out)")
 
     print(f"report: {path}")
+    print(f"chars: ~{chars_nospace} visible (한글 {hangul}자) · ~{words} words(어절)")
     print(f"stats: ~{words} words · {len(refs)} references · "
           f"{len(s.cite_targets)} inline citations · {s.tables} table(s) · "
           f"{s.charts} chart(s) · "
