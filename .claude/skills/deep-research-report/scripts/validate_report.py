@@ -116,7 +116,7 @@ def main():
         print(__doc__)
         return 2
     path = args[0]
-    min_words = opts.get("min-words", 2500)
+    min_words = opts.get("min-words", 4000)
     max_words = opts.get("max-words", 12000)
 
     src = open(path, encoding="utf-8").read()
@@ -169,8 +169,8 @@ def main():
         fails.append("no comparison table found")
     if s.uncertain_callouts < 1:
         warns.append("no .callout.uncertain/.conflict — really nothing uncertain?")
-    if len(refs) < 8:
-        warns.append(f"only {len(refs)} references — thin evidence base")
+    if len(refs) < 40:
+        warns.append(f"only {len(refs)} references — thin for a deep run (target >= 60; run another fan-out)")
 
     print(f"report: {path}")
     print(f"stats: ~{words} words · {len(refs)} references · "

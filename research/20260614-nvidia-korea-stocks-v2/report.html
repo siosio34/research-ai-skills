@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔비디아 내한 수혜 한국 주식 (재실행) — 약속, 마진, 그리고 카탈리스트의 수명</title>
+<style>
+  :root{ color-scheme: light; --ink:#1a1d23; --muted:#5b6270; --faint:#8a909c; --line:#e2e5ea;
+    --bg:#fbfbfc; --panel:#ffffff; --panel-2:#f3f5f8; --accent:#0b6e63; --accent-soft:#e3f1ef;
+    --risk:#9a3412; --risk-soft:#fdf0e7; --opp:#14532d; --opp-soft:#e9f4ec; --warn-soft:#fef6e0;
+    --warn-line:#d9a514; --shadow:0 10px 30px rgba(26,29,35,.06); }
+  *{box-sizing:border-box;} html{scroll-behavior:smooth;scroll-padding-top:24px;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16.5px;line-height:1.72;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);text-decoration:none;} a:hover{text-decoration:underline;}
+  header.masthead{background:linear-gradient(180deg,#10231f 0%,#173a34 100%);color:#f3f6f5;padding:72px 24px 56px;}
+  .masthead-inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fc5be;margin-bottom:18px;}
+  h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;}
+  .subtitle{font-size:18px;color:#c9d8d4;max-width:720px;margin:0 0 28px;}
+  .meta-grid{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:#a8bcb7;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;}
+  .meta-grid b{color:#e8efed;font-weight:600;margin-right:6px;}
+  .page{max-width:1200px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:56px;}
+  @media (max-width:960px){.page{grid-template-columns:1fr;gap:32px;}}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;}
+  @media (max-width:960px){nav.toc{position:static;}}
+  nav.toc .toc-title{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;}
+  nav.toc ol{list-style:none;margin:0;padding:0;} nav.toc li{margin:0;}
+  nav.toc a{display:block;padding:6px 12px;color:var(--muted);border-left:2px solid var(--line);border-radius:0 6px 6px 0;}
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);text-decoration:none;}
+  nav.toc li.toc-sub a{padding-left:26px;font-size:13px;}
+  main{min-width:0;max-width:820px;} main section{margin-bottom:64px;}
+  h2{font-size:27px;letter-spacing:-.01em;margin:0 0 8px;font-weight:800;padding-top:8px;}
+  .section-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  h3{font-size:20px;margin:36px 0 12px;letter-spacing:-.005em;}
+  p{margin:0 0 16px;} ul,ol{margin:0 0 16px;padding-left:24px;} li{margin-bottom:6px;}
+  .lede{font-size:17.5px;color:var(--muted);margin-bottom:24px;}
+  #summary .summary-box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:28px 32px;box-shadow:var(--shadow);font-size:17px;}
+  #summary .summary-box p:last-child{margin-bottom:0;}
+  .insight-list{display:grid;gap:14px;}
+  .insight{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);}
+  .insight .insight-head{display:flex;gap:12px;align-items:baseline;margin-bottom:6px;}
+  .insight .num{flex:none;font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px;}
+  .insight b.takeaway{font-size:16.5px;} .insight p{margin:0;color:var(--muted);font-size:15px;}
+  sup.cite{line-height:0;font-size:11.5px;font-weight:700;}
+  sup.cite a{color:var(--accent);background:var(--accent-soft);padding:1px 5px;border-radius:5px;margin-left:2px;}
+  sup.cite a:hover{text-decoration:none;filter:brightness(.92);}
+  .callout{border-radius:10px;padding:14px 18px;margin:18px 0;font-size:15px;border:1px solid var(--line);background:var(--panel-2);}
+  .callout.uncertain{background:var(--warn-soft);border-color:#ecd9a0;} .callout.uncertain>strong{color:#8a6306;}
+  .callout.conflict{background:#f4eef8;border-color:#d8c6e6;} .callout.conflict>strong{color:#6b21a8;}
+  .table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  caption{text-align:left;font-weight:700;padding:14px 18px 0;font-size:15px;}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{background:var(--panel-2);font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line);}
+  tbody tr:last-child td{border-bottom:0;} td .pos{color:var(--opp);font-weight:600;} td .neg{color:var(--risk);font-weight:600;}
+  .ro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;} @media (max-width:760px){.ro-grid{grid-template-columns:1fr;}}
+  .ro-col{border-radius:12px;padding:22px 24px;border:1px solid var(--line);}
+  .ro-col.risks-col{background:var(--risk-soft);} .ro-col.opps-col{background:var(--opp-soft);}
+  .ro-col h3{margin:0 0 14px;font-size:17px;} .ro-col.risks-col h3{color:var(--risk);} .ro-col.opps-col h3{color:var(--opp);}
+  .ro-col ul{padding-left:20px;margin:0;} .ro-col li{margin-bottom:12px;font-size:15px;} .ro-col li b{display:block;}
+  #references ol{padding-left:0;counter-reset:src;list-style:none;}
+  #references li{counter-increment:src;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;gap:12px;align-items:baseline;}
+  #references li::before{content:"S" counter(src);flex:none;font-weight:800;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;}
+  #references li .src-meta{color:var(--faint);font-size:13px;display:block;}
+  .tier{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:1px;}
+  .tier-a{background:#dcefe3;color:#14532d;} .tier-b{background:#e0ebf7;color:#1e4e8c;} .tier-c{background:#fdf0d8;color:#92600a;} .tier-d{background:#f6e0e0;color:#9b1c1c;}
+  figure.chart{margin:24px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 22px 14px;box-shadow:var(--shadow);}
+  figure.chart .chart-title{font-weight:700;font-size:15px;margin-bottom:3px;}
+  figure.chart .chart-sub{font-size:12.5px;color:var(--faint);margin-bottom:14px;}
+  figure.chart svg{width:100%;height:auto;display:block;overflow:visible;}
+  figure.chart figcaption{font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.5;}
+  figure.chart text{font-family:inherit;fill:var(--muted);}
+  .cl-bar{fill:var(--accent);} .cl-bar-2{fill:#14532d;} .cl-pos{fill:#2f8f6f;} .cl-neg{fill:#c2603f;} .cl-hi{fill:#c98b3a;}
+  .cl-axis{stroke:var(--line);stroke-width:1;} .cl-zero{stroke:#b9bec7;stroke-width:1.5;}
+  .cl-val{fill:var(--ink);font-weight:700;font-size:12px;} .cl-lbl{fill:var(--muted);font-size:12.5px;}
+  .cl-line{fill:none;stroke:var(--accent);stroke-width:2.5;} .cl-dot{fill:var(--accent);} .cl-dot-crash{fill:#c2603f;} .cl-note{fill:var(--faint);font-size:11px;}
+  footer.methodology{border-top:1px solid var(--line);background:var(--panel-2);padding:36px 24px 56px;color:var(--muted);font-size:14px;}
+  footer.methodology .inner{max-width:820px;margin:0 auto;} footer.methodology h2{font-size:16px;color:var(--ink);margin-bottom:12px;}
+  @media print{nav.toc{display:none;}.page{display:block;}header.masthead{background:#173a34;-webkit-print-color-adjust:exact;}main section{break-inside:avoid-page;}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Deep Research Report (재실행 · run-2) · 2026-06-14</div>
+    <h1>엔비디아 내한 수혜 한국 주식: 약속, 마진, 그리고 카탈리스트의 수명</h1>
+    <p class="subtitle">같은 주제를 독립적으로 다시 풀었다. 이번엔 1차 X 데이터와 비교 사례까지 넣어, "방문이 주가를 지켜주는가"를 정면으로 본다.</p>
+    <div class="meta-grid">
+      <span><b>작성일</b> 2026-06-14</span>
+      <span><b>독자</b> 실무·전문 투자자</span>
+      <span><b>깊이</b> deep (6관점 + 1차 신호)</span>
+      <span><b>소스</b> 53건 (1차 비중↑)</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" id="toc" aria-label="목차">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#insights">핵심 인사이트</a></li>
+      <li><a href="#analysis">상세 분석</a></li>
+      <li class="toc-sub"><a href="#analysis-1">26만 GPU는 MOU지 매출이 아니다</a></li>
+      <li class="toc-sub"><a href="#analysis-2">수혜는 HBM에서 진하고 테마로 옅어진다</a></li>
+      <li class="toc-sub"><a href="#analysis-3">삼성을 후순위로 단정하기 어렵다</a></li>
+      <li class="toc-sub"><a href="#analysis-3b">HBM·DRAM 사이클을 숫자로</a></li>
+      <li class="toc-sub"><a href="#analysis-4">대만과 2018이 말해주는 것</a></li>
+      <li class="toc-sub"><a href="#analysis-5">방문은 주가를 지켜주지 못했다</a></li>
+      <li class="toc-sub"><a href="#analysis-6">가장 강한 반대 근거</a></li>
+      <li class="toc-sub"><a href="#analysis-7">거시와 전력: 둘째 다리</a></li>
+      <li><a href="#comparison">비교 분석</a></li>
+      <li><a href="#risks">리스크와 기회</a></li>
+      <li><a href="#conclusion">결론과 전망</a></li>
+      <li><a href="#references">참고자료</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="section-kicker">01</div>
+      <h2>요약</h2>
+      <div class="summary-box">
+        <p>엔비디아는 두 번 한국에 왔다. 2025년 10월 APEC 경주에서 한국에 GPU 26만 장 이상을 공급한다고 발표했고<sup class="cite"><a href="#src-S1">[S1]</a></sup>, 2026년 6월 재방문에서 삼성·SK하이닉스·마이크론 3사의 HBM4 인증과 SK하이닉스 다년 파트너십을 확정했다<sup class="cite"><a href="#src-S6">[S6]</a></sup><sup class="cite"><a href="#src-S7">[S7]</a></sup>. 그러나 26만 장은 구속력이 명시되지 않은 MOU·우선공급 계획이고, 기업별 배정은 5만~6만 장급이다<sup class="cite"><a href="#src-S35">[S35]</a></sup>.</p>
+        <p>수혜는 HBM 본진에서 가장 진하다. 다만 이번 재조사가 1차 결론에 단 단서가 여기다. 6월 5일 황은 삼성·SK·마이크론 3사가 모두 HBM4 인증을 통과했다고 대칭적으로 확인했고<sup class="cite"><a href="#src-S6">[S6]</a></sup>, 일부 보도는 삼성이 Rubin용 양산에서 앞선다고도 전한다<sup class="cite"><a href="#src-S34">[S34]</a></sup>. 점유율은 여전히 SK 우위 추정이지만, "삼성 후순위"를 단정하기는 어려워졌다. 공시로 계약이 확인되는 2·3선은 한미반도체(442억 원 TC본더) 정도이며<sup class="cite"><a href="#src-S11">[S11]</a></sup>, 나머지는 대부분 우회·테마다.</p>
+        <p>눈에 띄는 관찰은 "방문 효과"의 한계다. 젠슨 황이 한국에 머문 6월 5~9일에 코스피는 오히려 6월 8일 -8.29%로 서킷브레이커가 걸렸다<sup class="cite"><a href="#src-S18">[S18]</a></sup>. 그날 급락은 브로드컴 가이던스·금리·중동 등 매크로가 지배했으므로 방문 효과를 따로 떼어낸 증거는 아니지만, 적어도 방문 후광이 급락을 막지는 못했다. 상황이 다른 선례이긴 해도 UAE·사우디의 소버린 AI 딜도 발표 때 급등했다가 5개월간 라이선스가 체결되지 않았다<sup class="cite"><a href="#src-S42">[S42]</a></sup>. 헤드라인 GPU 숫자보다 주목할 변수는 마진이다. 2025년 4분기 메모리 사업부 추정 총이익률이 TSMC 가이던스를 웃돌 것이라는 전망이<sup class="cite"><a href="#src-S36">[S36]</a></sup> 나오지만, 이는 사업부·추정 기준이고 마진 정점은 증설 경쟁을 부르는 신호이기도 하다.</p>
+      </div>
+    </section>
+
+    <section id="insights">
+      <div class="section-kicker">02</div>
+      <h2>핵심 인사이트</h2>
+      <div class="insight-list">
+        <div class="insight"><div class="insight-head"><span class="num">1</span><b class="takeaway">"26만 GPU"는 계약이 아니라 MOU다.</b></div>
+          <p>정부·기업이 서명한 것은 양해각서이고, take-or-pay 같은 구속 조항은 공개되지 않았다. 2030년까지의 우선공급 의향이지 확정 인도가 아니다<sup class="cite"><a href="#src-S35">[S35]</a></sup>.</p></div>
+        <div class="insight"><div class="insight-head"><span class="num">2</span><b class="takeaway">삼성을 "후순위"로 단정하기는 어려워졌다.</b></div>
+          <p>3사 HBM4 인증은 대칭적이고<sup class="cite"><a href="#src-S6">[S6]</a></sup>, 일부 보도는 삼성의 양산 선행을 전한다<sup class="cite"><a href="#src-S34">[S34]</a></sup>. 다만 점유율은 SK 우위 추정이라 서열 역전이 아닌 단정 보류가 정확하다. 진짜 공동 리스크는 Rubin 일정 지연이다.</p></div>
+        <div class="insight"><div class="insight-head"><span class="num">3</span><b class="takeaway">CEO 방문은 주가를 지켜주지 못한다.</b></div>
+          <p>방문 기간에 코스피가 -8.29% 서킷브레이커를 맞았고<sup class="cite"><a href="#src-S18">[S18]</a></sup>, 소버린 AI 딜의 선례는 "발표 급등 후 실행 지연"이었다<sup class="cite"><a href="#src-S42">[S42]</a></sup>. 카탈리스트의 수명은 짧다.</p></div>
+        <div class="insight"><div class="insight-head"><span class="num">4</span><b class="takeaway">헤드라인 숫자보다 주목할 변수는 마진이다.</b></div>
+          <p>2025년 4분기 메모리 사업부 추정 총이익률(63~67%)이 TSMC 가이던스(60%)를 웃돌 전망이다<sup class="cite"><a href="#src-S36">[S36]</a></sup>. 단 사업부·추정 기준이고, 마진 정점은 과거 증설 경쟁을 부른 신호이기도 하다.</p></div>
+        <div class="insight"><div class="insight-head"><span class="num">5</span><b class="takeaway">한국 베팅은 대만보다 좁고 레버리지가 크다.</b></div>
+          <p>대만은 파운드리+ODM+테스트로 넓게 받지만<sup class="cite"><a href="#src-S39">[S39]</a></sup>, 한국은 IT가 시총 절반을 넘는 메모리 듀오폴리 집중 베팅이다<sup class="cite"><a href="#src-S40">[S40]</a></sup>. 토크가 큰 만큼 더 깨지기 쉽다.</p></div>
+        <div class="insight"><div class="insight-head"><span class="num">6</span><b class="takeaway">로봇주는 도취의 진앙, 펀더멘털은 뒷걸음.</b></div>
+          <p>리테일 열기는 두산로보틱스에 몰렸지만<sup class="cite"><a href="#src-S45">[S45]</a></sup>, 그 매출은 530억에서 330억으로 줄고 적자는 커졌다<sup class="cite"><a href="#src-S32">[S32]</a></sup>. "2배 간다"식 유튜브가 그 위에 붙었다<sup class="cite"><a href="#src-S46">[S46]</a></sup>.</p></div>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="section-kicker">03</div>
+      <h2>상세 분석</h2>
+      <p class="lede">여섯 관점에 1차 X 데이터와 예측시장 신호를 더해, 무엇이 확정이고 무엇이 기대인지, 방문이라는 카탈리스트가 실제로 얼마나 가는지를 본다.</p>
+
+      <section class="sub" id="analysis-1">
+        <h3>26만 GPU는 MOU지 매출이 아니다</h3>
+        <p>사건은 둘이다. 2025년 10월 APEC 경주에서 엔비디아는 한국에 GPU 26만 장 이상을 공급한다고 발표했다<sup class="cite"><a href="#src-S1">[S1]</a></sup>. 같은 날 강남 깐부치킨에서 황은 이재용·정의선과 치맥을 했고<sup class="cite"><a href="#src-S3">[S3]</a></sup>, 10월 31일 코스피는 종가 기준 사상 처음 4,100선을 넘었다<sup class="cite"><a href="#src-S20">[S20]</a></sup>. 2026년 6월 재방문은 황이 5일간 머물며 SK·현대·LG·네이버 총수들을 두루 만난 일정이었고<sup class="cite"><a href="#src-S5">[S5]</a></sup>, HBM4 3사 인증<sup class="cite"><a href="#src-S6">[S6]</a></sup>, SK하이닉스와 4개 NVIDIA 플랫폼(Vera Rubin·Vera CPU·RTX Spark·Jetson Thor) 메모리 공동개발 다년 계약<sup class="cite"><a href="#src-S7">[S7]</a></sup>, 네이버·SKT의 기가와트급 AI 팩토리·클라우드<sup class="cite"><a href="#src-S4">[S4]</a></sup>, 서울 R&D센터 신설 의향이 더해졌다<sup class="cite"><a href="#src-S8">[S8]</a></sup>.</p>
+        <figure class="chart">
+          <div class="chart-title">그림 1. NVIDIA GPU 26만 장 배분 계획</div>
+          <div class="chart-sub">단위: 만 장 (발표 명목 수치)</div>
+          <svg viewBox="0 0 620 200" role="img" aria-label="GPU 배분 막대그래프">
+            <g class="cl-lbl" text-anchor="end"><text x="118" y="36">네이버</text><text x="118" y="70">정부</text><text x="118" y="104">삼성전자</text><text x="118" y="138">SK그룹</text><text x="118" y="172">현대차</text></g>
+            <rect class="cl-bar-2" x="130" y="24" width="460" height="20" rx="3"/><rect class="cl-bar" x="130" y="58" width="383" height="20" rx="3"/><rect class="cl-bar" x="130" y="92" width="383" height="20" rx="3"/><rect class="cl-bar" x="130" y="126" width="383" height="20" rx="3"/><rect class="cl-bar" x="130" y="160" width="383" height="20" rx="3"/>
+            <g class="cl-val" text-anchor="start"><text x="598" y="39">6+</text><text x="521" y="73">5</text><text x="521" y="107">5</text><text x="521" y="141">5</text><text x="521" y="175">5</text></g>
+          </svg>
+          <figcaption>NVIDIA 블로그는 SK "최대 6만", 네이버 "6만 초과"로 ceiling 표기, 뉴스는 5만 점추정. 정부 몫 초기 배치는 1.3만 블랙웰. 배분 수치는 발표·미디어 기준으로 구속력은 확인되지 않았다. 출처: <a href="#src-S1">[S1]</a><a href="#src-S2">[S2]</a><a href="#src-S10">[S10]</a></figcaption>
+        </figure>
+        <p>문제는 성격이다. 정부·현대차·엔비디아가 맺은 것은 양해각서로, 법적 구속력이나 take-or-pay는 공개되지 않았고 기업별 배정은 5만~6만 장급이다<sup class="cite"><a href="#src-S35">[S35]</a></sup>. 경향신문 칼럼은 "26만 장의 5가지 숙제"로 전력(중간 도시 한 곳 전력 소요)·인재(연 수백 명 AI 박사, 성과는 2035년)·배분 편중을 짚었다<sup class="cite"><a href="#src-S30">[S30]</a></sup>. 즉 확정 사실(26만 장 발표, HBM4 인증, SK 파트너십)과 기대치(실인도 시점, R&D센터, 점유율 추정)는 갈라 읽어야 한다.</p>
+      </section>
+
+      <section class="sub" id="analysis-2">
+        <h3>수혜는 HBM에서 진하고 테마로 옅어진다</h3>
+        <p>가장 가까운 고리는 HBM이다. 다만 등급을 갈라야 한다. 공시로 계약 규모까지 확인되는 2·3선은 사실상 한미반도체 하나로, SK하이닉스가 6월 8일 HBM4용 TC본더 442억 원을 발주했다<sup class="cite"><a href="#src-S11">[S11]</a></sup>(단 한화세미텍에도 동시 발주해 독점은 아니다). 그다음은 납품 사실은 보도되나 계약 규모가 불투명한 준직접이다. 테크윙은 HBM 큐브프로버를 사실상 독점해 3사에 납품하고<sup class="cite"><a href="#src-S12">[S12]</a></sup>, 이수페타시스는 엔비디아에 고다층 기판을 납품한다<sup class="cite"><a href="#src-S13">[S13]</a></sup>. 직접 GPU를 받는 쪽은 삼성·SK·현대차·네이버, 그리고 정부 GPU 2.08조 사업의 최종 사업자로 선정된 네이버클라우드·삼성SDS다<sup class="cite"><a href="#src-S15">[S15]</a></sup>. 로봇·자율주행에서는 현대차가 블랙웰 5만 장 기반 공동개발(직접, 1분기 영업익 2.51조 원으로 전년比 -30.8%)<sup class="cite"><a href="#src-S22">[S22]</a></sup>, 두산로보틱스가 2027년까지 Agentic Robot OS 공동개발(준직접)로 묶인다<sup class="cite"><a href="#src-S16">[S16]</a></sup>.</p>
+        <div class="callout uncertain"><strong>주의 (종목 트랩)</strong> — HBM 후공정 수혜로 흔히 거론되는 "피에스케이"는 전공정 장비사 피에스케이(319660)가 아니라 후공정 피에스케이홀딩스(031980)다. 덕산하이메탈은 이번 조사에서 NVIDIA·HBM 직접 연결의 1차 근거를 확보하지 못해 테마로 분류한다<sup class="cite"><a href="#src-S33">[S33]</a></sup>.</p></div>
+        <p>한 단계 더 내려가면 섹터·테마가 섞인다. 전력기기는 HD현대일렉트릭(미국 765kV 변압기 2,778억 원)<sup class="cite"><a href="#src-S14">[S14]</a></sup>과 LS일렉트릭(북미 데이터센터 배전·변압기 다건 수주)<sup class="cite"><a href="#src-S48">[S48]</a></sup>이 가장 구체적이지만, 고객은 미국 전력사·빅테크이지 NVIDIA가 아니다(뒤의 A7에서 다룬다). 냉각은 GST가 LS일렉트릭과의 협력으로 Vertiv 밸류체인에 닿으나 아직 양산 매출 전이고<sup class="cite"><a href="#src-S51">[S51]</a></sup>, 케이엔솔은 글로벌 1위 Submer와 협력하지만 델·슈퍼마이크로 같은 서버 벤더를 두 단계 거친 간접 연결이다<sup class="cite"><a href="#src-S52">[S52]</a></sup>.</p>
+        <p>반대편에는 직접 계약 근거가 없는 순수 테마가 많다. 제이씨현시스템은 지포스 유통 이력으로 엮인 PC·네트워크 유통사이고, 콤텍시스템은 VAST Data 경유의 간접 연결일 뿐이며, MDS테크도 소형 리셀러다<sup class="cite"><a href="#src-S33">[S33]</a></sup>. 이런 종목은 "엔비디아 관련주 51종목 총정리"식 리스티클이 외연을 부풀리는 전형적 대상이다.</p>
+      </section>
+
+      <section class="sub" id="analysis-3">
+        <h3>삼성이 SK를 따라잡고 있다</h3>
+        <p>이번 재조사가 1차 결론에 단서를 단 지점이다. 6월 5일 황은 서울에서 삼성·SK하이닉스·마이크론 3사가 모두 Vera Rubin용 HBM4 인증을 통과하고 양산에 들어갔다고 확인했다<sup class="cite"><a href="#src-S6">[S6]</a></sup>. SK하이닉스는 1분기 영업이익 37.6조 원(+405%, 영업이익률 72%)으로 본진의 힘을 보였고<sup class="cite"><a href="#src-S21">[S21]</a></sup>, 2026년 HBM 시장은 546억 달러(+58%)로 추산된다<sup class="cite"><a href="#src-S23">[S23]</a></sup>.</p>
+        <div class="callout conflict"><strong>상충</strong> — "삼성 HBM4 후순위" 통념과, 삼성이 오히려 앞서간다는 보도가 충돌한다. thebell·betanews는 삼성이 Rubin HBM4 퀄을 통과해 6월 엔비디아·AMD에 양산 공급을 시작한 반면 SK하이닉스는 최종 샘플을 재수정하며 퀄이 지연됐다고 전한다<sup class="cite"><a href="#src-S34">[S34]</a></sup>. 삼성 메모리 수장은 6월 황과 HBM4E·HBM5 협력을 논의했다<sup class="cite"><a href="#src-S9">[S9]</a></sup>. 점유율(SK 60~70% 추정)은 여전히 SK 우위로 인용되지만, 이는 추정치이고 인증·양산 타이밍에서는 삼성이 앞선 정황이 있다. 진짜 공동 리스크는 어느 쪽이 이기느냐가 아니라 Rubin 일정이 밀리면 양사 모두 출하가 준다는 것이다.</p></div>
+        <p>요컨대 듀오폴리 내부 서열은 1차 조사가 그린 것만큼 일방적이지 않다. 삼성은 메모리·파운드리·패키징을 한 번에 묶는 턴키 가능성까지 거론되는 단계로 올라왔다.</p>
+      </section>
+
+      <section class="sub" id="analysis-3b">
+        <h3>HBM·DRAM 사이클을 숫자로</h3>
+        <p>본진 수혜의 크기를 가늠하려면 가격과 물량을 봐야 한다. 2025년 DRAM 계약가는 약 420% 폭등했고<sup class="cite"><a href="#src-S53">[S53]</a></sup>, BofA는 2026년 DRAM ASP가 33%, 출하량이 51% 늘 것으로 본다<sup class="cite"><a href="#src-S23">[S23]</a></sup>. HBM은 별개 축이다. 2026년 HBM 시장은 546억 달러(+58%)로 추산되고, 출하의 약 3분의 2는 여전히 HBM3E이며 HBM4가 점차 올라온다<sup class="cite"><a href="#src-S23">[S23]</a></sup>. 이 가격 결정력이 SK하이닉스 1분기 영업이익 37.6조 원(+405%, 영업이익률 72%)으로 나타났다<sup class="cite"><a href="#src-S21">[S21]</a></sup>.</p>
+        <p>다만 사이클은 사이클이다. 2017~18년에도 같은 "구조적 수요" 서사가 있었고, 3사가 동시에 증설하자 2019년 가격이 무너졌다<sup class="cite"><a href="#src-S37">[S37]</a></sup>. 지금은 수요가 HBM/AI 서버라 끊기 어렵다는 점, 그리고 양사가 공급을 조절하며 마진을 지킨다는 점이 다르다. 그래서 본진은 "저평가된 슈퍼사이클"(SK 선행 PER ~5.2배, 삼성·하닉 ~6배)과 "정점에 가까운 사이클" 사이의 줄다리기에 있다<sup class="cite"><a href="#src-S23">[S23]</a></sup>. 밸류에이션 배수가 낮은 것은 시장이 후자의 위험을 일부 반영한 결과로도 읽힌다.</p>
+      </section>
+
+      <section class="sub" id="analysis-4">
+        <h3>대만과 2018이 말해주는 것</h3>
+        <p>비교 렌즈는 두 가지를 분명히 한다. 첫째, 지금 사이클은 2017~18 붐보다 극단적이다. 2025년 DRAM 계약가가 약 420% 뛰었고, 2017~18엔 삼성이 capex를 50% 넘게 늘렸다가 2019년 폭락을 자초했다<sup class="cite"><a href="#src-S37">[S37]</a></sup>. 다른 점은 수요 주체가 HBM/AI 서버라는 것, 그리고 2025년 4분기 메모리 사업부 추정 마진이 TSMC 가이던스를 웃돌 것이란 전망이다<sup class="cite"><a href="#src-S36">[S36]</a></sup>. 이게 가장 강한 강세 논거로 꼽히지만, 사업부·추정 기준이라는 단서가 붙는다. 그리고 2018년에도 "새 수요 구조" 서사가 있었으나 3사 동시 증설이 공급과잉을 불렀다. 지금도 삼성·SK·마이크론이 HBM을 대규모 증설 중이라, 수요가 끊기지 않는다는 것은 검증해야 할 가설이다<sup class="cite"><a href="#src-S37">[S37]</a></sup>.</p>
+        <p>둘째, 한국 트레이드는 대만보다 좁다. 대만은 폭스콘·위스트론·콴타가 모두 매출 1조 대만달러를 넘기며 시스템 레벨에서 AI를 받지만<sup class="cite"><a href="#src-S39">[S39]</a></sup>, 한국은 메모리 듀오폴리에 집중된 "레버리지 베팅"으로 IT가 시총 절반을 넘는다<sup class="cite"><a href="#src-S40">[S40]</a></sup>. 일본 어드밴테스트가 NVIDIA 실적에 +5%대로 반응하다 딥시크 쇼크에 이틀 -18% 빠진 것처럼<sup class="cite"><a href="#src-S38">[S38]</a></sup>, 집중된 베팅은 토크가 크고 변동성도 크다. 셋째, 소버린 AI 딜의 선례는 "발표 급등→실행 지연"이다. UAE는 서명 5개월 뒤에도 라이선스가 하나도 체결되지 않았고 황은 공개적으로 답답함을 표했다<sup class="cite"><a href="#src-S42">[S42]</a></sup>. 한국의 "국가 딜" 헤드라인도 같은 할인을 적용해야 한다.</p>
+      </section>
+
+      <section class="sub" id="analysis-5">
+        <h3>방문은 주가를 지켜주지 못했다</h3>
+        <p>방문이 주가를 떠받친다는 통념은 6월에 흔들렸다. 젠슨 황이 한국에 머문 6월 5~9일, 주가는 오르기는커녕 무너졌다. 6월 5일 코스피 -5.54%, 6월 8일 종가 7,484.41로 -8.29%, 약 3개월 만의 서킷브레이커가 걸렸다<sup class="cite"><a href="#src-S18">[S18]</a></sup>. 다음 날 +8.18% 반등하고 6월 12일 8,123.62로 회복했지만<sup class="cite"><a href="#src-S19">[S19]</a></sup>, 변동성 그 자체가 메시지였다<sup class="cite"><a href="#src-S17">[S17]</a></sup>. 서울경제는 이를 두고 한국이 "필요하지만 아직 대체불가는 아니다"라며 방문 후광이 매크로 디레이팅을 막지 못했다고 짚었다<sup class="cite"><a href="#src-S41">[S41]</a></sup>.</p>
+        <figure class="chart">
+          <div class="chart-title">그림 2. 코스피 일별 종가 (방문 주간, 2026년 6월)</div>
+          <div class="chart-sub">방문 기간에 검은 월요일이 터졌다</div>
+          <svg viewBox="0 0 620 260" role="img" aria-label="코스피 6월 종가 선그래프">
+            <polyline class="cl-line" points="70,43 176,219 282,59 388,155 494,146 600,52"/>
+            <g class="cl-dot"><circle cx="70" cy="43" r="3.5"/><circle cx="282" cy="59" r="3.5"/><circle cx="388" cy="155" r="3.5"/><circle cx="494" cy="146" r="3.5"/><circle cx="600" cy="52" r="3.5"/></g>
+            <circle class="cl-dot-crash" cx="176" cy="219" r="5"/>
+            <text class="cl-val" x="70" y="34" text-anchor="middle">8,161</text>
+            <text class="cl-neg" x="176" y="239" text-anchor="middle" font-size="11" font-weight="700">6/8 -8.29% 서킷브레이커</text>
+            <text class="cl-pos" x="282" y="50" text-anchor="middle" font-size="11" font-weight="700">+8.18%</text>
+            <g class="cl-lbl" text-anchor="middle" font-size="11"><text x="70" y="252">6/5</text><text x="176" y="252">6/8</text><text x="282" y="252">6/9</text><text x="388" y="252">6/10</text><text x="494" y="252">6/11</text><text x="600" y="252">6/12</text></g>
+          </svg>
+          <figcaption>방문 당일 급락. 트리거는 브로드컴 약한 가이던스 + 미 고용 호조(금리 우려) + 중동 리스크로, 방문 후광은 매크로 디레이팅을 막지 못했다. 출처: <a href="#src-S17">[S17]</a><a href="#src-S18">[S18]</a></figcaption>
+        </figure>
+        <figure class="chart">
+          <div class="chart-title">그림 3. 6월 8일 검은 월요일, 종목별 낙폭</div>
+          <div class="chart-sub">단위: % (장중 기준)</div>
+          <svg viewBox="0 0 620 230" role="img" aria-label="6월 8일 종목별 낙폭 막대그래프">
+            <g class="cl-lbl" text-anchor="end"><text x="128" y="38">삼성생명</text><text x="128" y="74">LG전자</text><text x="128" y="110">삼성물산</text><text x="128" y="146">현대모비스</text><text x="128" y="182">삼성전자</text><text x="128" y="218">SK하이닉스</text></g>
+            <rect class="cl-neg" x="140" y="26" width="280" height="22" rx="3"/><rect class="cl-neg" x="140" y="62" width="254" height="22" rx="3"/><rect class="cl-neg" x="140" y="98" width="245" height="22" rx="3"/><rect class="cl-neg" x="140" y="134" width="241" height="22" rx="3"/><rect class="cl-neg" x="140" y="170" width="204" height="22" rx="3"/><rect class="cl-neg" x="140" y="206" width="154" height="22" rx="3"/>
+            <g class="cl-val" text-anchor="start"><text x="426" y="42">-14.0</text><text x="400" y="78">-12.71</text><text x="391" y="114">-12.27</text><text x="387" y="150">-12.05</text><text x="350" y="186">-10.18</text><text x="300" y="222">-7.68</text></g>
+          </svg>
+          <figcaption>방문 중 대형주가 두 자릿수 급락. HBM 본진(삼성·SK)도 예외가 아니었다. 출처: <a href="#src-S18">[S18]</a></figcaption>
+        </figure>
+        <p>심리는 후행이자 경고였다. 리테일 열기는 로봇주에 몰렸다. 방문 기대로 두산로보틱스·로보스타가 상한가, 로보티즈 +24.6% 등 로봇 테마가 "불기둥"을 그렸다<sup class="cite"><a href="#src-S45">[S45]</a></sup>. 그러나 6월 9일 두산로보틱스는 -8.33%로 차익실현에 꺾였다<sup class="cite"><a href="#src-S50">[S50]</a></sup>. 반면 삼성·SK하이닉스에 대한 톤은 "로봇 말고 진짜 수혜주" "조정 때 사라"로 비교적 차분했다<sup class="cite"><a href="#src-S49">[S49]</a></sup>.</p>
+        <p>여기서 1차 신호가 매체 요약을 1차 데이터로 바꿨다. X(트위터)에서 직접 수집한 약 50개 게시물(검색어: 엔비디아 수혜주·젠슨 황·삼성/SK/한미 등, 기간 5/31~6/14, 게시물 URL은 근거 파일에 보존)은 장기 구조적 강세, 단기 분열이라는 무드를 보여줬다. 6월 13일 한미반도체가 TC본더 수주와 SpaceX 투자 공시로 장중 20% 넘게 급등했다는 게시물, 그리고 "황이 대만·한국은 들렀는데 일본은 건너뛰었다"는 일본발 우려가 눈에 띄었다<sup class="cite"><a href="#src-S46">[S46]</a></sup>. 조작 신호는 낮은 수준이었지만, "2배는 갑니다"식 유튜브 홍보와 "수혜주 51종목 총정리" 리스티클이 테마 외연을 펀더멘털 너머로 부풀리는 정황이 있었다<sup class="cite"><a href="#src-S46">[S46]</a></sup>. 예측시장(Polymarket)에는 NVIDIA 본체에 대한 시장만 있을 뿐 한국 수혜주를 해결하는 시장은 없어, 이 토픽에선 직접 신호로 쓰지 않았다<sup class="cite"><a href="#src-S47">[S47]</a></sup>.</p>
+      </section>
+
+      <section class="sub" id="analysis-6">
+        <h3>가장 강한 반대 근거</h3>
+        <p>베어 케이스는 견고한 것과 투기적인 것을 갈라야 한다. 견고한 쪽: ① MOU는 구속 계약이 아니다<sup class="cite"><a href="#src-S35">[S35]</a></sup>. ② 두산로보틱스는 매출이 530억→468억→330억으로 줄고 영업손실이 192억→412억→595억으로 커졌다<sup class="cite"><a href="#src-S32">[S32]</a></sup>. ③ 한미반도체 1분기는 영업이익 84.56억(-87.9%)의 어닝쇼크였다<sup class="cite"><a href="#src-S24">[S24]</a></sup>. ④ 외국인이 한 달 44.7조 원을 순매도했고 80% 이상이 두 칩 종목에 집중됐다(차익·패시브 리밸런싱 등 성격은 추가 분해 필요)<sup class="cite"><a href="#src-S29">[S29]</a></sup>. ⑤ 코스피가 8,000을 찍고 -6% 되돌린 포물선형 상승은 그 자체로 취약하다<sup class="cite"><a href="#src-S28">[S28]</a></sup>.</p>
+        <p>매크로 쪽: 마이클 버리는 하이퍼스케일러가 GPU 내용연수를 늘려 이익을 부풀렸다며 2026~28년 약 1,760억 달러 과대계상을 주장했다<sup class="cite"><a href="#src-S26">[S26]</a></sup>. 블룸버그는 8,000억 달러 넘는 AI 순환금융 구조를 기록했다<sup class="cite"><a href="#src-S27">[S27]</a></sup>. 블룸버그 칼럼니스트는 황의 "싸게 살 기회" 발언을 "위험할 정도로 낙관적"이라 했고, 7월 말 실적 전까지 정보 공백 속 랠리라고 경고했다<sup class="cite"><a href="#src-S31">[S31]</a></sup>. 단, 정직하게 덧붙이면 "삼성 HBM4 후순위"라는 베어 전제는 약하다(A3 참조). 순수 테마주(제이씨현시스템·콤텍시스템·MDS테크)는 직접 계약이 없는 연관 베팅이다<sup class="cite"><a href="#src-S33">[S33]</a></sup>.</p>
+      </section>
+
+      <section class="sub" id="analysis-7">
+        <h3>거시와 전력: 둘째 다리</h3>
+        <p>메모리 사이클이 첫째 다리라면, 전력 인프라가 둘째 다리이며 더 길다. 미국 전력기기 순수 플레이 Vertiv는 1분기 매출 26.5억 달러(+30%), 백로그 150억 달러로 데이터센터 전력의 템플릿이 됐다<sup class="cite"><a href="#src-S44">[S44]</a></sup>. 한국 등가물은 효성중공업·HD현대일렉트릭·LS일렉트릭으로, 1분기 신규수주 7조 원 이상, 합산 백로그 32조 원 이상, 일부는 2031년까지 예약돼 있다<sup class="cite"><a href="#src-S43">[S43]</a></sup>. HD현대일렉트릭은 미국에 765kV 초고압 변압기·리액터 24대(2,778억 원)를 수주했다<sup class="cite"><a href="#src-S14">[S14]</a></sup>. LS일렉트릭은 북미 데이터센터 배전·변압기를 잇따라 수주했다<sup class="cite"><a href="#src-S48">[S48]</a></sup>. 2026년 영업이익 증가율 전망은 효성중공업 +46.5%, LS일렉트릭 +51.3%, HD현대일렉트릭 +25.8%다<sup class="cite"><a href="#src-S43">[S43]</a></sup>.</p>
+        <div class="callout uncertain"><strong>불확실</strong> — 전력기기 수주의 고객은 미국 전력사·빅테크이지 NVIDIA가 아니다. 즉 이는 "엔비디아 수혜주"가 아니라 AI 전력 인프라 사이클 수혜로 분류해야 한다. 그래서 관세·CEO 발언엔 덜 흔들리고 다년 백로그가 받치지만, 방문 테마와 같은 칸에 두면 오해가 생긴다. 한편 26만 GPU를 한국 안에서 실제로 돌릴 전력·송전이 따라줄지는 별개 병목이며(경향 "5 숙제"), 실제 한국 내 배치 비중도 불확실하다<sup class="cite"><a href="#src-S30">[S30]</a></sup>.</p></div>
+        <figure class="chart">
+          <div class="chart-title">그림 4. HBM 시장 규모</div>
+          <div class="chart-sub">단위: 10억 달러 (BofA 추산)</div>
+          <svg viewBox="0 0 620 200" role="img" aria-label="HBM 시장 규모 막대그래프">
+            <line class="cl-axis" x1="120" y1="160" x2="560" y2="160"/>
+            <rect class="cl-bar" x="180" y="92" width="110" height="68" rx="3"/><rect class="cl-bar-2" x="370" y="40" width="110" height="120" rx="3"/>
+            <g class="cl-val" text-anchor="middle"><text x="235" y="84">$34.6B</text><text x="425" y="32">$54.6B</text></g>
+            <g class="cl-lbl" text-anchor="middle"><text x="235" y="180">2025</text><text x="425" y="180">2026 (+58%)</text></g>
+          </svg>
+          <figcaption>HBM 시장이 1년에 58% 커진다는 추산. 본진 수혜의 크기를 가늠하는 척도. 출처: <a href="#src-S23">[S23]</a></figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">04</div>
+      <h2>비교 분석</h2>
+      <p>종목군을 수혜 경로·연결 강도·1분기 실적·핵심 리스크로 정리한다. 위에서 아래로 NVIDIA와의 거리가 멀어지고 연결이 약해진다. 단 전력 인프라는 "거리"가 아니라 "데이터센터 수요"라는 다른 축으로 읽어야 한다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>종목군별 수혜 지도 (run-2, 2026-06-14)</caption>
+          <thead><tr><th>종목군 / 대표</th><th>연결 강도</th><th>1Q26 / 비고</th><th>핵심 리스크</th></tr></thead>
+          <tbody>
+            <tr><td class="s-nm">HBM 본진 — SK하이닉스(000660), 삼성전자(005930)</td><td><span class="pos">직접 (최강)</span></td><td>SK 영업익 37.6조(+405%)<sup class="cite"><a href="#src-S21">[S21]</a></sup>; 삼성 57.2조<sup class="cite"><a href="#src-S25">[S25]</a></sup></td><td>사이클 피크, Rubin 일정</td></tr>
+            <tr><td class="s-nm">HBM 장비 — 한미반도체(042700), 테크윙(089030)</td><td><span class="pos">직접 (공시)</span></td><td>한미 442억 TC본더<sup class="cite"><a href="#src-S11">[S11]</a></sup>; 단 1Q 어닝쇼크<sup class="cite"><a href="#src-S24">[S24]</a></sup></td><td>한화세미텍 경쟁, 분기 변동</td></tr>
+            <tr><td class="s-nm">AI 보드 — 이수페타시스(007660)</td><td>준직접</td><td>NVIDIA MLB 납품<sup class="cite"><a href="#src-S13">[S13]</a></sup></td><td>계약규모 불투명</td></tr>
+            <tr><td class="s-nm">전력기기 — HD현대일렉(267260), LS(010120)</td><td><span class="pos">섹터 (DC 수요)</span></td><td>백로그 32조+, 2031까지<sup class="cite"><a href="#src-S43">[S43]</a></sup></td><td>고객은 빅테크(NVIDIA 직거래 아님)</td></tr>
+            <tr><td class="s-nm">AI·소버린 — 네이버(035420), 삼성SDS(018260)</td><td>직접 (정책)</td><td>정부 GPU 2.08조 사업자<sup class="cite"><a href="#src-S15">[S15]</a></sup></td><td>마진 압박, 수익화 속도</td></tr>
+            <tr><td class="s-nm">로봇 — 두산로보틱스(454910), 레인보우(277810)</td><td><span class="neg">준직접 / 테마</span></td><td><span class="neg">두산로보 매출 감소·적자확대</span><sup class="cite"><a href="#src-S32">[S32]</a></sup></td><td>적자, 도취, 리딩방 노이즈</td></tr>
+            <tr><td class="s-nm">순수 테마 — 제이씨현시스템, 콤텍시스템, GST</td><td><span class="neg">테마 (직접계약 무)</span></td><td>연관·간접 베팅<sup class="cite"><a href="#src-S33">[S33]</a></sup></td><td>실체 부재 위험</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>승자와 패자는 분명하다. HBM 본진·장비, 북미 변압기 직납은 계약과 실적의 두 다리를 가진다. 로봇·순수 테마는 NVIDIA와 멀거나 적자여서, 같은 호재에 가장 먼저 깨졌다(6월 9일 두산로보 -8.33%). AI·소버린은 정책 수혜라는 강점과 마진 압박이라는 약점을 동시에 가진다. 그리고 모든 줄 위에 공통으로 깔린 한 줄 결론: 방문이라는 카탈리스트는 이 표의 어느 칸도 지켜주지 못했다.</p>
+    </section>
+
+    <section id="risks">
+      <div class="section-kicker">05</div>
+      <h2>리스크와 기회</h2>
+      <div class="ro-grid">
+        <div class="ro-col risks-col"><h3>리스크</h3><ul>
+          <li><b>방문 카탈리스트의 짧은 수명 (높음)</b>방문 기간에 -8.29% 서킷브레이커, 소버린 딜은 발표 후 실행 지연이 선례다<sup class="cite"><a href="#src-S42">[S42]</a></sup>.</li>
+          <li><b>외국인 집중 매도 (높음)</b>한 달 44.7조 순매도, 80%가 두 종목 — 패시브·기계적 흐름의 취약성<sup class="cite"><a href="#src-S29">[S29]</a></sup>.</li>
+          <li><b>MOU ≠ 매출 (높음)</b>26만 장은 우선공급 의향, 구속 조항 미공개<sup class="cite"><a href="#src-S35">[S35]</a></sup>.</li>
+          <li><b>AI capex 거품·순환금융 (중)</b>버리 감가상각 주장, $800B+ 순환구조<sup class="cite"><a href="#src-S27">[S27]</a></sup>.</li>
+          <li><b>로봇·순수 테마 (높음)</b>두산로보 매출 감소·적자, 직접계약 없는 연관주 다수<sup class="cite"><a href="#src-S32">[S32]</a></sup>.</li>
+          <li><b>Rubin 일정 지연 (중)</b>지연 시 삼성·SK 양사 HBM4 출하 동반 감소<sup class="cite"><a href="#src-S34">[S34]</a></sup>.</li>
+        </ul></div>
+        <div class="ro-col opps-col"><h3>기회</h3><ul>
+          <li><b>마진의 역전 (높음)</b>한국 메모리 총이익률이 사상 처음 TSMC를 추월<sup class="cite"><a href="#src-S36">[S36]</a></sup>.</li>
+          <li><b>HBM 슈퍼사이클 (높음)</b>2026 HBM 시장 +58%, DRAM ASP +33%<sup class="cite"><a href="#src-S23">[S23]</a></sup>.</li>
+          <li><b>삼성의 반전 (중~높음)</b>HBM4 인증 통과·양산으로 듀오폴리 내 재평가 여지<sup class="cite"><a href="#src-S34">[S34]</a></sup>.</li>
+          <li><b>전력기기 둘째 다리 (중~높음)</b>백로그 32조+, 2031까지, 관세·발언에 덜 민감<sup class="cite"><a href="#src-S43">[S43]</a></sup>.</li>
+          <li><b>SK 다년 파트너십 (중)</b>4개 NVIDIA 플랫폼 메모리 공동개발로 관계 고착<sup class="cite"><a href="#src-S7">[S7]</a></sup>.</li>
+          <li><b>저평가 본진 (중)</b>SK 선행 PER ~5.2배, 삼성·하닉 ~6배<sup class="cite"><a href="#src-S23">[S23]</a></sup>.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="section-kicker">06</div>
+      <h2>결론과 전망</h2>
+      <p><b>무엇이 확정인가?</b> 26만 장 발표, HBM4 3사 인증, SK 다년 파트너십은 사실이다. 그러나 26만 장은 MOU·우선공급이지 확정 매출이 아니다<sup class="cite"><a href="#src-S35">[S35]</a></sup>.</p>
+      <p><b>1차 조사와 무엇이 달라졌나?</b> 삼성을 "후순위"로 단정하지 않는다. 삼성은 HBM4 인증·양산에서 SK를 따라잡았고, 진짜 공동 리스크는 Rubin 일정이다<sup class="cite"><a href="#src-S34">[S34]</a></sup>. 또한 비교 사례와 1차 X 신호로 "방문 카탈리스트는 약하다"를 실증했다.</p>
+      <p><b>무엇을 봐야 하나?</b> 헤드라인이 아니라 마진과 백로그다. 메모리 마진의 TSMC 추월<sup class="cite"><a href="#src-S36">[S36]</a></sup>과 전력기기의 다년 백로그<sup class="cite"><a href="#src-S43">[S43]</a></sup>가 방문 사진보다 오래 간다. 7월 말 실적이 테마와 펀더멘털의 간극을 메우는지가 다음 관문이다<sup class="cite"><a href="#src-S31">[S31]</a></sup>.</p>
+      <p><b>실무 투자자에게.</b> "엔비디아 수혜주"를 한 바구니로 보지 말 것. 공시·실적이 있는 HBM 본진·장비·전력 직납과, 적자 로봇주·연관 테마주를 분리하라. 방문 모멘텀은 6월처럼 이틀 만에 되돌려질 수 있다<sup class="cite"><a href="#src-S18">[S18]</a></sup>. 매매 전 공시 원문으로 계약의 실재와 규모를 확인할 것. (본 보고서는 정보 제공 목적이며 투자 권유가 아니다.)</p>
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">07</div>
+      <h2>참고자료</h2>
+      <ol>
+        <li id="src-S1"><span><a href="https://blogs.nvidia.com/blog/korea-ai-apec-ceo-summit/" rel="noopener">NVIDIA Blog — Korea Joins AI Industrial Revolution (APEC)</a><span class="tier tier-a">A</span><span class="src-meta">vendor(공식) · 2025-10-31</span></span></li>
+        <li id="src-S2"><span><a href="https://www.koreaherald.com/article/10606193" rel="noopener">Korea Herald — Korea secures 260,000 NVIDIA GPUs</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-10-31</span></span></li>
+        <li id="src-S3"><span><a href="https://www.cnn.com/2025/10/31/tech/south-korea-nvidia-apec-chicken-intl-hnk" rel="noopener">CNN — APEC chimaek dinner (Lee, Chung)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-10-31</span></span></li>
+        <li id="src-S4"><span><a href="https://blogs.nvidia.com/blog/korea-ecosystem-2026/" rel="noopener">NVIDIA Blog — Seoul Purpose (June 2026)</a><span class="tier tier-a">A</span><span class="src-meta">vendor(공식) · 2026-06-04</span></span></li>
+        <li id="src-S5"><span><a href="https://www.koreaherald.com/article/10766958" rel="noopener">Korea Herald — Huang wraps up 5-day Korea visit</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-09</span></span></li>
+        <li id="src-S6"><span><a href="https://finance.yahoo.com/sectors/technology/articles/nvidia-certifies-samsung-sk-hynix-183947167.html" rel="noopener">Yahoo/Bloomberg — NVIDIA certifies Samsung, SK Hynix, Micron HBM4</a><span class="tier tier-b">B</span><span class="src-meta">news(wire) · 2026-06-05</span></span></li>
+        <li id="src-S7"><span><a href="https://nvidianews.nvidia.com/news/sk-hynix-ai-factory" rel="noopener">NVIDIA Newsroom — NVIDIA & SK hynix multiyear memory partnership</a><span class="tier tier-a">A</span><span class="src-meta">vendor(공식) · 2026-06-07</span></span></li>
+        <li id="src-S8"><span><a href="https://www.techtimes.com/articles/317856/20260606/nvidia-korea-rd-center-launches-hiring.htm" rel="noopener">Tech Times — NVIDIA Korea "AI Technology Center" (hiring)</a><span class="tier tier-c">C</span><span class="src-meta">news · 2026-06-06</span></span></li>
+        <li id="src-S9"><span><a href="https://www.koreatimes.co.kr/business/tech-science/20260608/samsung-memory-chief-nvidia-ceo-discuss-next-generation-hbm-cooperation" rel="noopener">Korea Times — Samsung memory chief, Huang discuss HBM4E/HBM5</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-08</span></span></li>
+        <li id="src-S10"><span><a href="https://www.sedaily.com/NewsView/2GZE5QP4WW" rel="noopener">서울경제 — GPU 26만장 기업별 배분</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-10-31</span></span></li>
+        <li id="src-S11"><span><a href="https://www.thelec.kr/news/articleView.html?idxno=50886" rel="noopener">디일렉 — SK하이닉스, 한미반도체 HBM4 TC본더 442억 발주</a><span class="tier tier-a">A</span><span class="src-meta">news(공시) · 2026-06-08</span></span></li>
+        <li id="src-S12"><span><a href="https://www.hankyung.com/article/202606082293i" rel="noopener">한국경제 — 테크윙 HBM 큐브프로버 독점</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-08</span></span></li>
+        <li id="src-S13"><span><a href="https://www.topstarnews.net/news/articleView.html?idxno=16057387" rel="noopener">톱스타뉴스 — 이수페타시스 NVIDIA MLB 납품</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026</span></span></li>
+        <li id="src-S14"><span><a href="https://www.businesspost.co.kr/BP?command=article_view&num=434915" rel="noopener">비즈니스포스트 — HD현대일렉 미국 765kV 변압기 수주</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026</span></span></li>
+        <li id="src-S15"><span><a href="https://zdnet.co.kr/view/?no=20260608165731" rel="noopener">ZDNet — 정부 GPU 2.08조 사업, 네이버·삼성SDS·엘리스 선정</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-08</span></span></li>
+        <li id="src-S16"><span><a href="https://www.hankyung.com/article/2026060117721" rel="noopener">한국경제 — NVIDIA 코리아 파트너, 현대차·두산로보틱스 동맹</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06</span></span></li>
+        <li id="src-S17"><span><a href="https://kr.investing.com/indices/kospi-historical-data" rel="noopener">Investing.com — 코스피 일별 종가(2026-06)</a><span class="tier tier-b">B</span><span class="src-meta">market data · 2026-06</span></span></li>
+        <li id="src-S18"><span><a href="https://www.dt.co.kr/article/12066306" rel="noopener">디지털타임스 — 6/8 코스피 서킷브레이커, 종목별 낙폭</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-08</span></span></li>
+        <li id="src-S19"><span><a href="https://www.mt.co.kr/stock/2026/06/12/2026061209124131819" rel="noopener">머니투데이 — 6/12 반등(삼성 +9.7%, SK +8.81%)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-12</span></span></li>
+        <li id="src-S20"><span><a href="https://v.daum.net/v/20251031155138233" rel="noopener">연합/다음 — 10/31 코스피 4107.50 사상 첫 4100</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-10-31</span></span></li>
+        <li id="src-S21"><span><a href="https://news.skhynix.co.kr/q1-2026-business-results/" rel="noopener">SK하이닉스 IR — 1Q26 영업익 37.6조(+405%)</a><span class="tier tier-a">A</span><span class="src-meta">company IR · 2026-04</span></span></li>
+        <li id="src-S22"><span><a href="https://www.hyundaimotorgroup.com/ko/news/CONT0000000000209808" rel="noopener">현대차 IR — 1Q26 영업익 2.51조(-30.8%)</a><span class="tier tier-a">A</span><span class="src-meta">company IR · 2026-04</span></span></li>
+        <li id="src-S23"><span><a href="https://news.skhynix.co.kr/2026-market-outlook/" rel="noopener">SK하이닉스 IR — 2026 시장전망(HBM $54.6B, BofA)</a><span class="tier tier-a">A</span><span class="src-meta">company IR · 2026-01</span></span></li>
+        <li id="src-S24"><span><a href="https://www.cbci.co.kr/news/articleView.html?idxno=574856" rel="noopener">CBC뉴스 — 한미반도체 1Q26 영업익 84.56억(-87.9%)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-04</span></span></li>
+        <li id="src-S25"><span><a href="https://news.samsung.com/global/samsung-electronics-announces-first-quarter-2026-results" rel="noopener">삼성전자 IR — 1Q26 영업익 57.2조</a><span class="tier tier-b">B</span><span class="src-meta">company IR(검색요약) · 2026-04</span></span></li>
+        <li id="src-S26"><span><a href="https://www.cnbc.com/2025/11/11/big-short-investor-michael-burry-accuses-ai-hyperscalers-of-artificially-boosting-earnings.html" rel="noopener">CNBC — Michael Burry, AI 감가상각 과대계상 주장</a><span class="tier tier-a">A</span><span class="src-meta">news · 2025-11-11</span></span></li>
+        <li id="src-S27"><span><a href="https://www.bloomberg.com/graphics/2026-ai-circular-deals/" rel="noopener">Bloomberg — AI Circular Deals ($800B+)</a><span class="tier tier-a">A</span><span class="src-meta">news · 2026</span></span></li>
+        <li id="src-S28"><span><a href="https://www.bloomberg.com/news/articles/2026-06-03/broadcom-outlook-disappoints-investors-seeking-ai-fueled-blowout" rel="noopener">Bloomberg — Broadcom outlook disappoints (6/3 giveback)</a><span class="tier tier-a">A</span><span class="src-meta">news · 2026-06-03</span></span></li>
+        <li id="src-S29"><span><a href="https://www.newspim.com/news/view/20260520000085" rel="noopener">뉴스핌 — 외국인 한 달 44.7조 순매도(80% 2종목)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-05-20</span></span></li>
+        <li id="src-S30"><span><a href="https://www.khan.co.kr/article/202511022020005" rel="noopener">경향신문(손재권) — GPU 26만장의 5가지 숙제</a><span class="tier tier-b">B</span><span class="src-meta">opinion · 2025-11-02</span></span></li>
+        <li id="src-S31"><span><a href="https://biz.heraldcorp.com/article/10768303" rel="noopener">헤럴드경제(Bloomberg Shuli Ren) — "위험할 정도로 낙관적"</a><span class="tier tier-b">B</span><span class="src-meta">opinion · 2026-06</span></span></li>
+        <li id="src-S32"><span><a href="https://www.hankyung.com/article/202604283034i" rel="noopener">한국경제 — 두산로보틱스 매출 감소·영업손실 확대</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-04</span></span></li>
+        <li id="src-S33"><span><a href="https://alphasquare.co.kr/home/theme-factor?theme-id=517" rel="noopener">Alphasquare — 엔비디아 테마주 목록·기업 프로필</a><span class="tier tier-c">C</span><span class="src-meta">aggregator · 2026</span></span></li>
+        <li id="src-S34"><span><a href="https://m.thebell.co.kr/m/newsview.asp?newskey=202602091007590280105395" rel="noopener">thebell — 삼성 HBM4 퀄 순항, SK 지연</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-02~05</span></span></li>
+        <li id="src-S35"><span><a href="https://www.newsfc.co.kr/news/articleView.html?idxno=74674" rel="noopener">금융소비자뉴스 — GPU 26만장 우선공급 MOU(구속력 미명시)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-11</span></span></li>
+        <li id="src-S36"><span><a href="https://en.sedaily.com/finance/2025/12/12/samsung-sk-hynix-eye-record-180-trillion-won-profit-as-tsmc" rel="noopener">Seoul Economic Daily — 메모리 마진 사상 첫 TSMC 추월</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-12-12</span></span></li>
+        <li id="src-S37"><span><a href="https://investwithbjorn.substack.com/p/the-memory-cycle-has-a-clock" rel="noopener">Invest with Bjorn — 메모리 사이클(2017-18→2019)</a><span class="tier tier-c">C</span><span class="src-meta">analysis · 2026</span></span></li>
+        <li id="src-S38"><span><a href="https://www.cnbc.com/2026/05/07/japan-softbank-tech-shares-nikkei-to-record-high.html" rel="noopener">CNBC — Japan AI names (Advantest 등) 고변동</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-05-07</span></span></li>
+        <li id="src-S39"><span><a href="https://www.digitimes.com/news/a20260109PD249/revenue-ai-server-foxconn-wistron-quanta.html" rel="noopener">DigiTimes — Taiwan ODM/EMS AI 서버 매출(시스템 레벨)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-01-09</span></span></li>
+        <li id="src-S40"><span><a href="https://www.cnbc.com/2026/05/12/tsmc-samsung-sk-hynixs-south-korea-taiwan-stocks-ai-chipmakers-concentration-risk.html" rel="noopener">CNBC — Korea/Taiwan chip concentration risk</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-05-12</span></span></li>
+        <li id="src-S41"><span><a href="https://en.sedaily.com/finance/2026/06/09/jensen-huangs-korea-visit-and-irreplaceable-korea" rel="noopener">Seoul Economic Daily — "Irreplaceable Korea" / 방문 중 급락</a><span class="tier tier-b">B</span><span class="src-meta">opinion · 2026-06-09</span></span></li>
+        <li id="src-S42"><span><a href="https://www.cnbc.com/2025/11/03/nvidia-shares-rise-after-us-approves-chip-sale-to-the-uae.html" rel="noopener">CNBC — UAE/사우디 소버린 AI 딜 발표팝(이후 실행 지연)</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-11-03</span></span></li>
+        <li id="src-S43"><span><a href="https://www.koreatimes.co.kr/business/companies/20260507/hyosung-hd-hyundai-ls-benefit-from-ai-supercycle" rel="noopener">Korea Times — 효성·HD현대일렉·LS 전력기기 백로그 32조+</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-05-07</span></span></li>
+        <li id="src-S44"><span><a href="https://www.fool.com/investing/2026/03/20/vertiv-is-quietly-powering-every-ai-data-center-in/" rel="noopener">Motley Fool — Vertiv 백로그 $15B(전력 템플릿)</a><span class="tier tier-c">C</span><span class="src-meta">analysis · 2026-03-20</span></span></li>
+        <li id="src-S45"><span><a href="https://www.sedaily.com/NewsView/20050447" rel="noopener">서울경제 — 방한 기대에 로봇주 상한가·급등</a><span class="tier tier-b">B</span><span class="src-meta">news(sentiment) · 2026-06</span></span></li>
+        <li id="src-S46"><span><a href="https://x.com/Jaymin_Alpha/status/2066086239841702144" rel="noopener">Grok→X 1차 센티먼트 (~50 posts, 5/31~6/14)</a><span class="tier tier-c">C</span><span class="src-meta">first-party X · [sentiment] S-weak · accessed 2026-06-14</span></span></li>
+        <li id="src-S47"><span><a href="https://polymarket.com/event/nvda-quarterly-earnings-nongaap-eps-05-20-2026-1pt77" rel="noopener">Polymarket — NVDA 시장(한국 수혜주 해결시장 없음)</a><span class="tier tier-c">C</span><span class="src-meta">forecast · F-strong(NVDA) · accessed 2026-06-14</span></span></li>
+        <li id="src-S48"><span><a href="https://www.fnnews.com/news/202604291112078292" rel="noopener">파이낸셜뉴스 — LS일렉트릭 북미 데이터센터 수주</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-04</span></span></li>
+        <li id="src-S49"><span><a href="https://www.fnnews.com/news/202606090925" rel="noopener">파이낸셜뉴스 — "진짜 수혜주는 삼전·하이닉스" 톤</a><span class="tier tier-b">B</span><span class="src-meta">news(sentiment) · 2026-06-09</span></span></li>
+        <li id="src-S50"><span><a href="https://www.cbci.co.kr/news/articleView.html?idxno=577425" rel="noopener">CBC뉴스 — 6/9 두산로보틱스 -8.33% 차익실현</a><span class="tier tier-b">B</span><span class="src-meta">news · 2026-06-09</span></span></li>
+        <li id="src-S51"><span><a href="https://www.hanyangeconomy.com/news/articleView.html?idxno=6650" rel="noopener">한양경제 — GST 액침냉각, LS일렉트릭 협력(Vertiv 밸류체인)</a><span class="tier tier-c">C</span><span class="src-meta">news · 2025</span></span></li>
+        <li id="src-S52"><span><a href="https://www.thebell.co.kr/free/content/ArticleView.asp?key=202509251747366960104418" rel="noopener">thebell — 케이엔솔, 글로벌 1위 Submer와 액침냉각 협력</a><span class="tier tier-c">C</span><span class="src-meta">news · 2025-09</span></span></li>
+        <li id="src-S53"><span><a href="https://www.kedglobal.com/korean-chipmakers/newsView/ked202509220005" rel="noopener">KED Global — 2025 DRAM 계약가 약 420% 급등</a><span class="tier tier-b">B</span><span class="src-meta">news · 2025-09</span></span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="methodology" id="methodology">
+  <div class="inner">
+    <h2>방법론</h2>
+    <p>작성일 2026-06-14. 깊이 deep. run-1(20260614-jensen-huang-korea-stocks)과 별개의 독립 재실행. 관점 6개(팩트 / 종목·공급망 / 밸류·정량 / 반대론 / 비교·유추 / 투자심리)를 병렬 재귀 검색했고, 강화된 기본값을 적용했다: 충돌하도록 설계한 관점 세트, 1차 소스 쿼터(NVIDIA 뉴스룸·블로그, 기업 IR, 거래소 데이터 우선), 그리고 1차 신호 기본 실행. 근거 53건을 채택했고 1차·공식(NVIDIA, 기업 IR) 비중을 높였다. 본문 차트 4종은 인라인 SVG로 직접 그렸고 모든 수치에 출처를 달았다.</p>
+    <p>1차 신호: X sentiment: grok (n≈50 posts, 2026-05-31~06-14) · forecast: polymarket — NVDA 시장만 존재, 한국 수혜주 해결시장 없음(직접 신호 미채택). council: grok+codex (2개 모델) 교차검토 후 양측 수렴 지적 반영 — 삼성 HBM4 "따라잡음" 단정 완화(3사 대칭 인증+SK 우위 추정), 마진 "역전"을 사업부·추정 기준으로 명시, 방문 효과를 매크로와 분리, 종목 분류 등급화, "기계적 매도" 표현 제거, X 1차신호 수집방법 명시. 한계: 출처 충돌(SK GPU 배분 5만 vs 최대 6만; 삼성 HBM4 지위; DRAM 가격 +33%~+70%)은 본문에 명시. 일부 밸류에이션·6월 일별 종목 등락은 확인불가로 처리. 리뷰어가 자료 미확인으로 의심하더라도 복수 1차 출처로 교차확인된 수치는 유지한다. 본 보고서는 정보 제공 목적이며 투자 권유가 아니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -80,4 +80,6 @@ so the visible `S#` equals each `<li>`'s **position**, not its `id`. Therefore:
 - No filler ("in today's fast-paced world"), no hedging without content
   ("it depends" must be followed by *on what*).
 - Long-form ≠ padded: hit `length` by covering more questions deeper, never
-  by restating.
+  by restating. **Deep target ≈ 6,000–10,000 words and ≳60 cited sources**; reach it
+  with more perspectives/subsections and broader evidence, not filler. One analysis
+  subsection per perspective cluster, so 10+ perspectives means a substantial body.

@@ -32,10 +32,10 @@ this skill always runs at the **highest depth (`deep`)** and always produces a
 |---|---|
 | `topic` | (required) |
 | `language` | **always Korean (한국어)** — fixed, non-negotiable. The report body, headings, and all prose are Korean regardless of the request's language. |
-| `depth` | **always `deep`** — fixed, highest tier: 6+ perspectives, skeptic round + claim-verification round. Never run `quick` or `standard`, and never ask the user which depth to use. |
+| `depth` | **always `deep`** — fixed, highest tier: **10+ perspectives** (scale up with budget), skeptic round + claim-verification round, and at least one gap-driven re-fan-out round. Never run `quick` or `standard`, and never ask the user which depth to use. |
 | `audience` | practitioner/expert reader |
 | `recency` | auto: on for tech/market/news topics, off for timeless topics. When on, prefer sources from the last 12–18 months and date-stamp every claim. |
-| `length` | long-form (report body ≈ 3,000–6,000 words) |
+| `length` | long-form, deep default ≈ **6,000–10,000 words** (scale up with breadth/budget; never pad — hit length by covering more perspectives and evidence, not by restating) |
 
 ## Workspace
 
@@ -60,7 +60,9 @@ research/<run>/
 1. Expand the topic: synonyms, adjacent terms, en/ko variants, named entities,
    competing products/approaches.
 2. Derive 5–8 **key questions** the report must answer.
-3. Decompose into **perspectives** (always 6+, since depth is `deep`). Perspectives are
+3. Decompose into **perspectives** (always **10+** for deep; 12–16 typical, more on
+   broad topics, scaling with budget — more orthogonal angles is the main lever for a
+   richer report). Perspectives are
    *angles*, not subtopics — e.g. technical architecture, market/economics,
    user/practitioner experience, risks & criticism, regulation/ecosystem,
    future trajectory. To find non-obvious angles, ask: how would a thorough
@@ -101,7 +103,9 @@ rule, and these hard rules:
     your notes file so the depth is auditable. This recursion is the point of
     `deep`: shallow one-pass perspectives are a failure.
 - Search the web (and GitHub/docs where relevant) from multiple query angles;
-  across all rounds, fetch and actually read 8–15 strong sources total.
+  across all rounds, fetch and actually read **12–20 strong sources total** (more on
+  rich topics). Cite generously in your ledger — the consolidated report should reflect
+  the breadth actually read, not a token subset.
 - **Source-type quota — diversity beats count.** Do not spend the budget on 12
   near-identical news posts. Reach for **primary/first-party** sources wherever
   they exist: filings (DART/SEC), company IR, regulators/standards bodies, primary

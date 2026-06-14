@@ -116,5 +116,8 @@ Curation (when trimming sources):
    keep a `was: P2-3` line so notes files remain traceable.
 3. Build the conflict table at the top of `ledger.md`:
    `| question | claim A (src) | claim B (src) | resolution / unresolved |`
-4. Sanity floor: a `standard` run should consolidate ≳15 sources with ≥3
-   tier-A/B; `deep` ≳25. Below that, run another fan-out round before writing.
+4. Sanity floor (raised for richer deep runs): a `deep` run should consolidate
+   **≳60 sources** (≳80 on broad topics) with **≥10 tier-A/B**. Below that, run
+   another fan-out round before writing. Cite generously: the report's reference
+   list should mirror the breadth actually read, not a trimmed token subset. Trim
+   only true duplicates and pure-noise sources, never to hit a smaller number.

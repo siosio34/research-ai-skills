@@ -234,6 +234,29 @@
   footer .disc{font-size:13px;color:var(--ink-3);max-width:75ch;line-height:1.6}
   footer .meta{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:18px}
 
+  /* cost (length/time) */
+  .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  @media(max-width:760px){.cost-grid{grid-template-columns:1fr}}
+  .cost-col{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg-card)}
+  .cost-col.skill{border-color:var(--accent);box-shadow:0 8px 30px -16px rgba(15,107,79,.35)}
+  .cost-col h4{font-size:15px;margin-bottom:2px}
+  .cost-col .tag{font-size:11.5px;color:var(--ink-3);margin-bottom:14px}
+  .cost-col dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px}
+  .cost-col dt{color:var(--ink-3)} .cost-col dd{margin:0;text-align:right;font-weight:600;color:var(--ink)}
+  .cost-col.skill dd{color:var(--accent-ink)}
+  .ltbars{margin-top:30px;display:grid;gap:22px}
+  .ltbar h5{font-size:13px;color:var(--ink-2);margin:0 0 10px;font-weight:700}
+  .ltrow{display:grid;grid-template-columns:130px 1fr 86px;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+  .ltrow .lab{color:var(--ink-3)}
+  .ltrow .track{background:var(--slop-bg);border-radius:6px;height:18px;overflow:hidden}
+  .ltrow .fill{height:100%;border-radius:6px;background:var(--accent)}
+  .ltrow .fill.slop{background:#bdbdb6} .ltrow .fill.mid{background:#7fb8a6}
+  .ltrow .num{text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .agenttime{margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+  .agenttime .atr{display:grid;grid-template-columns:1fr auto;padding:9px 16px;border-top:1px solid var(--line)}
+  .agenttime .atr:first-child{border-top:0;background:#fbfbfa;font-weight:700}
+  .agenttime .atr span:last-child{font-family:var(--mono);color:var(--ink-2)}
+
   /* reveal */
   .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
   .rv.in{opacity:1;transform:none}
@@ -249,6 +272,7 @@
       <a href="#compare">나란히 비교</a>
       <a href="#matrix">항목별 차이</a>
       <a href="#process">추론 과정</a>
+      <a href="#cost">길이·시간</a>
       <a href="#report">핵심 종목</a>
     </div>
   </div>
@@ -270,33 +294,34 @@
   <div class="wrap">
     <div class="sec-head rv">
       <h2>왼쪽은 그냥 답, 오른쪽은 리서치 스킬.</h2>
-      <p>왼쪽 칸은 일부러 흐리게 두었습니다. 출처도 날짜 감각도 반대 근거도 없는, 모델이 "기억"으로만 답한 결과가 실제로 그렇게 보이기 때문입니다.</p>
+      <p>왼쪽은 같은 질문을 스킬 없이 도구도 출처도 없이 한 번에 답한 <strong>실제 무가공 출력</strong>입니다. 흐리게 둔 건 장식이 아니라, 검증할 수 없는 답이 실제로 그렇게 읽히기 때문입니다.</p>
     </div>
 
     <div class="compare">
       <!-- SLOP COLUMN -->
       <div class="col slop rv">
-        <span class="col-tag">스킬 없이 · 그냥 질문</span>
-        <h3>젠슨 황 방한 수혜주</h3>
-        <div class="sub">출처 0개 · 날짜 불명 · 일반론</div>
+        <span class="col-tag">스킬 없이 · 무가공 단일 응답</span>
+        <h3>엔비디아 내한 수혜 한국 주식</h3>
+        <div class="sub">도구·출처 없음 · 일반 지식 1회 응답</div>
         <div class="body">
-          <p>젠슨 황 NVIDIA CEO의 방한은 한국 반도체와 AI 산업 전반에 <strong>긍정적인 영향</strong>을 줄 것으로 기대됩니다. 대표적으로 다음과 같은 종목들이 수혜를 받을 수 있습니다.</p>
+          <p>엔비디아 CEO 젠슨 황의 방한은 한국의 반도체·AI 산업 전반에 <strong>긍정적인 영향</strong>을 줄 것으로 기대됩니다. 대표적으로 다음 종목들이 수혜를 받을 수 있습니다.</p>
           <ul class="flat-list">
-            <li>삼성전자 - 메모리 반도체 대표 기업</li>
-            <li>SK하이닉스 - HBM 관련 수혜 기대</li>
-            <li>한미반도체 - 반도체 장비주</li>
-            <li>기타 AI 및 반도체 관련주</li>
+            <li>삼성전자 · SK하이닉스 - AI GPU용 HBM 핵심 공급사</li>
+            <li>한미반도체 - HBM 장비(TC본더) 수혜주로 거론</li>
+            <li>네이버 · 카카오 - AI / 클라우드 기업</li>
+            <li>현대차 - 자율주행 협력 측면</li>
+            <li>두산로보틱스 · 레인보우로보틱스 - AI 로보틱스 테마</li>
           </ul>
-          <p style="margin-top:14px">이들 기업은 AI 반도체 수요 증가의 <strong>중장기적 수혜</strong>가 예상됩니다. 다만 투자에는 신중한 접근이 필요하며, 본 내용은 투자 권유가 아닙니다.</p>
+          <p style="margin-top:14px">이들 기업은 AI 반도체 수요 증가의 <strong>중장기적 수혜</strong>가 기대됩니다. 다만 단기 급등에 따른 변동성이 있을 수 있어 신중한 접근이 필요하며, 본 내용은 투자 권유가 아닙니다.</p>
         </div>
         <div class="annot">
-          <div class="al">이 답의 문제</div>
+          <div class="al">이 답의 한계</div>
           <ul>
             <li>어떤 방문인지(언제·무슨 발표) 특정하지 못함</li>
             <li>티커·근거·수치 없이 "기대됩니다"로 일관</li>
             <li>출처가 한 개도 없어 검증 불가</li>
             <li>반대 근거·고평가 리스크 언급 없음</li>
-            <li>이미 알려진 대형주만 나열, 진짜 수혜 체인 누락</li>
+            <li>유명 대형주만 나열, 진짜 수혜 체인(장비·소재·전력) 누락</li>
           </ul>
         </div>
       </div>
@@ -306,7 +331,8 @@
         <span class="col-tag">deep-research-report 스킬 호출</span>
         <h3>젠슨 황 방한 수혜주 — 근거 기반 리포트</h3>
         <div class="sub" id="skill-sub">관점 13개 · 소스 90건(1차·주류) · 인용 157개 · 차트 6종 · codex+grok 2회 검토 · 한국어 휴머나이즈</div>
-        <a class="report-cta" href="research/20260614-jensen-huang-korea-stocks/report.html" target="_blank" rel="noopener">전체 리포트 열기 (HTML) →</a>
+        <a class="report-cta" href="research/20260614-jensen-huang-korea-stocks/report.html" target="_blank" rel="noopener">전체 리포트 ① 상세본 (90소스·차트6) →</a>
+        <a class="report-cta" href="research/20260614-nvidia-korea-stocks-v2/report.html" target="_blank" rel="noopener" style="background:var(--accent-ink)">전체 리포트 ② 독립 재실행 (1차 X신호·비교사례) →</a>
         <div class="exec" id="skill-exec">
           젠슨 황은 두 차례 방한했습니다. <strong>2025년 10월 APEC 방한 중 서울 치맥 회동</strong>과 <strong>2026년 6월 재방한</strong>입니다. NVIDIA는 삼성·SK·현대차·네이버·정부에 <strong>GPU 26만 장 이상</strong> 공급을 발표했지만, 이는 확정 매출이 아니라 <strong>우선공급 계획</strong>입니다. 수혜는 HBM을 직접 파는 <strong>SK하이닉스·삼성전자</strong>와 HBM 장비(<strong>한미반도체</strong>)에서 가장 진하고, 전력·냉각·로봇으로 갈수록 옅어집니다. 직접 공시 계약이 확인되는 2·3선은 드뭅니다.
         </div>
@@ -534,6 +560,80 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>길이와 시간: 무엇을 치르고 무엇을 얻나.</h2>
+      <p>스킬을 쓰면 느리고 깁니다. 그게 단점이 아니라 거래입니다. 아래는 실측값입니다. 상용 deep research(ChatGPT·Gemini)의 수치는 일반적으로 알려진 범위로, 이 프로젝트에서 직접 측정한 값이 아닙니다.</p>
+    </div>
+    <div class="cost-grid rv">
+      <div class="cost-col">
+        <h4>스킬 미사용</h4>
+        <div class="tag">단일 응답, 도구 없음</div>
+        <dl>
+          <dt>분량</dt><dd>~150 단어</dd>
+          <dt>인용 출처</dt><dd>0</dd>
+          <dt>읽은 소스</dt><dd>0</dd>
+          <dt>차트</dt><dd>0</dd>
+          <dt>검증</dt><dd>없음</dd>
+          <dt>소요 시간</dt><dd>~10초</dd>
+        </dl>
+      </div>
+      <div class="cost-col skill">
+        <h4>이 스킬 (deep-research-report)</h4>
+        <div class="tag">상세본 ① / 재실행본 ②</div>
+        <dl>
+          <dt>분량</dt><dd>5,766 / 3,468 단어</dd>
+          <dt>인용 출처</dt><dd>90 / 53</dd>
+          <dt>읽은 소스</dt><dd>200+ / 100+</dd>
+          <dt>차트</dt><dd>6 / 4</dd>
+          <dt>검증</dt><dd>카운슬 2모델+원장</dd>
+          <dt>소요 시간</dt><dd>~25분</dd>
+        </dl>
+      </div>
+      <div class="cost-col">
+        <h4>상용 deep research</h4>
+        <div class="tag">ChatGPT·Gemini (일반 범위)</div>
+        <dl>
+          <dt>분량</dt><dd>5,000~10,000+ 단어</dd>
+          <dt>인용 출처</dt><dd>수십 개</dd>
+          <dt>읽은 소스</dt><dd>수십~100+</dd>
+          <dt>차트</dt><dd>드묾</dd>
+          <dt>검증</dt><dd>대체로 단일 패스</dd>
+          <dt>소요 시간</dt><dd>5~30분</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="ltbars rv">
+      <div class="ltbar">
+        <h5>분량 (단어 수)</h5>
+        <div class="ltrow"><span class="lab">스킬 미사용</span><div class="track"><div class="fill slop" style="width:2.6%"></div></div><span class="num">~150</span></div>
+        <div class="ltrow"><span class="lab">스킬 ② 재실행</span><div class="track"><div class="fill mid" style="width:60%"></div></div><span class="num">3,468</span></div>
+        <div class="ltrow"><span class="lab">스킬 ① 상세본</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">5,766</span></div>
+      </div>
+      <div class="ltbar">
+        <h5>소요 시간 (분, 대략)</h5>
+        <div class="ltrow"><span class="lab">스킬 미사용</span><div class="track"><div class="fill slop" style="width:1%"></div></div><span class="num">~0.2</span></div>
+        <div class="ltrow"><span class="lab">스킬 (이 프로젝트)</span><div class="track"><div class="fill" style="width:83%"></div></div><span class="num">~25</span></div>
+        <div class="ltrow"><span class="lab">상용 deep research</span><div class="track"><div class="fill mid" style="width:60%"></div></div><span class="num">5~30</span></div>
+      </div>
+    </div>
+
+    <div class="agenttime rv">
+      <div class="atr"><span>리서치 단계 실측 (run-2, 관점 6개 병렬)</span><span>소요</span></div>
+      <div class="atr"><span>Q3 밸류에이션·정량 (최장)</span><span>6.0분</span></div>
+      <div class="atr"><span>Q5 비교·유추</span><span>4.4분</span></div>
+      <div class="atr"><span>Q4 반대론</span><span>4.2분</span></div>
+      <div class="atr"><span>Q1 팩트 / Q2 공급망</span><span>~3.3분</span></div>
+      <div class="atr"><span>Q6 투자심리</span><span>2.8분</span></div>
+      <div class="atr"><span>병렬 실행 → 리서치 벽시계</span><span>≈ 6분</span></div>
+      <div class="atr"><span>+ 1차 신호(Grok X)·합성·작성·카운슬 2모델·검증</span><span>≈ 15~20분</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-3);margin-top:16px;max-width:70ch">정직하게: 분량만 보면 상용 deep research가 더 길 수 있습니다. 이 스킬의 차별점은 분량이 아니라 <strong>적대적 카운슬 2모델 검증, 근거 원장, 섹션 간 수치 정합성 검사, 1차 X 신호</strong>입니다. 그리고 읽은 소스(100~200+)는 인용한 소스(50~90)보다 훨씬 많습니다.</p>
   </div>
 </section>
 
