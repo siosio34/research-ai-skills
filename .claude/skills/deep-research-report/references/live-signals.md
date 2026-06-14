@@ -1,10 +1,19 @@
-# Live signals — first-party X sentiment & prediction-market forecasts
+# Live signals — first-party X signals & prediction-market forecasts
 
-Two acquisition mechanisms that feed the **sentiment** and **forecast** evidence
+Acquisition mechanisms that feed the **sentiment** and **forecast** evidence
 already defined in `references/evidence-ledger.md` (claim types `[sentiment]` /
-`[forecast]`, grades S-strong/S-weak and F-strong/F-weak). The ledger graded
-these classes from the start; this doc is how you actually *get the data* instead
-of settling for media summaries.
+`[forecast]`, grades S-strong/S-weak and F-strong/F-weak), plus first-party
+**X-data** (factual posts/events) graded on the ledger's standard A–D source
+rubric. The ledger graded the sentiment/forecast classes from the start; this doc
+is how you actually *get the data* instead of settling for media summaries.
+
+**The whole point is grok's data moat, not a second opinion.** grok is worth
+running here only for what Claude's web search *cannot reach*: what's behind X's
+wall, in real time. Do **not** use grok (or codex) as a parallel general
+researcher and do **not** treat "grok agrees with Claude" as validation — three
+LLMs share training data and the same open web, so their errors are correlated
+and consensus is false confidence. Cross-checking is the job of the adversarial
+council/skeptic passes ("refute this"), not of a consensus merge here.
 
 Both are **opt-in by topic** and additive — they supplement, never replace, the
 Claude Phase-1 subagents. Run them inline (orchestrator) or hand the command to
@@ -79,6 +88,58 @@ footer, and do not invent sentiment to fill the gap.
 Add a one-line note to the methodology footer when used:
 `X sentiment: grok (n≈… posts, <window>)` — or, on a skip,
 `X sentiment: none (grok no live access)` so a silent empty-output skip never hides.
+
+---
+
+## 1b. Grok → first-party X data beyond sentiment
+
+**Why.** Sentiment (§1) is only one thing X holds. The same native X tools can
+retrieve **factual signal Claude's web search can't reach in real time**:
+breaking announcements before press pickup, what a *specific* official / insider /
+named-expert account actually posted, niche-community signal (a small subreddit-
+equivalent on X), and live reactions to a dated event. This is *additive data*,
+not a re-run of Claude's research — it earns its place only by being behind X's
+wall.
+
+**When to run.** A topic is moving on X *right now* and the primary source is a
+post: company/exec announcements, a founder/insider thread, a domain expert's
+take, real-time event reaction (earnings call, launch, incident). Skip if the
+fact is already in normal press/docs (Claude's web search covers that better and
+with firmer provenance) or if the topic has no live X presence.
+
+**How.** Same retry guard and `< /dev/null` as §1; only the prompt changes — ask
+for *posts as evidence of facts/events*, with the account, date, and URL, not a
+mood summary:
+
+```bash
+out=research/<run>/evidence/X-data-grok-<slug>.md
+prompt="Search X (Twitter) for first-party posts about <TOPIC/\$TICKER> from <window>.
+I want FACTUAL signal, not mood. Return ONLY, as a list:
+- the post's claim/announcement in one line,
+- the account handle and whether it is official / insider / named expert / anon,
+- the exact date and the post URL.
+Prioritise posts from official or identifiable expert accounts over anon hype.
+Do NOT assert anything is confirmed true — just report who said what, when.
+If you cannot access live X data, reply exactly NO_X_ACCESS."
+# (reuse the §1 retry-up-to-3-times-then-record-skip loop verbatim, writing to $out)
+```
+
+**Logging it (laundering is the whole risk here):**
+- Tag `[x-data]`. Grade on the ledger's **A–D source rubric by the poster's
+  authority**, not by the platform: an official company / verified-exec / named-
+  expert account is mid-tier; an anon or pseudonymous account is **D (lowest)**.
+- An X post is **"account @x claimed Y on <date>"**, *corroboration-pending* — it
+  is not an established fact until an independent A/B source confirms it. Write it
+  that way in the ledger and the report. A breaking claim that only X has yet is a
+  *lead*, flagged `.uncertain`, never stated as settled.
+- Keep the URL for every post so the skeptic pass can re-check it; carry any
+  manipulation/impersonation doubt forward (fake "official" accounts are common).
+- **Do not merge grok's general knowledge.** Only posts it actually retrieved
+  (with a URL) count. A grok claim with no post behind it is the second-model
+  opinion this section explicitly refuses — drop it.
+
+Methodology footer when used: `X data: grok (k posts, <window>)` — or
+`X data: none (grok no live access)` on a skip.
 
 ---
 
