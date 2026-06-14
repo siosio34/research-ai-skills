@@ -1,0 +1,135 @@
+Reading additional input from stdin...
+OpenAI Codex v0.139.0
+--------
+workdir: /Users/heka/projects/research-ai-skills
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 019ec609-00c1-7c30-8b76-db8f3002908c
+--------
+user
+당신은 이 리서치 보고서의 외부 검증 리뷰어다. 보고서를 칭찬하지 말고 공격하라.
+다음 네 유형의 문제만 찾아라:
+1. factual — 사실관계가 틀렸거나 당신이 아는 것과 모순되는 주장
+2. overclaim — 인용 근거가 감당 못 할 정도로 강하게 쓴 주장 (단정/일반화 과잉)
+3. logic — 논리 비약, 자기모순, 인과 오류
+4. missing — 이 주제에서 빠지면 안 되는 반론·사실·맥락의 누락
+
+규칙:
+- 최대 10개, 심각한 것부터. 사소한 문체 지적 금지.
+- 각 항목: [유형/심각도(high|med|low)] "보고서 원문 인용" → 무엇이 문제인가 → 제안.
+- 확실하지 않으면 심각도를 낮추고 "요검증"이라고 표시하라.
+- 마지막에 "## 종합 판정" 2문장과 "## 반드시 고칠 것 TOP 3".
+- 한국어로 답하라.
+
+=== 보고서 본문 ===
+ 젠슨 황 방한과 한국 수혜주 — 약속과 실제의 거리 Deep Research Report · 2026-06-14 젠슨 황 방한과 한국 수혜주: 약속과 실제의 거리 26만 장이라는 'GPU 약속'이 어떤 종목에서 매출이 되고, 어디서 테마로 흩어지는가. 작성일 2026-06-14 독자 실무·전문 투자자 깊이 deep (7개 관점) 소스 46건 (1차·주류 위주) 목차 요약 핵심 인사이트 상세 분석 26만 GPU는 약속이지 매출이 아니다 수혜는 HBM에서 가장 진하다 SK가 앞서고 삼성이 쫓는다 2·3선은 실체와 라벨을 구분해야 산다 전력·냉각·로봇은 낙수의 거리만큼 옅어진다 2주 만의 도취와 투매 거시는 호재, 병목은 전기 비교 분석 리스크와 기회 결론과 전망 참고자료 01 요약 젠슨 황은 두 번 한국에 왔다. 2025년 10월 APEC 경주에서의 깐부치킨 치맥 회동 [S4] 과 2026년 6월 자발적 재방문이다. 핵심 발표는 한국에 NVIDIA GPU 26만 장 이상 을 공급한다는 것이었고 [S1] , 2026년 6월에는 삼성·SK하이닉스·마이크론 3사의 Vera Rubin용 HBM4 인증이 더해졌다 [S5] . 그러나 26만 장은 확정 매출이 아니라 2030년까지의 우선공급 약정에 가깝다 [S21] . 수혜의 농도는 경로에 따라 갈린다. 가장 진한 쪽은 HBM을 직접 파는 SK하이닉스와 삼성전자, 그리고 HBM 장비·소재(한미반도체·덕산하이메탈·피에스케이)다 [S35] . 반대로 NVIDIA와 공시된 직접 거래가 확인된 2·3선 종목은 사실상 없으며, 대부분 SK하이닉스·삼성 파운드리·브로드컴·하이퍼스케일러를 한두 단계 거친다. 가장 큰 교훈은 가격에 이미 적혀 있다. 2026년 6월 1일 코스피는 사상 최고치를 찍었다가 6월 8일 -8.29%로 양대 시장 서킷브레이커가 걸렸고 [S15] , LG전자는 고점 대비 9거래일 만에 42% 반납했다 [S43] . 메모리 본진(SK하이닉스 2026F PER 6.8배)은 저평가 논거가 우세한 반면 [S13] , 로봇·전력 테마 주변부는 적자에 세 자릿수 PER로 가장 취약하다 [S26] . 결론은 단순하다. "젠슨 황 수혜주"를 하나로 묶으면 진다. HBM 본진과 기대감 테마주를 갈라야 한다. 02 핵심 인사이트 1 "26만 GPU"는 매출 숫자가 아니라 마케팅 숫자에 가깝다. NVIDIA 공식 발표 수치이지만 [S1] 구속력 있는 구매계약이 아니라 우선공급 약정이고, 즉시 가용분은 정부 몫 1.3만 장뿐이다 [S2] . 수요와 전력이 따라오지 않으면 가치 실현 자체가 지연된다 [S20] . 2 수혜의 농도는 "NVIDIA와의 거리"에 반비례한다. HBM 직납과 HBM 장비가 가장 진하고 [S35] , 전력·냉각·로봇으로 갈수록 옅어진다. 직접 공시 계약이 확인되는 2·3선은 거의 없고 대부분 한두 단계를 우회한다 [S40] . 3 방문은 인증을 앞당기지 않는다. 삼성은 여전히 SK를 쫓는다. HBM4 인증을 받았어도 [S5] 물량·세대 경쟁에서 SK하이닉스가 앞서며, 삼성의 반전은 HBM4E 이후로 거론된다 [S25] . 밸류에이션도 SK가 삼성을 처음으로 추월했다 [S13] . 4 밸류에이션은 본진과 테마에서 정반대다. SK하이닉스·삼성·현대차·네이버는 실적 대비 저평가 논거가 살아 있는 반면 [S13] , 레인보우로보틱스(PER 1만 배대 적자)·두산에너빌리티(521배)·LG전자(80배)는 스토리가 멀티플을 떠받친다 [S26] . 5 전력이 진짜 병목이다. 칩보다 전기가 부족하다. 수도권 데이터센터 절반이 지연·취소됐고 [S34] , 5월 통과한 특별법조차 LNG 직접 구매를 제외해 전력 공급 난제를 풀지 못했다 [S33] . 26만 장을 받아도 돌릴 전기가 일정대로 따라올지는 별개다. 6 개인 쏠림은 신호가 아니라 경고였다. 외국인이 12거래일 45.9조 원을 순매도하는 동안 개인이 받아냈고 [S31] , 순매수 1위 종목이 정확히 낙폭 1위가 됐다 [S43] . "숨은 수혜주"와 리딩방 추천 급증은 테마 말기의 전형이다. 03 상세 분석 여덟 개의 핵심 질문을 일곱 개 묶음으로 나눠, 무엇이 확정이고 무엇이 기대인지, 수혜가 어디서 진하고 어디서 옅은지, 가격과 거시가 그 그림을 어떻게 바꾸는지 본다. 26만 GPU는 약속이지 매출이 아니다 사건의 골격은 분명하다. 2025년 10월 30일 NVIDIA는 한국 정부와 삼성·SK·현대차·네이버에 GPU 26만 장 이상을 공급한다고 공식 발표했고 [S1] , 같은 날 저녁 젠슨 황은 이재용·정의선과 강남 깐부치킨에서 치맥을 했다 [S4] . 배분은 정부 5만, 삼성 5만, SK 5만, 현대차 5만, 네이버 6만 장으로 보도됐다 [S3] . 2026년 6월 재방문에서는 우래옥 냉면과 PC방, KBO 시구를 곁들인 일정 [S7] 속에서 HBM4 3사 인증과 서울 R&D센터 신설이 더해졌다 [S6] . 문제는 숫자의 성격이다. 26만 장은 NVIDIA의 자기 프레이밍이며, NVIDIA 블로그 기준 정부 몫에서 즉시 배치되는 물량은 1.3만 블랙웰뿐이고 나머지는 단계적이다 [S2] . 더밀크는 한국의 현재 AI 전력 수요가 10~20MW 수준인데 26만 장을 가동하려면 2.5GW 이상이 필요하다고 지적하며 "왕복 8차로를 깔아두고 2차로 통행량"이라고 비유했다 [S20] . 더스쿠프는 이를 구속력 있는 구매가 아니라 우선공급 방침으로 보며, 최태원 회장조차 "GPU 확보가 아니라 그것으로 무엇을 할지가 문제"라고 말한 것으로 전한다 [S21] . 불확실 — 6월 방문이 '새 딜'인지에 대해 한 분석은 2025년 APEC 발표의 현장 재확인('재무대화')에 가깝고 진짜 신규는 HBM4 인증과 R&D센터뿐이라고 본다 [S12] . 단일 블로그 해석이므로 참고로만 둔다. 요컨대 확정된 사실(총 26만 장 발표, HBM4 3사 인증) [S5] 과 기대치(각사 실인도 시점, 기가와트 데이터센터, 로보택시 상용화)는 분리해서 읽어야 한다. 내러티브의 핵심 근거가 확정 매출이 아니라는 점이 이후 모든 종목 판단의 출발점이다. 수혜는 HBM에서 가장 진하다 수혜의 농도는 NVIDIA와의 거리로 결정된다. 가장 가까운 고리는 HBM이다. SK하이닉스는 HBM4용 TC본더를 한미반도체에 442억 원 규모로 발주했고 [S35] , 한미반도체는 이 열압착 본딩 장비에서 글로벌 1위다. 그 아래 소재·장비 층에 실체 있는 종목들이 있다. 덕산하이메탈은 HBM·FC-BGA용 마이크로솔더볼 세계 점유율 약 70%로 SK·삼성에 납품하며 [S36] , 피에스케이는 국내 유일의 HBM 디스컴 장비로 삼성·SK·마이크론 3사에 공급한다 [S37] . 테크윙은 HBM 다이를 검사하는 큐브프로버로 2025년 9월 삼성·SK 품질 승인을 통과해 새 검사 카테고리에 진입했다 [S38] . AI 서버 보드도 직접성이 높다. 이수페타시스는 18~40층 고다층 기판(MLB)을 구글 TPU와 800G 스위치에 양산 공급하며 NVIDIA를 포함한 매출 의존도가 40%를 넘는다 [S39] . 코리아써키트는 브로드컴 자금이 투입된 FC-BGA 라인에서 누적 912억 원을 공급하고 Vera Rubin용 SOCAMM2 기판까지 닿아, 테마를 넘어선 준직접계약으로 분류된다 [S40] . 다만 한 가지 냉정한 사실이 있다. NVIDIA와 직접 공시 계약이 확인되는 2·3선은 사실상 없다는 점이다. 가장 인접한 경로조차 SK하이닉스나 삼성 파운드리, 브로드컴, 하이퍼스케일러를 거친다. "젠슨 황 코리아 푸시"는 주가 내러티브의 동력이지 개별 계약의 근거가 아니다. SK가 앞서고 삼성이 쫓는다 HBM 듀오폴리 내부의 격차는 좁혀지지 않았다. 2026년 6월 SK하이닉스는 Vera Rubin, Vera CPU, RTX Spark, Jetson Thor 등 4개 NVIDIA 플랫폼용 메모리를 함께 개발하는 다년 파트너십을 맺었고, 젠슨 황은 "SK는 우리의 최대 메모리 파트너"라고 말했다 [S8] . SK하이닉스는 2026년 HBM·D램·낸드를 전량 완판했고 3년치 수요가 캐파를 넘는다 [S17] . 1분기 매출은 52.6조 원(영업이익률 72%)으로 [S13] , 2026년 예상 PER 6.8배가 삼성전자를 처음으로 추월했다. 상충 — 삼성·SK·마이크론 3사가 모두 HBM4 인증을 통과했다는 보도 [S5] 와, 삼성이 여전히 SK를 추격 중이며 HBM4 6세대까지 SK 우세가 이어진다는 분석 [S25] 이 공존한다. 인증 통과가 곧 동등한 물량 배정을 뜻하지는 않는다는 점에서 둘은 모순이 아니다. 삼성의 본격 반전은 HBM4E(7세대) 이후로 거론된다. 가격 맥락도 한 방향은 아니다. TrendForce는 1분기 범용 D램 계약가가 전 분기 대비 90~95% 폭등했다고 집계했지만 [S16] , HBM3E 고정가는 2026년 연간으로 하락할 수 있다는 역설도 제시한다. 이 지점은 내러티브와 일부 데이터가 어긋나는 곳이라 인용에 주의가 필요하다. 2·3선은 실체와 라벨을 구분해야 산다 2·3선에서 실체 있는 종목과 이름만 겹치는 종목을 가르는 일이 이 테마의 본질이다. 검증 가능한 연결고리를 가진 축은 앞서 본 HBM 장비·소재·보드(덕산하이메탈·피에스케이·테크윙·이수페타시스·코리아써키트)와, 북미 데이터센터에 변압기를 직납하는 전력 인프라다. 일진전기는 캐나다 데이터센터에 245kV 변압기 21대(약 1,200억 원)와 미 동부 4,318억 원 장기계약을 공시로 확인시켰다 [S41] . 반대편에는 세 가지 함정이 있다. 첫째는 비상장 함정이다. 한미반도체의 유일한 실질 경쟁자인 한화세미텍과 삼성 자회사 세메스는 비상장이라, 거래 가능한 통로는 모회사 한화비전 정도로 제한된다. 둘째는 동음이의 함정이다. 옵티시스는 AV용 광링크이지 데이터센터 광통신이 아니고, 에스티아이는 반도체 화학공급장치이지 데이터센터 냉각이 아니며, 유니셈의 칠러는 차량 반도체용이다. 셋째는 단계 희석이다. OSAT 파생주(네패스아크·하나마이크론)나 액침냉각 일부(GST·케이엔솔)는 SK나 삼성, 혹은 서버 벤더를 두세 단계 거친 기대감 위주다. 불확실 — 이 층의 근거 상당수가 개별 매체·기업 보도(중·하 신뢰도)에 의존한다 [S36] [S37] . 공시 원문으로 계약의 실재와 규모를 확인하기 전에는 "섹터 수혜"와 "직접 계약"을 동일시하지 않는 편이 안전하다. 전력·냉각·로봇은 낙수의 거리만큼 옅어진다 인접 테마는 NVIDIA 공식 블로그가 직접 호명한 경우와 그렇지 않은 경우의 차이가 크다. LG그룹은 M.A.P.(모빌리티·AI 인프라·피지컬 AI) 프레임으로 묶였고, LG AI연구원이 엑사원을 Blackwell과 NeMo, Nemotron, TensorRT-LLM으로 고도화한다는 "엑사원 온 블랙웰" 연결이 명시됐다 [S9] . 두산은 두산로보틱스가 Isaac Sim·Lab, Cosmos, Jetson Thor를 통합한 에이전틱 로봇 OS를 개발하고 두산에너빌리티가 가스터빈으로 데이터센터 전력을 대는 그림으로 호명됐다 [S10] . 현대차·기아는 DRIVE Hyperion 기반 차세대 자율주행을 확대한다 [S11] . 네이버는 GPU 6만 장과 55MW에서 시작해 2028년 200MW로 확장하는 AI 팩토리를 짓는다 [S8] . 그러나 호명됐다고 실적이 따라오는 것은 아니다. 로봇 축은 펀더멘털이 가장 취약하다. 레인보우로보틱스는 1분기 매출이 116% 늘었지만 영업손실이 이어졌고 PER 1만 배대, PBR 114배의 극단적 밸류에이션에 있으며, 두산로보틱스도 적자다 [S26] . NVIDIA 협력은 대부분 MOU와 공동개발 단계이고, 확정 매출 계약은 SK하이닉스 메모리 공동개발 정도가 사실상 유일하다. 냉각·전력 테마 역시 북미 변압기 직납처럼 공시로 확인되는 종목과, 라벨만 겹치는 종목의 거리가 멀다. 2주 만의 도취와 투매 2026년 6월의 가격 흐름은 이 테마의 성격을 압축한다. 6월 1일 코스피는 사상 최고치를 찍었고 LG전자는 +29.86% 상한가, LG그룹주가 동반 급등하며 "제2 깐부 회동" 기대가 광기로 번졌다 [S46] . 그러나 6월 8일 코스피는 -8.29%, 코스닥은 -9.08%로 양대 시장에 서킷브레이커가 걸렸다 [S15] . 방한 기간(6/1~9) 누적으로 네이버(+9.83%)와 두산로보틱스(+9.48%)는 올랐지만 LG전자(-15.36%)와 현대차(-11.62%)는 내렸다 [S14] . 밸류에이션 부담은 종목별로 갈린다. 메모리 본진은 저평가 논거가 있고(SK하이닉스 PER 6.8배) [S13] , 반대로 고PER 테마주는 이벤트 드리븐 변동성에 그대로 노출됐다 [S26] . 쏠림이 본질이었다. 삼성과 SK하이닉스가 코스피 시총의 약 절반, 2026년 상승분의 최대 70%를 차지했고 [S19] , 외국인이 12거래일간 45.9조 원을 순매도하는 동안 개인이 44.3조 원을 받아냈다 [S31] . SK하이닉스 출신 애널리스트 이주완은 "절벽 앞 가장 위험한 구간, 9월 이전 피크아웃"을 경고했다 [S18] . 심리 지표는 후행이자 경고였다. 방한 전부터 "불나방 개미"식 추격매수가 시작됐고 [S44] , 6월 8일 급등은 다음 날 급락으로 환희가 공포로 뒤집혔다 [S42] . 개인 순매수 1위 LG전자는 고점 대비 42% 빠지며 "젠슨 황 아닌 실적을 봤어야 한다"는 곡소리를 남겼다 [S43] . 블룸버그 칼럼니스트 슐리 렌은 황의 "싸게 살 기회" 발언을 "위험할 정도로 낙관적"이라고 비판했다 [S45] . 센티먼트는 사실이 아니라 분위기다. 그 분위기는 과열을 가리켰다. 거시는 호재, 병목은 전기 정책·거시 변수는 대체로 한국 메모리에 우호적이다. 미국 상무부(BIS)는 H200과 MI325X에 대한 대중 수출을 건별 심사로 전환했고 [S27] , 트럼프는 2025년 12월 H200의 중국 수출을 승인했다. H200 한 장에 HBM3E가 6개 들어가고 삼성·SK가 글로벌 HBM의 약 80%를 쥐고 있어 이는 수요 측 호재이며, 결정적으로 Blackwell과 Rubin은 수출 제외 상태라 한국 우선 배분이 유지된다 [S28] . 국내 정책도 친 NVIDIA 쪽이다. 과기정통부의 2026년 AI 예산은 5.1조 원으로 GPU 구매에 2.1조 원이 잡혔고 [S29] , 국가 AI 컴퓨팅센터는 민간 비중을 70% 이상으로 키우며 국산 AI칩 50% 의무를 폐지했다 [S30] . 반대로 가장 약한 고리는 전기다. 수도권 데이터센터 프로젝트의 절반가량이 송전망 포화와 주민 반대로 지연·취소됐고 [S34] , 5월 통과한 AI 데이터센터 특별법은 인허가를 간소화했지만 LNG 직접 구매 조항을 제외해 전력 공급이라는 핵심 난제를 풀지 못했다 [S33] . 수급 구조도 양날이다. 외국인 매도를 개인과 ETF가 받아내며 지수는 버텼지만 [S31] , 그만큼 대형주 쏠림이 심해져 외국인 흐름의 신호 가치는 약해지고 하방 변동성은 커졌다. 불확실 — 전력망 관련 수치(수도권 지연 비율 등)는 2차 분석 블로그에 기반해 신뢰도가 낮다 [S34] . 방향성(전력이 병목)은 특별법 보도로 교차 확인되지만 [S33] 구체 숫자는 확정으로 다루지 않는다. 또한 NVIDIA의 오픈AI 순환 투자 구조는 EU·미국 당국의 시선을 받고 있어, AI 수요가 꺾이면 HBM 가격과 한국 반도체 논리 전체에 충격이 온다 [S32] . 04 비교 분석 아래 표는 종목군을 수혜 경로·연결 강도·밸류에이션·6월 주가·핵심 리스크의 축으로 정리한 것이다. 한 줄로 요약하면, 위에서 아래로 내려갈수록 NVIDIA와의 거리가 멀어지고, 연결 강도가 약해지며, 밸류에이션 위험이 커진다. 종목군별 수혜 지도 (2026-06-14 기준) 종목군 대표 종목 연결 강도 밸류 / 실적 핵심 리스크 HBM 본진 SK하이닉스(000660), 삼성전자(005930) 직접 (최강) SK PER 6.8배, 2026 완판 [S13] 피크아웃 시점 논쟁, 삼성 후순위 HBM 장비·소재 한미반도체(042700), 덕산하이메탈(077360), 피에스케이(319660), 테크윙(089030) 직접 한미 PER 67~140배, 1Q 어닝쇼크 [S35] 고밸류, 분기 실적 변동 PCB·기판 이수페타시스(007660), 코리아써키트(007810) 섹터~준직접 이수 PER 54배, 의존도 40%+ [S39] 고객 집중, 고밸류 전력 인프라 일진전기(103590), 산일전기(062040), LS ELECTRIC(010120) 직접 (북미 DC 직납) 변압기 품귀, 공시 계약 확인 [S41] 고객은 전력사·빅테크(NVIDIA 직거래 아님) AI·소버린 네이버(035420), LG전자(066570) 섹터 (공식 호명) 네이버 저평가론, LG 80배 [S9] 마진 압박, 6월 급락 진앙 냉각 GST(083450), 케이엔솔(053080) 테마 (2~3단계) 매출 본격화 26~27년 직접 계약 미확인 로봇·자율주행 레인보우로보틱스(277810), 두산로보틱스(454910) 테마 (우회·적자) 적자, PER 1만 배대 [S26] 적자 + 고밸류 + 테마 의존 승자와 패자가 갈리는 지점은 분명하다. "직접" 줄에 있는 HBM 본진과 장비, 북미 변압기 직납 종목은 계약과 실적이라는 두 다리를 가진다. 반면 "테마" 줄의 냉각·로봇은 NVIDIA와의 거리가 멀고 적자이거나 고밸류여서, 같은 호재에도 가장 먼저 그리고 가장 깊게 빠졌다. AI·소버린은 그 중간으로, 공식 호명이라는 강점과 마진 압박·고밸류라는 약점을 동시에 가진다. 05 리스크와 기회 리스크 이미 반납이 실측됐다 (높음) LG전자는 고점 대비 9거래일 만에 42% 빠졌고 개인 순매수 상위가 곧 낙폭 상위였다 [S43] . AI 칩 수요 둔화 신호 (중~높음) 브로드컴 가이던스 미스로 AI 칩주가 -12~14% 빠지며 둔화 우려가 메모리로 전이됐다 [S22] . 거품 경고의 수렴 (중, 타이밍 불확실) 마이클 버리의 NVIDIA 풋과 감가상각 과소계상 주장 [S23] , 하사비스의 밸류 과열 경고가 겹친다 [S24] . 순환금융 균열 (중) NVIDIA의 오픈AI $1,000억 투자가 반독점·순환지출 논란에 놓였고, 수요 반전 시 HBM 가격에 직격한다 [S32] . 전력 병목 (높음) 특별법도 LNG 직접 구매를 제외해 GPU를 받아도 돌릴 전기가 일정대로 따라오지 않을 수 있다 [S33] . 테마주 옥석 미구분 (높음) 액침냉각·OSAT 파생·로봇 적자주는 직접 계약 근거가 희박한 기대감 종목이다 [S26] . 기회 HBM 슈퍼사이클 (높음) SK하이닉스가 2026년 물량을 전량 완판했고 D램 계약가가 분기 90%대 급등했다 [S16] . 수출통제가 오히려 호재 (중~높음) H200 대중 수출 재개는 HBM 수요를 늘리고, Blackwell 제외는 한국 우선 배분을 지킨다 [S28] . 저평가 본진 (중~높음) SK·삼성 선행 PER이 TSMC 대비 낮아 "아직 멀었다"는 저평가론이 살아 있다 [S13] . 북미 전력 직납 (중) 일진·산일·LS의 변압기 직납은 NVIDIA 의존이 아닌 데이터센터 자체 수요로 공시 계약이 확인된다 [S41] . 정책 자금 (중) 2.1조 원 GPU 예산과 국산칩 의무 폐지가 도입 속도를 높인다 [S29] . 국내 수급 버팀목 (중) ETF·연기금·개인이 외국인 매도를 흡수해 지수 하방을 일부 떠받친다 [S31] . 06 결론과 전망 무엇이 확정인가? 총 26만 장 발표와 HBM4 3사 인증은 사실이지만, 26만 장은 우선공급 약정이지 확정 매출이 아니다 [S21] . 각사 실인도 시점과 기가와트 데이터센터, 로보택시는 모두 기대치다. 어디를 봐야 하나? 수혜는 HBM 본진에서 가장 진하고 테마로 갈수록 옅어진다. SK하이닉스가 삼성을 앞서며 [S8] , 장비·소재(한미·덕산하이메탈·피에스케이)와 북미 변압기 직납(일진·산일)이 그다음이다. 냉각·로봇·OSAT 파생은 직접 계약이 거의 없는 기대감 영역이다 [S26] . 무엇을 지켜봐야 하나? 세 가지다. 첫째, HBM3E 고정가 방향(인상 대 연간 하락)의 충돌이 어느 쪽으로 풀리는지. 둘째, 7월 말 실적 시즌이 테마와 펀더멘털의 간극을 메우는지 [S45] . 셋째, 전력망과 특별법이 실제 가동을 일정대로 받쳐주는지 [S33] . 무엇이 결론을 뒤집나? AI 자본지출 사이클이 꺾이는 신호(브로드컴식 가이던스 미스의 확산 [S22] , NVIDIA 순환금융의 균열 [S32] )가 메모리 가격으로 전이되면, 저평가 논거 자체가 무너진다. 실무 투자자에게. "젠슨 황 수혜주"를 한 바구니로 보지 말 것. 계약과 실적이 확인되는 HBM 본진·장비·전력 직납과, 이름만 겹치거나 두세 단계를 우회하는 적자 테마주를 분리해서 다뤄야 한다. 이벤트 드리븐 급등은 6월처럼 이틀 만에 되돌려질 수 있다 [S15] . 매매 전 공시 원문으로 계약의 실재와 규모를 확인하는 절차가 이 테마에서는 특히 중요하다. (본 보고서는 정보 제공 목적이며 투자 권유가 아니다.) 07 참고자료 NVIDIA Newsroom — South Korea AI Infrastructure A vendor(공식) · 2025-10-30 · accessed 2026-06-14 NVIDIA Blog — Korea Joins AI Industrial Revolution (APEC) A vendor(공식) · 2025-10-31 · accessed 2026-06-14 Korea Herald — Korea secures 260,000 Nvidia GPUs B news · 2025-10-31 · accessed 2026-06-14 CNN — South Korea, Nvidia and the APEC chicken dinner B news · 2025-10-31 · accessed 2026-06-14 Yahoo Finance(Reuters) — Nvidia certifies Samsung, SK hynix HBM4 B news(wire) · 2026-06-05 · accessed 2026-06-14 Digitimes — Seoul barbecue, R&D center, 4 products B news(전문) · 2026-06-06 · accessed 2026-06-14 News1 — 젠슨 황 6월 방한 일정 종합 B news · 2026-06-08 · accessed 2026-06-14 Korea JoongAng Daily — Nvidia deepens Korea AI push (SK, Naver) B news · 2026-06 · accessed 2026-06-14 NVIDIA Blog — NVIDIA and LG Group AI Factory A vendor(공식) · 2026-06-07 · accessed 2026-06-14 NVIDIA Blog Korea — 두산그룹 피지컬 AI 협력 A vendor(공식) · 2026-06-09 · accessed 2026-06-14 NVIDIA Blog Korea — 현대차·기아 자율주행 (DRIVE Hyperion) A vendor(공식) · 2026-03-17 · accessed 2026-06-14 photoncap — Nvidia did not come to Korea to sell C blog(해석) · 2026-06 · accessed 2026-06-14 SK하이닉스 뉴스룸 — 2026년 1분기 경영실적 B vendor · 2026-04 · accessed 2026-06-14 파이낸셜뉴스 — 방한 기간 수혜주 등락 결산 B news · 2026-06-09 · accessed 2026-06-14 이투데이 — 6/8 검은 월요일, 양대 서킷브레이커 B news · 2026-06-08 · accessed 2026-06-14 TrendForce — 1Q26 DRAM 계약가 전망 B data/news · 2026-01-05 · accessed 2026-06-14 Notebookcheck — SK hynix sold out through 2026 B news · 2026 · accessed 2026-06-14 이데일리 — 이주완 "9월 이전 피크아웃" 경고 B news · 2026-05-26 · accessed 2026-06-14 CNBC — Korea/Taiwan chip concentration risk B news · 2026-05-12 · accessed 2026-06-14 더밀크 — 26만 GPU와 전력 수요 분석 B news(분석) · 2026 · accessed 2026-06-14 더스쿠프 — 26만 GPU의 성격과 활용 과제 B news · 2026 · accessed 2026-06-14 Bloomberg — Broadcom outlook disappoints B news · 2026-06-03 · accessed 2026-06-14 CNBC — Michael Burry's next big short (AI bubble) B news · 2025-11-25 · accessed 2026-06-14 New Atlas — DeepMind's Hassabis on AI bubble B news · 2026 · accessed 2026-06-14 딜사이트 — 삼성 HBM4, SK 추격 구도 B news · 2026 · accessed 2026-06-14 FnGuide — 레인보우/두산로보틱스 밸류·실적 B data · 2026 · accessed 2026-06-14 US BIS — 대중 반도체 수출 라이선스 심사 개정 A regulator · 2026-01 · accessed 2026-06-14 Korea Herald — Trump OKs Nvidia H200 to China B news · 2025-12 · accessed 2026-06-14 한국일보 — 과기정통부 2026 AI 예산·GPU 확충 B news · 2025-09-01 · accessed 2026-06-14 ZDNet Korea — 2조 'AI 고속도로', 국산칩 의무 폐지 B news(전문) · 2026-03-12 · accessed 2026-06-14 Seoul Economic Daily — KOSPI defies foreign selling B news · 2026-05-23 · accessed 2026-06-14 Tom's Hardware — NVIDIA $100B OpenAI 반독점 우려 B news · 2025-09-23 · accessed 2026-06-14 Winbuzzer/UPI — AI 데이터센터 특별법 통과 (LNG 제외) B news · 2026-05-11 · accessed 2026-06-14 Seoulz — Korea Data Center Power: the grid crisis C blog(분석) · 2026 · accessed 2026-06-14 TrendForce — SK hynix 442억 TC본더 한미 발주 B news · 2026-06-09 · accessed 2026-06-14 핀포인트뉴스 — 덕산하이메탈 마이크로솔더볼 C news · 2026 · accessed 2026-06-14 그린포스트 — 피에스케이 HBM 디스컴 장비 C news · 2026 · accessed 2026-06-14 디일렉 — 테크윙 큐브프로버 HBM 다이검사 B news(전문) · 2025-09 · accessed 2026-06-14 한국투자증권 — 이수페타시스 리포트 B vendor(브로커) · 2026-03 · accessed 2026-06-14 뉴스핌 — 코리아써키트 FC-BGA·SOCAMM2 기판 B news · 2025-12-05 · accessed 2026-06-14 아주경제 — 일진전기 캐나다 데이터센터 변압기 계약 B news · 2026-04-06 · accessed 2026-06-14 네이트/뉴스 — 하루 천당 하루 지옥, 수혜주 급락 B news(sentiment) · 2026-06-09 · accessed 2026-06-14 파이낸셜뉴스 — 깐부주 반토막, 개인 곡소리 B news(sentiment) · 2026-06-12 · accessed 2026-06-14 머니투데이 — 불나방 개미, 하루 만에 -14% B news(sentiment) · 2026-06-04 · accessed 2026-06-14 경향(Bloomberg, Shuli Ren) — "위험할 정도로 낙관적" B opinion · 2026-06-09 · accessed 2026-06-14 뉴스1 — 6/1 LG전자 상한가, 그룹주 동반 급등 B news(sentiment) · 2026-06-01 · accessed 2026-06-14 방법론 작성일 2026-06-14. 깊이 deep. 관점 7개(이벤트·팩트 / 반도체 공급망 / 밸류에이션·주가 / 스켑틱 / AI·소버린·로보틱스 / 정책·거시 / 투자심리)를 병렬 재귀 검색(breadth→depth)으로 수행하고, 스켑틱 패스로 반대 근거를 별도 공략했다. 소비한 소스 200건+ 중 근거 원장에 46건을 채택했으며 1차·공식(NVIDIA 뉴스룸·블로그, 미 BIS) 5건, 주류·자기보고 B 35건, 보강 C 6건이다. 최신성 창은 2025년 10월~2026년 6월이며 모든 주장에 날짜를 명기했다. 한계: GPU 26만 장 배분과 일부 주가 등락 수치는 출처 간 충돌이 있어 NVIDIA 공식을 기준으로 삼고 충돌을 본문에 명시했다. HBM3E 고정가 방향, 전력망 세부 수치, APEC 시점 일별 등락은 불확실로 처리했다. council: codex+grok 교차검토 예정 · 한국어 humanize 패스 적용. 본 보고서는 정보 제공 목적이며 투자 권유가 아니다. 
+deprecated: `[features].collab` is deprecated. Use `[features].multi_agent` instead.
+Enable it with `--enable multi_agent` or `[features].multi_agent` in config.toml. See https://developers.openai.com/codex/config-basic#feature-flags for details.
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+codex
+요청 의도는 보고서 검증 리뷰입니다. 최신·투자 관련 사실관계가 핵심이라 주요 주장부터 외부 출처로 확인한 뒤, 심각한 오류와 누락만 추려서 답하겠습니다.
+web search: 
+web search: Jensen Huang Korea June 2026 visit HBM4 certification Vera Rubin Samsung SK hynix Micron
+web search: 
+web search: site:nvidia.com South Korea 260,000 GPUs AI infrastructure October 2025 Nvidia
+web search: 
+web search: "260,000" "Nvidia" "South Korea" "GPUs"
+web search: 
+web search: "Jensen Huang" "June" "2026" "Korea" "R&D center"
+web search: 
+web search: "HBM4" "Vera Rubin" "SK hynix" "Samsung" "Micron"
+web search: 
+web search: "June 8 2026" "Kospi" "8.29" "circuit breaker"
+web search: 
+web search: "Kospi" "fell over 8%" "June" "2026" "Nvidia"
+web search: 
+web search: "6/8" "검은 월요일" "코스피" "서킷브레이커"
+web search: 
+web search: finance: ^KS11
+web search: 
+web search: site:nvidia.com/en-us "LG Group" "Blackwell" "EXAONE" "June" "2026"
+web search: 
+web search: https://www.wsj.com/business/nvidia-strikes-ai-infrastructure-deals-with-south-korean-tech-firms-36117f39
+web search: 
+web search: https://www.tomshardware.com/pc-components/dram/nvidia-and-sk-hynix-ink-multi-year-memory-co-development-and-supply-agreement-seeks-to-address-extended-development-cycles
+web search: 
+web search: nvidianews.nvidia.com "260,000" "Korea"
+web search: 
+web search: "13,000" "Blackwell" "Korea" "Nvidia" "government"
+web search: 
+web search: "Korea Joins AI Industrial Revolution"
+web search: 
+web search: https://apnews.com/article/ab6b67c6546223c67735693e684b0a17
+web search: 
+web search: "KOSPI" "record high" "June 1 2026"
+web search: 
+web search: "45.9조" "외국인" "12거래일"
+web search: 
+web search: "12 consecutive sessions" "foreign investors" "South Korea" "45.9"
+web search: 
+web search: SK hynix Q1 2026 revenue operating margin 52.6 trillion 72%
+web search: 
+web search: "SK Hynix" "surpassed Samsung" market capitalization 2026
+web search: 
+web search: South Korea 2026 AI budget 10.1 trillion won GPU 2.1 trillion
+web search: 
+web search: Trump approved Nvidia H200 China exports December 2025
+web search: 
+web search: Nvidia Blackwell B200 GPU power consumption watts
+web search: 
+web search: site:nvidia.com "GB200 NVL72" "120kW"
+web search: 
+web search: "DGX B200" "system power" "14.3kW"
+web search: 
+web search: https://www.tomshardware.com/pc-components/cpus/nvidia-offers-china-early-access-to-vera-cpus-as-h200-sales-stay-frozen
+web search: 
+web search: https://nvidianews.nvidia.com/news/sk-hynix-ai-factory/?linkId=100000425440128&ncid=so-twit-711522
+web search: 
+web search: https://nvidianews.nvidia.com/news/sk-hynix-ai-factory/?linkId=100000425440128&ncid=so-twit-711522
+codex
+1. [overclaim/high] “26만 장은 확정 매출이 아니라 2030년까지의 우선공급 약정에 가깝다”, “마케팅 숫자에 가깝다” → 공개 보도와 NVIDIA/기업 발표는 “약 26만 GPU 공급/배치”와 각 5만 장 배분을 말하지만, 계약서의 구속력·매출인식·2030년 조건은 공개 근거가 약하다. AP도 정부·삼성·SK·현대차 각 5만 장, 네이버 6만 장 구조를 보도했다. ([apnews.com](https://apnews.com/article/ab6b67c6546223c67735693e684b0a17)) → 제안: “공급 계획은 발표됐으나 납기·구속력·매출인식 조건은 비공개”로 낮춰 써라.
+
+2. [missing/high] “네이버는 GPU 6만 장과 55MW에서 시작해…” → 2026년 6월 공식 발표의 큰 축인 SK텔레콤의 “기가와트급 AI Cloud, 첫 AI factory 2027년 가동 계획”이 수혜 지도에서 빠졌다. NVIDIA 공식 뉴스룸 기준 SKT는 네이버 못지않은 핵심 인프라 발표다. ([nvidianews.nvidia.com](https://nvidianews.nvidia.com/news/sk-telecom-ai-infrastructure)) → 제안: SKT/SK그룹 AI 클라우드, 통신사·데이터센터·전력 조달 경로를 별도 섹션으로 넣어라.
+
+3. [factual/high/요검증] “26만 장을 가동하려면 2.5GW 이상이 필요” → 숫자가 과대 추정일 가능성이 크다. Blackwell Ultra GPU 전력 1.4kW를 적용하면 GPU 단품 기준 26만 장은 약 364MW이고, 랙·CPU·냉각·PUE를 얹어도 2.5GW는 매우 공격적인 가정이다. ([pcgamer.com](https://www.pcgamer.com/hardware/racks-packing-nvidias-newst-and-shiniest-ai-supercomputer-blackwell-ultra-cards-have-just-been-deployed-by-coreweave/?utm_source=openai)) → 제안: GPU당 전력, 랙 구성, PUE, 평균 이용률을 명시한 범위 추정으로 바꿔라.
+
+4. [logic/high] “H200 대중 수출 재개는 HBM 수요를 늘리고, Blackwell 제외는 한국 우선 배분을 지킨다” → 미국 승인만으로 실제 중국 매출·HBM 수요가 발생한다는 비약이다. 2026년 6월 보도는 H200 중국 출하가 중국 측 승인 문제로 여전히 동결됐다고 전한다. ([tomshardware.com](https://www.tomshardware.com/pc-components/cpus/nvidia-offers-china-early-access-to-vera-cpus-as-h200-sales-stay-frozen)) → 제안: “미국 승인”과 “중국 내 실제 출하/수요”를 분리하고, 베이징 승인 리스크를 핵심 변수로 넣어라.
+
+5. [logic/high] “HBM 슈퍼사이클… D램 계약가가 분기 90%대 급등했다”와 “HBM3E 고정가는 2026년 연간으로 하락할 수 있다” → 범용 D램 가격 급등을 HBM 투자 논거로 쓰면서, 같은 보고서 안에서 HBM 가격 하락 가능성을 인정한다. 제품군·계약 구조가 다른 데이터를 같은 결론에 섞었다. → 제안: 범용 DRAM, HBM3E, HBM4, NAND를 분리해 가격·물량·마진 민감도를 따로 제시하라.
+
+6. [overclaim/med] “수혜의 농도는 ‘NVIDIA와의 거리’에 반비례한다” → 너무 단선적이다. 실제 수혜는 거리뿐 아니라 ASP, 장기계약 가격, capa 잠식, 고객 집중, capex 회수, 원가·수율이 좌우한다. → 제안: ‘NVIDIA 거리’는 보조 지표로 낮추고, 매출 가시성·마진 레버리지·투자 부담을 함께 점수화하라.
+
+7. [logic/med] “전력 인프라… 직접(북미 DC 직납)” → NVIDIA 수혜 논리와 데이터센터 일반 수요 논리를 섞었다. 일진전기류 변압기 계약은 AI 데이터센터 수요에는 노출되지만 NVIDIA 방한·GPU 배분과 직접 연결된 계약은 아니다. → 제안: “NVIDIA 직접 수혜”와 “AI 데이터센터 사이클 수혜”를 다른 표로 분리하라.
+
+8. [overclaim/med] “방문은 인증을 앞당기지 않는다” → 반증 불가능한 단정이다. HBM4 인증 발표가 방문/행사 타이밍과 무관하다는 근거가 제시되지 않았다. → 제안: “방문이 인증의 원인인지 확인할 수 없고, 인증이 곧 동등한 물량 배정을 뜻하지 않는다”로 고쳐라.
+
+9. [factual/med/요검증] “외국인이 12거래일간 45.9조 원을 순매도하는 동안 개인이 44.3조 원을 받아냈다” → 규모가 비정상적으로 커서 단위 오류 가능성이 있다. 조 원 단위라면 한국 증시에서 12거래일 누적 외국인 순매도로는 매우 큰 수치이며, KOSPI/KOSDAQ/ETF/선물 포함 여부도 불명확하다. → 제안: KRX 원자료로 기간·시장·상품 범위와 단위를 재검산하라.
+
+10. [factual/low] “2025년 10월 APEC 경주에서의 깐부치킨 치맥 회동” → 치맥 회동은 APEC 개최지 경주가 아니라 서울 강남권 식당 이벤트로 보도됐다. AP는 황이 한국 도착 후 서울 남부 식당에서 이재용·정의선과 치맥을 했다고 썼다. ([apnews.com](https://apnews.com/article/ab6b67c6546223c67735693e684b0a17)) → 제안: “APEC 방한 기간 중 서울 치맥 회동”으로 고쳐라.
+
+## 종합 판정
+보고서는 큰 방향은 투자 내러티브 검증을 표방하지만, 핵심 숫자와 정책 변수에서 단정이 과하다. 특히 26만 GPU의 계약 성격, 전력 추정, 중국 H200 수요, SKT 누락은 결론의 강도를 직접 흔든다.
+
+## 반드시 고칠 것 TOP 3
+1. 26만 GPU를 “마케팅 숫자/우선공급 약정”으로 단정한 부분을 계약 조건 비공개로 낮춰라.  
+2. 전력 2.5GW 추정의 산식을 공개하고, 합리적 전력 범위로 재계산하라.  
+3. SK텔레콤 기가와트급 AI Cloud와 H200 중국 출하 동결 리스크를 본문 핵심 변수에 반영하라.
+hook: Stop
+hook: Stop Completed
+tokens used
+123,136
