@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1a1d23;
+    --muted: #5b6270;
+    --faint: #8a909c;
+    --line: #e2e5ea;
+    --bg: #fbfbfc;
+    --panel: #ffffff;
+    --panel-2: #f3f5f8;
+    --accent: #0b6e63;
+    --accent-soft: #e3f1ef;
+    --risk: #9a3412;
+    --risk-soft: #fdf0e7;
+    --opp: #14532d;
+    --opp-soft: #e9f4ec;
+    --warn-soft: #fef6e0;
+    --warn-line: #d9a514;
+    --shadow: 0 10px 30px rgba(26, 29, 35, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- header ---------- */
+  header.masthead {
+    background: linear-gradient(180deg, #10231f 0%, #173a34 100%);
+    color: #f3f6f5; padding: 72px 24px 56px;
+  }
+  .masthead-inner { max-width: 880px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #9fc5be; margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18;
+    letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800;
+  }
+  .subtitle { font-size: 18px; color: #c9d8d4; max-width: 700px; margin: 0 0 28px; }
+  .meta-grid {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 13.5px; color: #a8bcb7;
+    border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px;
+  }
+  .meta-grid b { color: #e8efed; font-weight: 600; margin-right: 6px; }
+
+  /* ---------- layout ---------- */
+  .page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px;
+    display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 960px) { .page { grid-template-columns: 1fr; gap: 32px; } }
+
+  nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  @media (max-width: 960px) { nav.toc { position: static; } }
+  nav.toc .toc-title {
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 12px;
+  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a {
+    display: block; padding: 6px 12px; color: var(--muted);
+    border-left: 2px solid var(--line); border-radius: 0 6px 6px 0;
+  }
+  nav.toc a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  nav.toc li.toc-sub a { padding-left: 26px; font-size: 13px; }
+
+  main { min-width: 0; max-width: 820px; }
+  main section { margin-bottom: 64px; }
+  h2 {
+    font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 800;
+    padding-top: 8px;
+  }
+  .section-kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  h3 { font-size: 20px; margin: 36px 0 12px; letter-spacing: -.005em; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .lede { font-size: 17.5px; color: var(--muted); margin-bottom: 24px; }
+
+  /* ---------- summary ---------- */
+  #summary .summary-box {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 12px;
+    padding: 28px 32px; box-shadow: var(--shadow); font-size: 17px;
+  }
+  #summary .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ---------- insight cards ---------- */
+  .insight-list { display: grid; gap: 14px; }
+  .insight {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; box-shadow: var(--shadow);
+  }
+  .insight .insight-head {
+    display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px;
+  }
+  .insight .num {
+    flex: none; font-size: 13px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 2px 10px;
+  }
+  .insight b.takeaway { font-size: 16.5px; }
+  .insight p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- citations ---------- */
+  sup.cite { line-height: 0; font-size: 11.5px; font-weight: 700; }
+  sup.cite a {
+    color: var(--accent); background: var(--accent-soft);
+    padding: 1px 5px; border-radius: 5px; margin-left: 2px;
+  }
+  sup.cite a:hover { text-decoration: none; filter: brightness(.92); }
+
+  /* ---------- callouts ---------- */
+  .callout {
+    border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 15px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .callout.uncertain { background: var(--warn-soft); border-color: #ecd9a0; }
+  .callout.uncertain > strong { color: #8a6306; }
+  .callout.conflict { background: #f4eef8; border-color: #d8c6e6; }
+  .callout.conflict > strong { color: #6b21a8; }
+
+  /* ---------- tables ---------- */
+  .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  caption { text-align: left; font-weight: 700; padding: 14px 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 13px; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .pos { color: var(--opp); font-weight: 600; }
+  td .neg { color: var(--risk); font-weight: 600; }
+
+  /* ---------- risks & opportunities ---------- */
+  .ro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .ro-grid { grid-template-columns: 1fr; } }
+  .ro-col { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--line); }
+  .ro-col.risks-col { background: var(--risk-soft); }
+  .ro-col.opps-col { background: var(--opp-soft); }
+  .ro-col h3 { margin: 0 0 14px; font-size: 17px; }
+  .ro-col.risks-col h3 { color: var(--risk); }
+  .ro-col.opps-col h3 { color: var(--opp); }
+  .ro-col ul { padding-left: 20px; margin: 0; }
+  .ro-col li { margin-bottom: 12px; font-size: 15px; }
+  .ro-col li b { display: block; }
+
+  /* ---------- references ---------- */
+  #references ol { padding-left: 0; counter-reset: src; list-style: none; }
+  #references li {
+    counter-increment: src; padding: 12px 14px; border-bottom: 1px solid var(--line);
+    font-size: 14.5px; display: flex; gap: 12px; align-items: baseline;
+  }
+  #references li::before {
+    content: "S" counter(src); flex: none; font-weight: 800; font-size: 12px;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 2px 8px;
+  }
+  #references li .src-meta { color: var(--faint); font-size: 13px; display: block; }
+  .tier {
+    display: inline-block; font-size: 11px; font-weight: 800; border-radius: 5px;
+    padding: 1px 7px; margin-left: 8px; vertical-align: 1px;
+  }
+  .tier-a { background: #dcefe3; color: #14532d; }
+  .tier-b { background: #e0ebf7; color: #1e4e8c; }
+  .tier-c { background: #fdf0d8; color: #92600a; }
+  .tier-d { background: #f6e0e0; color: #9b1c1c; }
+
+  /* ---------- charts (inline SVG, self-contained; see references/charts.md) ---------- */
+  figure.chart { margin: 24px 0; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); padding: 20px 22px 14px; box-shadow: var(--shadow); }
+  figure.chart .chart-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+  figure.chart .chart-sub { font-size: 12.5px; color: var(--faint); margin-bottom: 14px; }
+  figure.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  figure.chart figcaption { font-size: 11.5px; color: var(--faint); margin-top: 10px; line-height: 1.5; }
+  figure.chart text { font-family: inherit; fill: var(--muted); }
+  .cl-bar { fill: var(--accent); }
+  .cl-bar-2 { fill: #14532d; }
+  .cl-pos { fill: #2f8f6f; }
+  .cl-neg { fill: #c2603f; }
+  .cl-hi { fill: #c98b3a; }
+  .cl-axis { stroke: var(--line); stroke-width: 1; }
+  .cl-zero { stroke: #b9bec7; stroke-width: 1.5; }
+  .cl-val { fill: var(--ink); font-weight: 700; font-size: 12px; }
+  .cl-lbl { fill: var(--muted); font-size: 12.5px; }
+  .cl-line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .cl-dot { fill: var(--accent); }
+  .cl-dot-crash { fill: #c2603f; }
+  .cl-note { fill: var(--faint); font-size: 11px; }
+
+  /* ---------- methodology footer ---------- */
+  footer.methodology {
+    border-top: 1px solid var(--line); background: var(--panel-2);
+    padding: 36px 24px 56px; color: var(--muted); font-size: 14px;
+  }
+  footer.methodology .inner { max-width: 820px; margin: 0 auto; }
+  footer.methodology h2 { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+
+  /* ---------- print ---------- */
+  @media print {
+    nav.toc { display: none; }
+    .page { display: block; }
+    header.masthead { background: #173a34; -webkit-print-color-adjust: exact; }
+    main section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">{{EYEBROW}}<!-- FILL:eyebrow e.g. "Deep Research Report · 2026-06-11" --></div>
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}<!-- FILL:subtitle one-sentence framing of the question answered --></p>
+    <div class="meta-grid">
+      <span><b>{{LBL_DATE}}</b> {{DATE}}</span>
+      <span><b>{{LBL_AUDIENCE}}</b> {{AUDIENCE}}</span>
+      <span><b>{{LBL_DEPTH}}</b> {{DEPTH}}</span>
+      <span><b>{{LBL_SOURCES}}</b> {{SOURCE_COUNT}}</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <div class="toc-title">{{LBL_TOC}}</div>
+    <ol>
+      <!-- FILL:toc one li per section + li.toc-sub per analysis subsection -->
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="section-kicker">01</div>
+      <h2>{{LBL_SUMMARY}}</h2>
+      <div class="summary-box">
+        <!-- FILL:summary 150–300 words, conclusion-first; write this section LAST -->
+      </div>
+    </section>
+
+    <section id="insights">
+      <div class="section-kicker">02</div>
+      <h2>{{LBL_INSIGHTS}}</h2>
+      <div class="insight-list">
+        <!-- FILL:insights 4–7 of:
+        <div class="insight">
+          <div class="insight-head"><span class="num">1</span><b class="takeaway">…</b></div>
+          <p>… justification with citations …</p>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="section-kicker">03</div>
+      <h2>{{LBL_ANALYSIS}}</h2>
+      <p class="lede"><!-- FILL:analysis-lede what this section covers, mapped to the key questions --></p>
+      <!-- FILL:analysis one per key-question cluster:
+      <section class="sub" id="analysis-1">
+        <h3>…answer-phrased heading…</h3>
+        <p>…evidence → disagreement → assessment, with <sup class="cite"><a href="#src-S1">[S1]</a></sup>…</p>
+      </section>
+      -->
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">04</div>
+      <h2>{{LBL_COMPARISON}}</h2>
+      <!-- FILL:comparison table(s) + interpretation prose
+      <div class="table-wrap"><table>
+        <caption>…</caption>
+        <thead><tr><th>…</th></tr></thead>
+        <tbody><tr><td>…</td></tr></tbody>
+      </table></div>
+      -->
+    </section>
+
+    <section id="risks">
+      <div class="section-kicker">05</div>
+      <h2>{{LBL_RISKS}}</h2>
+      <div class="ro-grid">
+        <div class="ro-col risks-col">
+          <h3>{{LBL_RISKS_COL}}</h3>
+          <ul>
+            <!-- FILL:risks <li><b>…risk…</b> …severity/likelihood + cite…</li> -->
+          </ul>
+        </div>
+        <div class="ro-col opps-col">
+          <h3>{{LBL_OPPS_COL}}</h3>
+          <ul>
+            <!-- FILL:opportunities -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="section-kicker">06</div>
+      <h2>{{LBL_CONCLUSION}}</h2>
+      <!-- FILL:conclusion Q→A on key questions, what to watch, what would change the verdict, what the audience should do -->
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">07</div>
+      <h2>{{LBL_REFERENCES}}</h2>
+      <ol>
+        <!-- FILL:references one per ledger source, in ledger order:
+        <li id="src-S1">
+          <span><a href="…" rel="noopener">…title…</a><span class="tier tier-b">B</span>
+          <span class="src-meta">…type · published … · accessed …</span></span>
+        </li>
+        -->
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="methodology" id="methodology">
+  <div class="inner">
+    <h2>{{LBL_METHODOLOGY}}</h2>
+    <!-- FILL:methodology run date, perspectives, sources consulted/kept, recency window, depth, limitations -->
+  </div>
+</footer>
+
+</body>
+</html>
