@@ -167,14 +167,23 @@ verifiers for the most load-bearing claims (one claim each, prompted to
    scan the synthesis for **coverage gaps** — key questions still at *low*
    confidence, unresolved contradictions between perspectives, load-bearing
    claims resting on a single source, and the strongest unanswered follow-ups
-   the Phase 1 subagents returned. If any gap remains (or the source floor in
-   the ledger doc isn't met), **spawn a fresh targeted subagent per gap** (same
-   Phase 1 contract, scoped to that one gap), merge their ledger entries, and
-   re-run this synthesis. Repeat until a round surfaces **no new gap** or you
-   hit **3 supervisor rounds** — then write. Log each round's gaps and the
-   spawns you fired in `05-synthesis.md` so the convergence is auditable. Do
-   not proceed to Phase 4 while a *high-importance* question is still low
-   confidence and an unsearched angle exists.
+   the Phase 1 subagents returned (each Phase 1 agent leaves an `open follow-ups:`
+   list — chaining those into the next round is the "꼬리물기"/loop-until-dry core).
+   **Anti-drift gate — spawn a gap subagent only if the gap passes all three:**
+   (a) *load-bearing* to a brief key question, (b) *answerable* with evidence,
+   (c) *not already covered*. A follow-up that is merely interesting but does not
+   map to the brief is rejected — this is what keeps autonomous looping on-topic.
+   For each passing gap **spawn a fresh targeted subagent** (same Phase 1 contract,
+   scoped to that one gap), merge their ledger entries, and re-run this synthesis.
+   **Converge, don't count:** keep looping while a round still surfaces a *new,
+   qualifying* gap; **stop when a round surfaces none** (dry), or at a hard cap of
+   **4 supervisor rounds**, or when budget is exhausted. Quality comes from this
+   gate plus the Phase 2/4.5 adversarial prune, NOT from raw iteration count —
+   most topics go dry by round 2-3, and rounds past that mostly add restatement.
+   Log each round's gaps, the spawns you fired, and why you stopped in
+   `05-synthesis.md` so the convergence is auditable. Do not proceed to Phase 4
+   while a *high-importance* question is still low confidence and an unsearched,
+   on-topic angle exists.
 
 ### Phase 4 — Write `report.html` (you, inline)
 
