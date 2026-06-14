@@ -35,7 +35,7 @@ this skill always runs at the **highest depth (`deep`)** and always produces a
 | `depth` | **always `deep`** — fixed, highest tier: **10+ perspectives** (scale up with budget), skeptic round + claim-verification round, and at least one gap-driven re-fan-out round. Never run `quick` or `standard`, and never ask the user which depth to use. |
 | `audience` | practitioner/expert reader |
 | `recency` | auto: on for tech/market/news topics, off for timeless topics. When on, prefer sources from the last 12–18 months and date-stamp every claim. |
-| `length` | long-form, deep default ≈ **6,000–10,000 words** (scale up with breadth/budget; never pad — hit length by covering more perspectives and evidence, not by restating) |
+| `length` | long-form. **No upper cap** — length is an *output* of breadth (perspectives + sources), not a target to dial. Deep typically lands ~6,000–10,000+ words; go longer when the topic earns it. Never pad to a number and never trim to stay under one; the only floor is anti-truncation. |
 
 ## Workspace
 

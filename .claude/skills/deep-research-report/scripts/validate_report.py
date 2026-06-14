@@ -9,7 +9,7 @@ Checks (FAIL = must fix, WARN = judgment call):
 - every citation [S#] resolves to a reference li, and references aren't orphaned
 - references have an http(s) link
 - no leftover placeholders ({{...}}, <!-- FILL, TODO, lorem)
-- body word count within range
+- body word count above an anti-truncation floor (no upper cap; length is an output of breadth)
 - readability floors: TOC entries, analysis subsections, a table, uncertainty markup
 Exit 0 if no FAILs.
 """
@@ -116,8 +116,8 @@ def main():
         print(__doc__)
         return 2
     path = args[0]
-    min_words = opts.get("min-words", 4000)
-    max_words = opts.get("max-words", 12000)
+    min_words = opts.get("min-words", 2000)   # anti-truncation floor only, not a target
+    max_words = opts.get("max-words", 0)       # 0 = no upper limit (length is not capped)
 
     src = open(path, encoding="utf-8").read()
     s = Scan()
@@ -156,10 +156,13 @@ def main():
         fails.append(f"references without an external link: {nolink[:10]}")
 
     words = len(re.findall(r"[A-Za-z0-9가-힣]+", " ".join(s.text_parts)))
+    # Length is an OUTPUT of breadth (perspectives + sources), not a capped dial.
+    # FAIL only catches a truncated/broken body; there is no upper limit — a richer,
+    # longer report is never penalized. Drive length via perspective/source floors.
     if words < min_words:
-        fails.append(f"body too short: ~{words} words < {min_words}")
-    elif words > max_words:
-        warns.append(f"body very long: ~{words} words > {max_words}")
+        fails.append(f"body truncated/too short: ~{words} words < {min_words} (anti-truncation floor)")
+    elif words < 6000:
+        warns.append(f"~{words} words — below the deep target (~6000+); add perspectives/evidence if the topic supports it")
 
     if s.toc_links < 7:
         fails.append(f"TOC has only {s.toc_links} links (expect one per section)")
