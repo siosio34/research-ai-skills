@@ -66,11 +66,17 @@ research/<run>/
    future trajectory. To find non-obvious angles, ask: how would a thorough
    reference article on a *comparable* topic be structured, and who are the
    distinct stakeholders (builder, buyer, regulator, victim, competitor)?
-   Always include at least one perspective whose job is finding **downsides
-   and disagreement**. For topics where mood moves the thing itself (markets,
-   consumer products, politics, anything reflexive), consider a **sentiment**
-   angle (what the relevant crowd actually feels, as a first-class object — not
-   as proof the thing is true).
+   **Engineer diversity, not just count** — a set whose angles would *disagree
+   with each other* beats more angles that nod along. Always include a perspective
+   whose job is finding **downsides and disagreement**, and by default, when the
+   topic admits them, also: a **comparative/analog** angle (how a similar case or
+   past cycle actually played out), a **time-horizon split** (near-term vs
+   structural read can diverge), and a dedicated **quant/data** perspective that
+   exists only to nail the numbers. Also walk **second-order effects**
+   (substitutes, side effects, who loses). For topics where mood moves the thing
+   itself (markets, consumer products, politics, anything reflexive), **always run
+   a sentiment** angle (what the relevant crowd actually feels, as a first-class
+   object — never as proof the thing is true).
 4. Write `00-brief.md` (inputs incl. inferred defaults, keywords, questions,
    perspective list with one-line missions). This file is the contract for
    every later phase.
@@ -96,6 +102,12 @@ rule, and these hard rules:
     `deep`: shallow one-pass perspectives are a failure.
 - Search the web (and GitHub/docs where relevant) from multiple query angles;
   across all rounds, fetch and actually read 8–15 strong sources total.
+- **Source-type quota — diversity beats count.** Do not spend the budget on 12
+  near-identical news posts. Reach for **primary/first-party** sources wherever
+  they exist: filings (DART/SEC), company IR, regulators/standards bodies, primary
+  datasets (IEA, TrendForce, etc.), academic work — plus non-English/local sources
+  where the topic is regional. Aim for a mix of A/B tiers. A `[fact]` resting only
+  on news/blogs when a primary source exists is under-researched; chase the primary.
 - Write every usable source as a ledger entry to `evidence/P<n>-<slug>.md`
   (local IDs `P<n>-1`, `P<n>-2`, …) with reliability tier per the rubric.
 - Write findings to `notes/P<n>-<slug>.md`: the `learnings:`/`open follow-ups:`
@@ -105,10 +117,14 @@ rule, and these hard rules:
   strongest/weakest evidence + still-open follow-ups). Never return raw page
   content.
 
-**Live signals (opt-in by topic; no API keys) — see `references/live-signals.md`.**
+**Live signals (default-on when the topic qualifies; no API keys) — see `references/live-signals.md`.**
 Two additive acquisition steps that turn the `[sentiment]`/`[forecast]` evidence
 classes (already graded in `references/evidence-ledger.md`) from media-summary
-guesses into first-party data. Run inline or hand the command to the relevant
+guesses into first-party data. **Run them by default, not as an afterthought:** for
+any market / ticker / consumer / politics / crypto topic, fire the Grok→X step; for
+any topic with resolvable dated questions, fire the Polymarket step. Skip only when
+the topic clearly has no relevant crowd or no resolvable market, and record the
+skip. Run inline or hand the command to the relevant
 perspective subagent:
 - **Grok → first-party X (Twitter) sentiment.** If a sentiment perspective exists
   and the relevant crowd is on X (markets, tickers, consumer/politics/crypto),
