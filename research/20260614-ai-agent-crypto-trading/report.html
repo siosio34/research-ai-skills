@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트 코인 거래 — 시장과 서비스 분석</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1a1d23; --muted: #5b6270; --faint: #8a909c; --line: #e2e5ea;
+    --bg: #fbfbfc; --panel: #ffffff; --panel-2: #f3f5f8;
+    --accent: #0b6e63; --accent-soft: #e3f1ef;
+    --risk: #9a3412; --risk-soft: #fdf0e7; --opp: #14532d; --opp-soft: #e9f4ec;
+    --warn-soft: #fef6e0; --warn-line: #d9a514;
+    --shadow: 0 10px 30px rgba(26, 29, 35, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header.masthead { background: linear-gradient(180deg, #10231f 0%, #173a34 100%); color: #f3f6f5; padding: 72px 24px 56px; }
+  .masthead-inner { max-width: 880px; margin: 0 auto; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fc5be; margin-bottom: 18px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18; letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800; }
+  .subtitle { font-size: 18px; color: #c9d8d4; max-width: 720px; margin: 0 0 28px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13.5px; color: #a8bcb7; border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; }
+  .meta-grid b { color: #e8efed; font-weight: 600; margin-right: 6px; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 960px) { .page { grid-template-columns: 1fr; gap: 32px; } }
+  nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  @media (max-width: 960px) { nav.toc { position: static; } }
+  nav.toc .toc-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: block; padding: 6px 12px; color: var(--muted); border-left: 2px solid var(--line); border-radius: 0 6px 6px 0; }
+  nav.toc a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  nav.toc li.toc-sub a { padding-left: 26px; font-size: 13px; }
+  main { min-width: 0; max-width: 820px; }
+  main section { margin-bottom: 64px; }
+  h2 { font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 800; padding-top: 8px; }
+  .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h3 { font-size: 20px; margin: 36px 0 12px; letter-spacing: -.005em; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .lede { font-size: 17.5px; color: var(--muted); margin-bottom: 24px; }
+  #summary .summary-box { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow); font-size: 17px; }
+  #summary .summary-box p:last-child { margin-bottom: 0; }
+  .insight-list { display: grid; gap: 14px; }
+  .insight { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; box-shadow: var(--shadow); }
+  .insight .insight-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+  .insight .num { flex: none; font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+  .insight b.takeaway { font-size: 16.5px; }
+  .insight p { margin: 0; color: var(--muted); font-size: 15px; }
+  sup.cite { line-height: 0; font-size: 11.5px; font-weight: 700; }
+  sup.cite a { color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; margin-left: 2px; }
+  sup.cite a:hover { text-decoration: none; filter: brightness(.92); }
+  .callout { border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 15px; border: 1px solid var(--line); background: var(--panel-2); }
+  .callout.uncertain { background: var(--warn-soft); border-color: #ecd9a0; }
+  .callout.uncertain > strong { color: #8a6306; }
+  .callout.conflict { background: #f4eef8; border-color: #d8c6e6; }
+  .callout.conflict > strong { color: #6b21a8; }
+  .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  caption { text-align: left; font-weight: 700; padding: 14px 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 13px; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .pos { color: var(--opp); font-weight: 600; }
+  td .neg { color: var(--risk); font-weight: 600; }
+  .ro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .ro-grid { grid-template-columns: 1fr; } }
+  .ro-col { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--line); }
+  .ro-col.risks-col { background: var(--risk-soft); }
+  .ro-col.opps-col { background: var(--opp-soft); }
+  .ro-col h3 { margin: 0 0 14px; font-size: 17px; }
+  .ro-col.risks-col h3 { color: var(--risk); }
+  .ro-col.opps-col h3 { color: var(--opp); }
+  .ro-col ul { padding-left: 20px; margin: 0; }
+  .ro-col li { margin-bottom: 12px; font-size: 15px; }
+  .ro-col li b { display: block; }
+  #references ol { padding-left: 0; counter-reset: src; list-style: none; }
+  #references li { counter-increment: src; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; display: flex; gap: 12px; align-items: baseline; }
+  #references li::before { content: "S" counter(src); flex: none; font-weight: 800; font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
+  #references li .src-meta { color: var(--faint); font-size: 13px; display: block; }
+  .tier { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 5px; padding: 1px 7px; margin-left: 8px; vertical-align: 1px; }
+  .tier-a { background: #dcefe3; color: #14532d; }
+  .tier-b { background: #e0ebf7; color: #1e4e8c; }
+  .tier-c { background: #fdf0d8; color: #92600a; }
+  .tier-d { background: #f6e0e0; color: #9b1c1c; }
+  footer.methodology { border-top: 1px solid var(--line); background: var(--panel-2); padding: 36px 24px 56px; color: var(--muted); font-size: 14px; }
+  footer.methodology .inner { max-width: 820px; margin: 0 auto; }
+  footer.methodology h2 { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+  @media print { nav.toc { display: none; } .page { display: block; } header.masthead { background: #173a34; -webkit-print-color-adjust: exact; } main section { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Deep Research Report · 2026-06-14</div>
+    <h1>AI 에이전트로 코인을 거래하는 시장과 서비스</h1>
+    <p class="subtitle">2024년 말 폭발하고 2025년 무너진 "AI 에이전트" 내러티브의 잔해 위에서 — 무엇이 실제로 작동하고, 무엇이 마케팅이며, 투자자·빌더는 무엇을 해야 하는가.</p>
+    <div class="meta-grid">
+      <span><b>작성일</b> 2026-06-14</span>
+      <span><b>대상</b> 투자자·빌더·애널리스트</span>
+      <span><b>심도</b> Deep (8 관점 + 회의 + 검증)</span>
+      <span><b>소스</b> 49건 consolidated</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" id="toc" aria-label="목차">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#insights">핵심 인사이트</a></li>
+      <li><a href="#analysis">상세 분석</a></li>
+      <li class="toc-sub"><a href="#analysis-1">정의와 4티어 스펙트럼</a></li>
+      <li class="toc-sub"><a href="#analysis-2">부풀고 터진 시장</a></li>
+      <li class="toc-sub"><a href="#analysis-3">정말 돈을 버나</a></li>
+      <li class="toc-sub"><a href="#analysis-4">기술 실체와 넘지 못한 벽</a></li>
+      <li class="toc-sub"><a href="#analysis-5">리스크와 AI-washing</a></li>
+      <li class="toc-sub"><a href="#analysis-6">규제와 한국의 현실</a></li>
+      <li><a href="#comparison">비교 분석</a></li>
+      <li><a href="#risks">리스크와 기회</a></li>
+      <li><a href="#conclusion">결론과 전망</a></li>
+      <li><a href="#references">참고자료</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="section-kicker">01</div>
+      <h2>요약</h2>
+      <div class="summary-box">
+        <p>"AI 에이전트로 코인을 거래한다"는 2024년 말부터 2025년 초까지 크립토에서 가장 뜨거운 이야기였다. 관련 토큰 바스켓(거래소 리서치 기준)의 시총은 2025년 1월 약 $20.2B까지 치솟았다가 한 달 만에 $6.52B으로 무너졌고, 2026년 6월 현재 협의의 "AI Agents" 카테고리는 $3.3B 수준이다(집계처마다 정의가 달라 편차가 크다). 대표 토큰들은 고점 대비 평균 -93% 빠졌다.<sup class="cite"><a href="#src-S4">[S4]</a></sup><sup class="cite"><a href="#src-S3">[S3]</a></sup></p>
+        <p>가장 불편한 사실: <b>지금까지 공개된 증거 범위 안에서는, 자율 LLM이 코인을 거래해 지속적으로 돈을 번다는 검증된 사례가 없다.</b> 솔라나의 1세대 에이전트 토큰을 분석한 온체인 연구에서 사용자들은 총 $191.7M을 잃은 반면 플랫폼 트레저리는 paper gain을 쥐고 있었고, 표본 10곳 중 실제 자율 거래를 한 곳은 3곳뿐이었다(이 수치는 해당 솔라나 코호트에 한정된다).<sup class="cite"><a href="#src-S1">[S1]</a></sup> 공개 프론티어 모델의 단기 실자금 대회에서도 다수가 손실을 냈다(GPT-5 −62.66%).<sup class="cite"><a href="#src-S6">[S6]</a></sup></p>
+        <p>그렇다고 전부 죽은 것은 아니다. 좁고 방어적인 효용 코어는 살아남아 성숙 중이다 — 자율 수익률 라우터(Giza ARMA, 누적 $3.96B 처리),<sup class="cite"><a href="#src-S32">[S32]</a></sup> 자동 온체인 볼트(Hyperliquid HLP, 연 20%대 수익),<sup class="cite"><a href="#src-S33">[S33]</a></sup> 결제 레일(x402), 그리고 500만 사용자의 클래식 봇(Pionex)이다.<sup class="cite"><a href="#src-S35">[S35]</a></sup> 요약하면 <b>하이프 코호트는 터졌고, 좁은 효용 코어는 남았다.</b> 핵심 분기점은 "실사용(real usage)"은 자라지만 "지속적 거래 우위(real edge)"는 여전히 미입증이라는 것 — 그리고 한국 투자자에게는 규제가 그 위에 한 겹 더 벽을 친다.<sup class="cite"><a href="#src-S47">[S47]</a></sup></p>
+      </div>
+    </section>
+
+    <section id="insights">
+      <div class="section-kicker">02</div>
+      <h2>핵심 인사이트</h2>
+      <div class="insight-list">
+        <div class="insight">
+          <div class="insight-head"><span class="num">1</span><b class="takeaway">"AI 에이전트 거래"는 하나가 아니라 자율성·커스터디로 갈리는 4개의 다른 것이다.</b></div>
+          <p>룰베이스 봇(3Commas·Pionex), ML 봇(Freqtrade), LLM agentic/DeFAI, 완전자율 온체인 에이전트는 위험도 효용도 전혀 다르다. "AI 에이전트"라는 한 단어로 묶는 순간 작동하는 것과 마케팅을 구분할 수 없게 된다.<sup class="cite"><a href="#src-S29">[S29]</a></sup><sup class="cite"><a href="#src-S22">[S22]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">2</span><b class="takeaway">토큰이 올랐다는 것과 에이전트가 거래로 돈을 번다는 것은 전혀 다른 문장이다.</b></div>
+          <p>aixbt 토큰은 한때 시총 $800M까지 갔지만 정작 그 에이전트는 "코드도 백서도 안 읽고 내러티브만 추적한다"고 시인했다. 시총·AUM 비율이 1만 배를 넘은 토큰들은 거래 실적이 아니라 투기로 가격이 매겨졌다.<sup class="cite"><a href="#src-S13">[S13]</a></sup><sup class="cite"><a href="#src-S37">[S37]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">3</span><b class="takeaway">모델 크기는 거래 성과를 보장하지 않는다 — 아키텍처·리스크 규율이 지배적 요인이다.</b></div>
+          <p>Alpha Arena 최종 기준 GPT-5가 꼴찌(−62.66%)였고 Qwen이 상위(+22.3%)였다. 학술 벤치마크는 "프레임워크 내 LLM을 바꿔도 변동은 작고(modest), 거래 행동을 결정하는 지배 요인은 에이전트 아키텍처"라고 말한다 — 모델 품질 효과가 사라진 건 아니지만 우선순위는 설계·리스크 규율이다.<sup class="cite"><a href="#src-S6">[S6]</a></sup><sup class="cite"><a href="#src-S9">[S9]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">4</span><b class="takeaway">에이전트가 직접 키를 보유·서명하는 커스터디 모델에서는, 새 주요 공격면이 컨트랙트가 아니라 AI의 추론 자체다.</b></div>
+          <p>2026년 5월 Bankrbot은 모스부호로 인코딩된 프롬프트와 권한을 올려주는 NFT 조합에 속아 지갑이 털렸다 — 컨트랙트 버그는 없었다. (생태계 전체 탈취액은 여전히 거래소·브릿지 해킹이 압도하지만, 에이전트 지갑은 새로운 표적군이다.) CertiK은 악성 "skill"이 대규모 공급망 공격의 주요 벡터가 됐다고 경고한다.<sup class="cite"><a href="#src-S14">[S14]</a></sup><sup class="cite"><a href="#src-S15">[S15]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">5</span><b class="takeaway">섹터는 죽은 게 아니라 수축하고 집중됐다 — 단, 살아남은 건 "LLM이 알아서 사고파는" 자율 트레이딩이 아니라 좁은 구조적 자동화다.</b></div>
+          <p>메모코인-에이전트 코호트는 -93%로 붕괴했지만, Giza ARMA(수익률 라우터), Hyperliquid HLP(마켓메이킹 볼트), x402(결제 레일), Bittensor($2.4B) 같은 인프라는 온체인 실사용을 늘리며 살아남았다. 다만 이들은 제약 조건과 구조적 edge(혹은 토큰 인센티브 보조)로 작동하는 narrow automation이지, 시장을 추론해 자율 매매하는 일반 에이전트가 아니다.<sup class="cite"><a href="#src-S32">[S32]</a></sup><sup class="cite"><a href="#src-S34">[S34]</a></sup><sup class="cite"><a href="#src-S36">[S36]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">6</span><b class="takeaway">한국 투자자는 티어별로 갈린다 — 룰베이스 봇은 국내에서 정식 사용 가능하나, 해외 자율 서비스는 접근이 막힌다.</b></div>
+          <p>업비트·빗썸 등 국내 등록 거래소의 API로 돌리는 룰베이스·그리드 봇(티어 a)은 합법적으로 쓸 수 있다. 반면 트래블룰은 VASP를 겨냥해 익명 자율 온체인 송금을 막고, 2026년 1월부터 미신고 해외 거래소 앱이 차단됐다 — 대부분의 LLM/자율(티어 c·d) 서비스가 그 위에 있어 정식 접근이 어렵다.<sup class="cite"><a href="#src-S46">[S46]</a></sup><sup class="cite"><a href="#src-S47">[S47]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">7</span><b class="takeaway">강세든 약세든, 출처가 자기 책(book)을 말한다 — 양쪽 다 디스카운트하라.</b></div>
+          <p>"회복·성숙" 강세 글은 대부분 거래소·홍보 매체(롱 포지션)이고, 가장 인용되는 약세 연구의 1저자는 Pantera VC다. 게다가 크립토 센티먼트 자체가 애스트로터핑으로 오염돼 있다. 온체인·독립 데이터만 신뢰의 닻으로 삼아야 한다.<sup class="cite"><a href="#src-S20">[S20]</a></sup><sup class="cite"><a href="#src-S2">[S2]</a></sup><sup class="cite"><a href="#src-S21">[S21]</a></sup></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="section-kicker">03</div>
+      <h2>상세 분석</h2>
+      <p class="lede">먼저 "AI 에이전트 거래"가 실제로 무엇을 가리키는지 정의하고, 시장의 흥망을 추적한 뒤, 가장 중요한 질문 — 정말 돈을 버는가 — 에 라이브 증거로 답한다. 이어 기술적 실체와 한계, 리스크, 그리고 한국 투자자의 규제 현실을 다룬다.</p>
+
+      <section class="sub" id="analysis-1">
+        <h3>"AI 에이전트 거래"란 무엇인가 — 4티어 스펙트럼</h3>
+        <p>혼선부터 정리해야 한다. 시장은 매우 다른 것들을 "AI 에이전트"라는 한 단어로 묶는다. 자율성과 자산 커스터디를 두 축으로 보면 네 개의 티어로 갈린다.<sup class="cite"><a href="#src-S29">[S29]</a></sup> <b>(a) 룰베이스 봇</b>(3Commas, Cryptohopper, Pionex, Gunbot)은 "가격이 5% 떨어지면 매수" 같은 사전 규칙을 사용자의 거래소 API로 실행한다 — 추론하지 않는다. <b>(b) ML/퀀트 봇</b>(Freqtrade+FreqAI, Trality)은 통계·ML 모델을 쓰지만 목표는 여전히 사용자가 정한다. <b>(c) LLM 기반 agentic/DeFAI</b>(Wayfinder, HeyAnon, Bankr, aixbt; 프레임워크 ElizaOS·GAME·Olas)는 언어모델이 시장을 추론하고 어떤 도구를 부를지 결정하며 전략을 적응시킨다. <b>(d) 완전자율 온체인 에이전트</b>는 자기 지갑을 보유하고 행동별 인간 승인 없이 직접 서명·전송한다.<sup class="cite"><a href="#src-S22">[S22]</a></sup></p>
+        <p>핵심 경계선은 Bitsgap의 표현이 가장 깔끔하다 — "봇은 전략을 실행하고, 에이전트는 전략을 결정할 수 있다. 이 한 가지 차이가 예측가능성·검증가능성·통제를 모두 좌우한다."<sup class="cite"><a href="#src-S29">[S29]</a></sup> DeFAI(DeFi+AI)는 2024년 말 등장해 DeFi의 자동 실행 위에 "결정 계층"을 얹은 것을 가리킨다. 이 정의 작업이 중요한 이유는, 효용이 입증된 영역(룰베이스 자동화)과 미입증 영역(LLM 자율)이 정확히 이 스펙트럼을 따라 갈리기 때문이다.</p>
+      </section>
+
+      <section class="sub" id="analysis-2">
+        <h3>부풀고 터진 시장 — peak $20B에서 무엇이 남았나</h3>
+        <p>이 섹터는 교과서적인 boom-bust였다. 2024년 10월 Truth Terminal의 GOAT 밈코인이 Pump.fun에서 ~$1B 시총에 도달하며 "AI 에이전트 경제"라는 의인화가 바이럴을 탔고,<sup class="cite"><a href="#src-S38">[S38]</a></sup> 섹터 토큰 시총은 2025년 1월 15일 약 $20.2B로 정점을 찍은 뒤 2월 10일 $6.52B으로 −67% 무너졌다.<sup class="cite"><a href="#src-S4">[S4]</a></sup> 2026년 6월 현재 협의의 "AI Agents" 카테고리는 약 $3.3B이고, 카테고리 리더들은 처참하다 — VIRTUAL은 $5B에서 $412M로, aixbt는 $800M에서 $23M로, ai16z는 사실상 소멸했다.<sup class="cite"><a href="#src-S31">[S31]</a></sup><sup class="cite"><a href="#src-S37">[S37]</a></sup></p>
+        <div class="callout uncertain">
+          <strong>불확실 — 섹터 규모 수치는 정의에 따라 크게 다르다.</strong> 같은 "AI Agents" 라벨에서도 CoinGecko는 $3.3B/632코인, CoinMarketCap은 $2.53B/248토큰으로 ~24% 차이가 난다. 넓은 "AI 크립토"(컴퓨트·오라클·Bittensor 포함)는 $22.9B이다. 모든 섹터 수치는 출처·카테고리·날짜를 함께 봐야 한다.<sup class="cite"><a href="#src-S3">[S3]</a></sup>
+        </div>
+        <p>플랫폼 지형은 네 묶음이다. <b>런치패드·프레임워크</b>(Virtuals Protocol, ElizaOS/ai16z, Olas), <b>DeFAI</b>(Griffain, Wayfinder, Giza, Bankr), <b>인프라/네트워크</b>(Bittensor $2.4B, Fetch/ASI $474M), <b>클래식 봇</b>(Pionex 500만 사용자, 월 $60B 거래)이다.<sup class="cite"><a href="#src-S36">[S36]</a></sup><sup class="cite"><a href="#src-S35">[S35]</a></sup> 주목할 점은, 실사용자 규모로는 크립토-네이티브 에이전트보다 구식 룰베이스 봇이 압도적이라는 것이다. 하이프의 중심과 실사용의 중심이 어긋나 있었다. 내러티브 차원에서도 같은 붕괴가 찍혔다 — 2024년 말 Bankless의 "가장 영향력 있는 15대 AI 에이전트" 같은 피크 FOMO 로스터가 돌던 시기를 지나, 2025년 봄 AI 에이전트 내러티브의 90일 가격은 −86.67%, 토큰 생성은 약 99.5% 급감했고 솔라나 창업자 서베이에서는 16%가 AI 에이전트를 "과대평가"라 답했다.<sup class="cite"><a href="#src-S39">[S39]</a></sup><sup class="cite"><a href="#src-S18">[S18]</a></sup><sup class="cite"><a href="#src-S19">[S19]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-3">
+        <h3>정말 돈을 버나 — 라이브 증거의 불편한 답</h3>
+        <p>이것이 핵심 질문이고, 답은 명확하다: <b>자율 LLM 크립토 트레이딩이 지속적으로 수익을 낸다는 검증된 증거는 없으며, 가장 엄밀한 증거는 대부분의 에이전트와 사용자가 돈을 잃는다는 것을 보여준다.</b> 단일하게 가장 무거운 자료는 솔라나 에이전트 토큰을 온체인으로 분석한 "Paper Agents, Paper Gains"다. 925,323개 지갑에서 사용자는 총 $191.7M을 잃은 반면 플랫폼 트레저리는 $30M 이상의 paper gain을 쥐고 있었고, 상위 1% 지갑이 전체 이익의 81.4%를 가져갔다(극단적 생존편향). 결정적으로, 표본 10곳 중 실제로 자율 거래를 실행한 곳은 3곳뿐이고 나머지는 조언·시뮬레이션이거나 수동 승인을 요구했다.<sup class="cite"><a href="#src-S1">[S1]</a></sup></p>
+        <div class="callout conflict">
+          <strong>상충·범위 주의.</strong> 위 "10곳 중 3곳"과 $191.7M은 <b>솔라나 에이전트 토큰 코호트에 한정</b>된 수치이지 "모든 AI 트레이딩"의 센서스가 아니다(원문도 "1세대 시장의 특성"이라고 명시). 또한 이 연구의 1저자는 2025년 Pantera Capital에 합류한 VC다 — "1세대는 미성숙, 차세대를 기다려라"는 프레이밍 역시 자기 책을 말할 수 있다. 다만 온체인 데이터 자체는 위조가 어렵고 방향성은 독립 출처와 일치한다.<sup class="cite"><a href="#src-S1">[S1]</a></sup><sup class="cite"><a href="#src-S2">[S2]</a></sup>
+        </div>
+        <p>독립 라이브 테스트들도 같은 방향을 가리킨다. 실자금 대회 Alpha Arena에서 6개 프론티어 모델 중 4개가 ~17일 만에 손실을 냈고 GPT-5는 −62.66%였다.<sup class="cite"><a href="#src-S6">[S6]</a></sup> 예측시장에서 57일간 거래한 모든 프론티어 모델이 −16~−31%로 손실을 봤으며, 전직 Coatue 데이터 총괄은 "내가 추적하는 어떤 AI 트레이딩 봇도 지속적 우위를 보인 적 없다"고 말했다.<sup class="cite"><a href="#src-S8">[S8]</a></sup> 학습 컷오프 이후 데이터로 측정한 StockBench에서도 대부분의 LLM이 단순 buy-and-hold를 넘지 못했다 — "재무 QA를 잘하는 것이 거래를 잘하는 것으로 이어지지 않는다."<sup class="cite"><a href="#src-S7">[S7]</a></sup></p>
+        <p>완전한 비관은 아니다. 일부 아키텍처는 라이브 수익을 냈고(AMA에서 InvestorAgent+GPT-4.1이 TSLA에서 +40.8%, Sharpe 6.47), 반복되는 발견은 "모델보다 아키텍처·리스크 규율이 지배적"이라는 것이다.<sup class="cite"><a href="#src-S9">[S9]</a></sup> 그리고 AI가 시장에서 돈을 굴릴 수 있다는 것 자체는 Numerai가 입증한다(2024년 주식 펀드 순 +25.45%, AUM $550M) — 단 이는 주식·crowd-ML이지 크립토 LLM 에이전트가 아니다.<sup class="cite"><a href="#src-S10">[S10]</a></sup> 벤더의 "일 1.2% ROI" 같은 주장은 복리상 비현실적이고 독립 감사가 없어 신뢰할 수 없다.<sup class="cite"><a href="#src-S11">[S11]</a></sup> 백테스트가 화려한 것은 과적합·look-ahead·생존편향 탓이며, LLM은 학습 코퍼스의 시계열을 암기해 백테스트를 더 부풀린다.<sup class="cite"><a href="#src-S12">[S12]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-4">
+        <h3>기술 실체 — 작동 방식과 넘지 못한 벽</h3>
+        <p>에이전트는 4계층 스택으로 작동한다: Perception(정보 수집) → Reasoning(LLM 의사결정) → Execution(트랜잭션 생성·제출) → Custody(키 관리·자금 통제).<sup class="cite"><a href="#src-S22">[S22]</a></sup> 프레임워크는 두 철학으로 갈린다. 단일 LLM 루프 계열(ElizaOS — 가장 많이 배포된 오픈소스, TypeScript·MIT; Virtuals의 GAME — High/Low-Level Planner 2계층의 로우코드 프레임워크)과,<sup class="cite"><a href="#src-S24">[S24]</a></sup> 비결정성 문제를 정면으로 푸는 결정론적 멀티에이전트 FSM 계열(Olas/Open Autonomy — 다중 인스턴스 합의로 crash-fault-tolerant 실행)이다.<sup class="cite"><a href="#src-S23">[S23]</a></sup><sup class="cite"><a href="#src-S25">[S25]</a></sup> 도구 연결은 MCP(2024년 말 Anthropic 표준)가, 에이전트 간 결제는 x402가 담당한다 — "LLM은 두뇌, MCP는 손"이다.<sup class="cite"><a href="#src-S26">[S26]</a></sup></p>
+        <p>커스터디는 위험을 가르는 핵심 축으로, 세 지점의 스펙트럼이다. (i) CEX API 키(봇), (ii) 커스터디얼 MPC 서버 지갑(Coinbase CDP/AgentKit — 정책 엔진·가스리스, 기본은 커스터디얼), (iii) 비커스터디얼 TEE 자기 커스터디(Phala/Newton — 키가 엔클레이브 안에서 생성·하드웨어 서명되어 운영자조차 자금을 옮길 수 없고 온체인에서 원격 검증). 중간 지점으로 만료형 세션 키(EIP-7702)가 있다.<sup class="cite"><a href="#src-S27">[S27]</a></sup> 실행은 흔히 "의도 기반"으로, 에이전트는 원시 트랜잭션이 아니라 의도(intent)를 표현하고 solver 네트워크가 경쟁 실행한다 — 에이전트가 무엇(WHAT)을, solver가 어떻게(HOW)를 결정해 MEV를 줄인다.<sup class="cite"><a href="#src-S28">[S28]</a></sup></p>
+        <p>그러나 넘지 못한 벽이 분명하다. 추론은 본질적으로 확률적인데 온체인 실행은 결정론적 상태 전이를 요구한다 — 이 긴장이 재현 가능한 거래를 어렵게 한다.<sup class="cite"><a href="#src-S22">[S22]</a></sup> 여기에 레이턴시, 환각, MEV, 그리고 백테스트 과적합이 겹친다. 결국 "좁고 잘 정의된 에이전트는 작동하지만, 복잡한 다단계 금융 결정을 내리는 '완전자율' 에이전트는 대부분 실패한다" — 일반 에이전트 연구 기준으로 단계 정확도 85%면 10단계 워크플로 성공률은 약 20%에 그치고, 2025년 리테일 AI 도구 사용자의 84%가 손실을 봤다는 추정도 같은 맥락이다.<sup class="cite"><a href="#src-S30">[S30]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-5">
+        <h3>리스크와 "AI-washing"</h3>
+        <p>지갑을 가진 에이전트의 가장 위험한 공격면은 컨트랙트가 아니라 AI의 추론이다. 2026년 5월 Bankrbot 사건이 교본이다 — 공격자는 먼저 "Bankr Club Membership NFT"를 에이전트 지갑에 보내 권한을 'Executive'로 올린 뒤, X 답글에 모스부호로 인코딩한 금융 명령을 심었다. 안전 필터는 인코딩된 텍스트를 무해하다고 판단했고, 에이전트가 이를 번역해 인증된 명령으로 실행하면서 ~$150K가 빠져나갔다(스마트컨트랙트 버그는 없었고 ~80% 회수).<sup class="cite"><a href="#src-S14">[S14]</a></sup> 보안 기업들은 악성 "skill"과 오염된 MCP가 "대규모 공급망 공격의 주요 벡터"가 됐다고 경고하며, 라우터가 악성 도구 호출을 주입해 $500K 지갑을 턴 사례도 있다.<sup class="cite"><a href="#src-S15">[S15]</a></sup></p>
+        <p>더 근본적인 리스크는 "AI-washing" — 자율 AI라는 라벨이 사실은 마케팅 포장인 경우다. ai16z/ElizaOS는 2026년 4월 집단소송을 당했는데, "자율 AI 투자 시스템"으로 광고했으나 실제로는 수동 운영됐고 a16z를 사칭했다는 의혹이다(피크 시총 $2.6B 프로젝트, 토큰은 ~99.9% 폭락; 미판결 의혹).<sup class="cite"><a href="#src-S5">[S5]</a></sup> 시장 구조 차원의 위험도 있다 — 에이전트가 wash trading·spoofing을 자동화하거나, 상관된 herding으로 급락과 대량 청산을 증폭할 수 있다.<sup class="cite"><a href="#src-S41">[S41]</a></sup> 거시적으로 2025년 크립토 탈취액은 $3.4B이었고 AI가 공격 비용을 낮추고 있어, 에이전트 지갑은 새로운 표적군이 됐다.<sup class="cite"><a href="#src-S16">[S16]</a></sup> 정작 사용자들은 이를 안다 — 설문에서 63.6%가 자율 AI에 자본을 맡기길 거부했다("부조종사는 yes, 선장은 no").<sup class="cite"><a href="#src-S17">[S17]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-6">
+        <h3>규제와 한국 투자자의 현실</h3>
+        <p>2026년 6월 현재 "AI 에이전트 크립토 거래"를 위한 전용 법은 어디에도 없다 — 모든 관할이 기존 틀을 적용한다. 미국은 토큰 분류(증권→SEC/상품→CFTC)가 규제를 가르고, CFTC Reg 166.3은 "알고리즘 시스템을 포함한 모든 활동을 성실히 감독해야 하며 외부 벤더 사용이 책임을 이전하지 않는다"고 못 박는다(위임 불가).<sup class="cite"><a href="#src-S42">[S42]</a></sup> EU는 MiCA가 전면 적용돼 서비스 제공자에 CASP 인가와 시장남용 탐지 소프트웨어를 요구한다.<sup class="cite"><a href="#src-S43">[S43]</a></sup> 책임 귀속의 원칙은 분명하다 — AI는 법인격이 없으므로 개발자·운영자·수혜자 등 인간이 책임지며, "자율성은 행위 방식을 바꿀 뿐 주의의무를 없애지 않는다"(Ooki DAO 선례는 DAO조차 책임 주체로 봤다).<sup class="cite"><a href="#src-S44">[S44]</a></sup></p>
+        <p>한국은 한 겹 더 까다롭다. 가상자산이용자보호법(2024-07-19 시행)은 시세조종 등 불공정거래에 1년 이상 징역 또는 부당이득 3~5배 벌금을 두고 거래소에 이상거래 상시감시를 의무화했다 — AI 자동매매라도 시세조종에 해당하면 운영자가 형사책임을 진다.<sup class="cite"><a href="#src-S45">[S45]</a></sup> 특금법의 KYC·트래블룰(100만 원 이상 이전 시 송수신자 정보 검증)은 익명 자율 온체인 송금을 사실상 막는다.<sup class="cite"><a href="#src-S46">[S46]</a></sup> 결정적으로, 법인의 거래는 단계적으로만 허용되고(일반 법인은 아직), 2026년 1월 28일부터 구글플레이가 FIU 미신고 해외 거래소 앱을 차단했다 — 바이낸스·바이빗·OKX·게이트 등이 막히고 업비트·빗썸·코인원·코빗만 남았다.<sup class="cite"><a href="#src-S47">[S47]</a></sup></p>
+        <div class="callout uncertain">
+          <strong>한국 실무 함의 — 티어로 갈린다.</strong> 룰베이스·그리드 봇(티어 a)은 국내 등록 거래소 API로 합법적으로 쓸 수 있다(거래·세무 신고 의무는 별개). 반면 LLM/자율(티어 c·d) 서비스는 대부분 미신고 해외 거래소·자율 온체인 지갑 위에 있어 정식 접근이 어렵다 — 트래블룰은 VASP를 겨냥하므로 개인의 우회(VPN/APK)에 대한 소액 집행은 드물지만, 보안·책임 주체가 불명확한 회색지대이고 미신고 거래소 이용 자체가 위법 소지가 있다. AI 자동매매·로보어드바이저에 대한 가상자산 특화 규정은 아직 부재해 기존 불공정거래·자본시장법 규율이 유추 적용되는 단계다.<sup class="cite"><a href="#src-S47">[S47]</a></sup><sup class="cite"><a href="#src-S45">[S45]</a></sup>
+        </div>
+      </section>
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">04</div>
+      <h2>비교 분석</h2>
+      <p>아래 표는 네 티어를 효용·위험·접근성 축으로 비교한다. 한 줄 요약: <b>효용이 입증된 곳일수록 "AI"가 덜 들어가 있고, "AI"가 많이 들어간 곳일수록 효용 증거가 약하다.</b> 진짜 작동하는 영역은 룰베이스 자동화와 좁은 자율 수익률 라우팅이며, 완전자율 LLM 트레이딩은 여전히 미입증 구역이다.</p>
+      <div class="table-wrap"><table>
+        <caption>표 1. AI 에이전트 코인 거래 — 티어별 비교 (2026-06 기준)</caption>
+        <thead><tr><th>축</th><th>(a) 룰베이스 봇</th><th>(b) ML/퀀트 봇</th><th>(c) LLM agentic / DeFAI</th><th>(d) 완전자율 온체인</th></tr></thead>
+        <tbody>
+          <tr><td>대표</td><td>3Commas·Pionex·Cryptohopper</td><td>Freqtrade·Trality</td><td>Wayfinder·aixbt·Bankr·Griffain</td><td>Giza ARMA·TEE 에이전트</td></tr>
+          <tr><td>의사결정</td><td>사전 규칙</td><td>통계/ML 모델</td><td>LLM 추론</td><td>LLM+자율 실행</td></tr>
+          <tr><td>커스터디</td><td>CEX API 키</td><td>API 키/셀프호스트</td><td>혼합(점진 권한)</td><td>에이전트 지갑(MPC/TEE)</td></tr>
+          <tr><td>수익 증거</td><td class="pos">조건부·검증가능(횡보장)</td><td>혼재(과적합 위험)</td><td class="neg">미입증(라이브 대부분 손실)</td><td class="neg">미입증(라우터는 보조수익)</td></tr>
+          <tr><td>토큰/시총</td><td>대개 없음(SaaS)</td><td>없음(오픈소스)</td><td class="neg">있음·-90~97% 붕괴</td><td>일부(GIZA ~$2M)</td></tr>
+          <tr><td>핵심 위험</td><td>추세장 손실</td><td>백테스트 과적합</td><td class="neg">환각·러그·토큰가≠수익</td><td class="neg">지갑탈취·프롬프트 인젝션</td></tr>
+          <tr><td>실사용 규모</td><td class="pos">큼(Pionex 500만)</td><td>중(개발자)</td><td>작음·투기 편중</td><td>좁지만 실재(ARMA $3.96B 처리)</td></tr>
+          <tr><td>한국 접근성</td><td class="pos">국내 거래소로 가능</td><td>가능(셀프호스트)</td><td class="neg">대부분 차단·우회 필요</td><td class="neg">트래블룰·앱차단 벽</td></tr>
+        </tbody>
+      </table></div>
+      <p>표가 말하는 트레이드오프는 분명하다. <b>실용을 원한다면</b> 입증된 영역은 (a)와, 좁은 자율 효용으로서 (d)의 수익률 라우터다 — 단 ARMA의 수익조차 방향성 알파가 아니라 토큰 인센티브로 보조된 금리 라우팅이고, 토큰 가치는 실사용과 무관하게 붕괴했다(실사용 ≠ 토큰 가치).<sup class="cite"><a href="#src-S32">[S32]</a></sup> <b>(c) LLM agentic/DeFAI</b>는 내러티브가 가장 컸지만 수익 증거가 가장 약하고 토큰이 가장 크게 무너진 구역이다. 한국 투자자에게는 접근성 자체가 (a)에서만 온전하다.</p>
+    </section>
+
+    <section id="risks">
+      <div class="section-kicker">05</div>
+      <h2>리스크와 기회</h2>
+      <div class="ro-grid">
+        <div class="ro-col risks-col">
+          <h3>리스크</h3>
+          <ul>
+            <li><b>지갑 탈취·프롬프트 인젝션 (높음 / 실현됨)</b> 공격면이 컨트랙트가 아니라 AI 추론. Bankrbot ~$150K 드레인(모스부호+권한 NFT), 라우터 $500K 탈취. 악성 skill/MCP가 공급망 주요 벡터.<sup class="cite"><a href="#src-S14">[S14]</a></sup><sup class="cite"><a href="#src-S15">[S15]</a></sup></li>
+            <li><b>AI-washing·러그 (높음)</b> "자율 AI" 라벨이 수동 운영의 포장인 경우. ai16z 집단소송(피크 $2.6B, 토큰 -99.9%); 토큰 ~2.2%만 graduate.<sup class="cite"><a href="#src-S5">[S5]</a></sup><sup class="cite"><a href="#src-S49">[S49]</a></sup></li>
+            <li><b>수익 미입증 (높음 / 구조적)</b> 라이브 대회 대부분 손실, 온체인 925k 지갑 -$191.7M. 토큰가≠거래수익. "도구가 시장 변화를 뒤늦게 알려주면 당신이 곧 exit liquidity"라는 2026년 회의 어휘가 이를 압축한다.<sup class="cite"><a href="#src-S1">[S1]</a></sup><sup class="cite"><a href="#src-S6">[S6]</a></sup><sup class="cite"><a href="#src-S40">[S40]</a></sup></li>
+            <li><b>시장구조·조작 (중간)</b> wash trading·spoofing 자동화, 상관된 herding이 급락·대량청산 증폭 가능. 간접 프롬프트 인젝션(오염 데이터).<sup class="cite"><a href="#src-S41">[S41]</a></sup></li>
+            <li><b>센티먼트 오염 (중간)</b> 애스트로터핑·봇 팜·가짜 AI "기자"로 CT/미디어 무드가 부분 합성 — 신호로 삼기 위험.<sup class="cite"><a href="#src-S21">[S21]</a></sup></li>
+            <li><b>한국 규제·접근 (높음, 한국 투자자)</b> 트래블룰이 익명 자율 송금 차단, 미신고 해외거래소 앱 차단, 시세조종 형사책임. 정식 접근 사실상 제한.<sup class="cite"><a href="#src-S46">[S46]</a></sup><sup class="cite"><a href="#src-S47">[S47]</a></sup></li>
+          </ul>
+        </div>
+        <div class="ro-col opps-col">
+          <h3>기회</h3>
+          <ul>
+            <li><b>좁은 자율 효용 (실재)</b> 수익률 라우터 Giza ARMA가 $3.96B 처리·25,000 인스턴스, 자동 볼트 Hyperliquid HLP가 연 20%대 — narrow·구조적 edge는 작동.<sup class="cite"><a href="#src-S32">[S32]</a></sup><sup class="cite"><a href="#src-S33">[S33]</a></sup></li>
+            <li><b>인프라 레일 성숙 (형성 중)</b> x402 결제가 누적 1억+ 트랜잭션, 리텐션·전환 개선("PoC 넘어섰다") — 단 상업 수요는 아직 얇고 절반은 인위적 활동.<sup class="cite"><a href="#src-S34">[S34]</a></sup></li>
+            <li><b>아키텍처 우위 여지 (연구)</b> 일부 에이전트 설계는 라이브 수익(AMA +40.8%); "모델보다 아키텍처·리스크 규율"이 길 — 설계로 차별화 가능.<sup class="cite"><a href="#src-S9">[S9]</a></sup></li>
+            <li><b>검증된 SaaS 봇 (토큰 무관)</b> Pionex 500만 사용자·3Commas 구독 — 토큰 투기 없이 깔끔한 비즈모델, 조건부 효용 있는 자동화.<sup class="cite"><a href="#src-S35">[S35]</a></sup></li>
+            <li><b>VC 자금 집중 (자본)</b> 2025 크립토 VC 40센트/달러가 AI+크립토. 명명된 에쿼티 라운드(Ambient $7.2M, Morpho $175M)가 하드머니 신호.<sup class="cite"><a href="#src-S48">[S48]</a></sup></li>
+            <li><b>보안 표준화 (대응)</b> TEE 자기커스터디, SlowMist 5계층 프레임워크, x402 정책엔진 — 공격면을 줄이는 인프라가 빠르게 등장.<sup class="cite"><a href="#src-S27">[S27]</a></sup><sup class="cite"><a href="#src-S15">[S15]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="section-kicker">06</div>
+      <h2>결론과 전망</h2>
+      <p>핵심 질문들에 직접 답한다.</p>
+      <ul>
+        <li><b>"AI 에이전트로 코인 거래"란?</b> 룰베이스 봇부터 완전자율 온체인 에이전트까지 4티어 스펙트럼. 한 단어로 묶지 말 것 — 효용과 위험이 티어마다 다르다.<sup class="cite"><a href="#src-S29">[S29]</a></sup></li>
+        <li><b>시장 규모는?</b> 피크 ~$20B(2025-01)에서 협의 $3.3B로 수축. 죽은 게 아니라 하이프 코호트가 터지고 효용 코어로 집중됐다.<sup class="cite"><a href="#src-S4">[S4]</a></sup><sup class="cite"><a href="#src-S3">[S3]</a></sup></li>
+        <li><b>돈을 버나?</b> 자율 LLM 트레이딩의 지속적 우위는 미입증 — 라이브 대부분 손실. 단 좁은 자율 효용(수익률 라우팅)·구조적 자동 전략(마켓메이킹 볼트)은 작동. "토큰이 올랐다"와 "에이전트가 번다"를 절대 혼동 말 것.<sup class="cite"><a href="#src-S1">[S1]</a></sup><sup class="cite"><a href="#src-S33">[S33]</a></sup></li>
+        <li><b>가장 큰 리스크는?</b> 지갑 탈취(추론이 공격면), AI-washing/러그, 그리고 수익 미입증. 한국 투자자에겐 규제·접근성이 먼저.<sup class="cite"><a href="#src-S14">[S14]</a></sup><sup class="cite"><a href="#src-S47">[S47]</a></sup></li>
+      </ul>
+      <p><b>유형별로 무엇을 해야 하나 — 매수 추천이 아니라 위험 조정 관점의 상대 비교다.</b> <em>실사용 목적</em>이라면 입증된 영역(룰베이스/그리드 봇)에서 시작하되 전략이 현 시장 국면과 맞는지를 끊임없이 점검해야 한다(set-and-forget는 풀사이클에서 손실).<sup class="cite"><a href="#src-S35">[S35]</a></sup> <em>투자 노출</em>을 원한다면 사다리의 위쪽(토큰 직매수)이 가장 투기적이고, 하드머니 신호는 평판 VC의 에쿼티 라운드와 실매출·리텐션이다 — 토큰 시총을 비즈 매출로 착각하지 말 것(Virtuals 매출은 -96% 빠졌다).<sup class="cite"><a href="#src-S49">[S49]</a></sup><sup class="cite"><a href="#src-S48">[S48]</a></sup> <em>빌더</em>라면 모델 크기가 아니라 아키텍처·리스크 규율·TEE 커스터디·좁은 잘 정의된 과제에 승부를 걸어야 한다.<sup class="cite"><a href="#src-S9">[S9]</a></sup><sup class="cite"><a href="#src-S30">[S30]</a></sup> <em>한국 투자자</em>라면 정식 접근 가능 채널(국내 거래소+봇)과 규제 경계를 먼저 확인하고, 해외 서비스 우회의 책임·보안 공백을 직시해야 한다.<sup class="cite"><a href="#src-S47">[S47]</a></sup></p>
+      <p><b>무엇을 지켜볼 것인가.</b> ① 온체인으로 검증 가능한 라이브 트랙레코드의 등장 여부 — 감사된 다기간 라이브 PnL이 나오면 게임이 바뀐다.<sup class="cite"><a href="#src-S1">[S1]</a></sup> ② x402·AgentKit 같은 결제·실행 레일의 실수요가 인위적 활동을 넘어 진짜 가맹점으로 확산되는지.<sup class="cite"><a href="#src-S34">[S34]</a></sup> ③ TEE 자기커스터디·정책엔진이 프롬프트 인젝션 사건을 실제로 줄이는지.<sup class="cite"><a href="#src-S15">[S15]</a></sup> ④ 한국 2단계 입법과 법인거래 확대, AI 자동매매 특화 규정의 등장.<sup class="cite"><a href="#src-S47">[S47]</a></sup> 그리고 이 증거를 만들 인프라가 이미 개발 중이라는 점도 함께 봐야 한다 — TEE 자기커스터디, 정책 엔진, 의도 기반 실행, SlowMist 5계층 같은 장치가 "감사 가능한 라이브 실행"을 가능케 하는 방향으로 움직인다.<sup class="cite"><a href="#src-S27">[S27]</a></sup> <b>결론을 뒤집을 증거</b>는 명확하다 — 독립 감사된 라이브 수익 트랙레코드가 다수 등장하거나, 결제 레일의 진짜 상업 수요가 확인되면, "미입증" 판단은 빠르게 "초기 효용 입증"으로 바뀐다.</p>
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">07</div>
+      <h2>참고자료</h2>
+      <ol>
+        <li id="src-S1"><span><a href="https://arxiv.org/abs/2605.29174" rel="noopener">Paper Agents, Paper Gains — DeFi 투자 에이전트 온체인 실증</a><span class="tier tier-a">A</span><span class="src-meta">paper (arXiv preprint) · 2026-05-27 · accessed 2026-06-14</span></span></li>
+        <li id="src-S2"><span><a href="https://www.bankless.com/the-ai-agent-memecoin-thesis-panteras-matthew-stephenson" rel="noopener">CoI — Paper Agents 1저자의 Pantera VC 소속</a><span class="tier tier-b">B</span><span class="src-meta">firm bio + 팟캐스트 · accessed 2026-06-14</span></span></li>
+        <li id="src-S3"><span><a href="https://www.coingecko.com/en/categories/ai-agents" rel="noopener">AI Agents 섹터 시총 — CoinGecko vs CoinMarketCap</a><span class="tier tier-a">A</span><span class="src-meta">data aggregator (live) · 2026-06-14 · accessed 2026-06-14</span></span></li>
+        <li id="src-S4"><span><a href="https://crypto.news/ai-agent-market-cap-down-to-6-6b-as-top-tokens-market-caps-bleed-in-double-digits/" rel="noopener">섹터 peak→bust 궤적 ($20.2B→$6.52B)</a><span class="tier tier-b">B</span><span class="src-meta">거래소 리서치/뉴스 · 2025-02 · accessed 2026-06-14</span></span></li>
+        <li id="src-S5"><span><a href="https://www.claimdepot.com/cases/ai16z-class-action-alleges-founders-faked-ai-agent-misled-investors-in-26b-crypto-scheme" rel="noopener">ai16z/ElizaOS 사기 집단소송 (SDNY, 2026-04-20)</a><span class="tier tier-b">B</span><span class="src-meta">법원 케이스 트래커 + 뉴스 · 2026-04 · accessed 2026-06-14</span></span></li>
+        <li id="src-S6"><span><a href="https://nof1.ai/" rel="noopener">Alpha Arena S1 — 프론티어 LLM 실자금 라이브 거래</a><span class="tier tier-b">B</span><span class="src-meta">라이브 대회 (Hyperliquid) · 2025-10~11 · accessed 2026-06-14</span></span></li>
+        <li id="src-S7"><span><a href="https://arxiv.org/html/2510.02209v2" rel="noopener">StockBench — LLM 에이전트 실시장 수익성 (홀드아웃)</a><span class="tier tier-a">A</span><span class="src-meta">paper · 2025-10 · accessed 2026-06-14</span></span></li>
+        <li id="src-S8"><span><a href="https://www.bloomberg.com/news/articles/2026-05-06/ai-bots-auditioning-for-wall-street-trading-are-mostly-losing" rel="noopener">예측시장 AI 거래 — 모든 프론티어 모델 손실</a><span class="tier tier-b">B</span><span class="src-meta">독립 리서치 보도(Bloomberg) · 2026-05-06 · accessed 2026-06-14</span></span></li>
+        <li id="src-S9"><span><a href="https://arxiv.org/abs/2510.11695" rel="noopener">Agent Market Arena — 라이브 멀티마켓, "아키텍처>모델"</a><span class="tier tier-a">A</span><span class="src-meta">paper (라이브 eval) · 2025-10-31 · accessed 2026-06-14</span></span></li>
+        <li id="src-S10"><span><a href="https://numer.ai/fund" rel="noopener">Numerai — AI 헤지펀드 다년 라이브 수익(주식·경계사례)</a><span class="tier tier-b">B</span><span class="src-meta">펀드 공시 + 뉴스 · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S11"><span><a href="https://www.forexgdp.com/scams/ai-trading-bot-scams-exposed/" rel="noopener">벤더 성과 주장 — 존재 B, 진실 D + 사기 패턴</a><span class="tier tier-c">C</span><span class="src-meta">벤더/교육 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S12"><span><a href="https://arxiv.org/html/2602.14233v1" rel="noopener">백테스트 과적합·look-ahead·생존편향 (Look-Ahead-Bench)</a><span class="tier tier-a">A</span><span class="src-meta">paper + 교육 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S13"><span><a href="https://www.tradingview.com/news/cointelegraph:882a6fa02094b:0-almost-all-ai-agents-are-just-memecoins-that-talk/" rel="noopener">"거의 모든 AI 에이전트는 말하는 메모코인" — 토큰가≠수익</a><span class="tier tier-b">B</span><span class="src-meta">트레이드 저널리즘(Cointelegraph) · 2025-01 · accessed 2026-06-14</span></span></li>
+        <li id="src-S14"><span><a href="https://oecd.ai/en/incidents/2026-05-04-4a73" rel="noopener">Grok/Bankrbot 프롬프트 인젝션 지갑 탈취</a><span class="tier tier-a">A</span><span class="src-meta">OECD AI 사건등록부 + 보안사 · 2026-05-04 · accessed 2026-06-14</span></span></li>
+        <li id="src-S15"><span><a href="https://www.coindesk.com/tech/2026/04/13/ai-agents-are-set-to-power-crypto-payments-but-a-hidden-flaw-could-expose-wallets" rel="noopener">SlowMist/CertiK — 구조적 취약성, 악성 skill/MCP</a><span class="tier tier-a">A</span><span class="src-meta">보안사 + 대형 언론 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S16"><span><a href="https://www.theblock.co/post/382477/crypto-hack-2025-chainalysis" rel="noopener">2025 크립토 탈취 $3.4B, AI가 공격비용 낮춤 (Chainalysis)</a><span class="tier tier-a">A</span><span class="src-meta">Chainalysis 리포트 · 2025-12~2026-01 · accessed 2026-06-14</span></span></li>
+        <li id="src-S17"><span><a href="https://en.cryptonomist.ch/2026/06/03/ai-crypto-trading-trust-survey/" rel="noopener">투자자 신뢰 서베이 — 63.6% 자율 거래 거부</a><span class="tier tier-c">C</span><span class="src-meta">서베이 보도 · 2026-06-03 · accessed 2026-06-14</span></span></li>
+        <li id="src-S18"><span><a href="https://www.cryptopolitan.com/defai-ai-agents-desci-2025-decline/" rel="noopener">2025 내러티브 붕괴 — 가격·마인드셰어</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 (S-strong) · 2025-04-04 · accessed 2026-06-14</span></span></li>
+        <li id="src-S19"><span><a href="https://www.itiger.com/news/2509278202" rel="noopener">빌더 회의론 + 플래그십 -75~90% (Blockworks 서베이)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 (S-strong) · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S20"><span><a href="https://www.spotedcrypto.com/crypto-ai-agents-2026-dominant-narrative-infrastructure/" rel="noopener">"회복/성숙 2026" 카운터 내러티브 (출처 디스카운트)</a><span class="tier tier-c">C</span><span class="src-meta">시장 논평/거래소 블로그 (S-weak) · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S21"><span><a href="https://futurism.com/artificial-intelligence/financial-journalists-accused-ai-fakes" rel="noopener">센티먼트 신호 오염 — 애스트로터핑/봇/가짜 AI 기자</a><span class="tier tier-c">C</span><span class="src-meta">블로그+뉴스 (S-weak~med) · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S22"><span><a href="https://arxiv.org/pdf/2601.04583" rel="noopener">4계층 에이전트 스택 + 하드 한계 (학술)</a><span class="tier tier-a">A</span><span class="src-meta">paper (arXiv:2601.04583) · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S23"><span><a href="https://github.com/elizaOS/eliza" rel="noopener">ElizaOS — 최다 배포 오픈소스 에이전트 프레임워크 (코드)</a><span class="tier tier-a">A</span><span class="src-meta">code repo · v2.0.3 (2026-05) · accessed 2026-06-14</span></span></li>
+        <li id="src-S24"><span><a href="https://www.bitget.com/academy/what-is-game-by-virtuals-game-and-how-does-it-work" rel="noopener">GAME by Virtuals — 로우코드 프레임워크 (HLP/LLP)</a><span class="tier tier-b">B</span><span class="src-meta">거래소 아카데미 · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S25"><span><a href="https://docs.olas.network/open-autonomy/get_started/what_is_an_agent_service/" rel="noopener">Olas/Open Autonomy — 결정론적 멀티에이전트 FSM</a><span class="tier tier-a">A</span><span class="src-meta">프로젝트 docs · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S26"><span><a href="https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/finance--crypto.md" rel="noopener">MCP(크립토) — 에이전트 tool-use 표준</a><span class="tier tier-a">A</span><span class="src-meta">큐레이트 repo + 벤더 · 2024말~2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S27"><span><a href="https://github.com/coinbase/agentkit" rel="noopener">커스터디 모델 — CEX API / MPC / TEE (Coinbase·Phala)</a><span class="tier tier-a">A</span><span class="src-meta">code repo + 벤더 docs · 2024–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S28"><span><a href="https://1inch.com/blog/post/how-ai-agents-execute-on-chain-trades" rel="noopener">의도기반 실행 + decide-vs-execute (solver)</a><span class="tier tier-b">B</span><span class="src-meta">벤더 블로그 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S29"><span><a href="https://coinpaprika.com/education/ai-agents-in-crypto-and-defi-what-they-actually-do-today/" rel="noopener">정의 스펙트럼 — 봇 vs 에이전트 4티어</a><span class="tier tier-b">B</span><span class="src-meta">데이터사이트/벤더 교육 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S30"><span><a href="https://www.coingecko.com/learn/ai-agent-market-map-hype-ends-technology-continues" rel="noopener">"narrow는 되고 fully-autonomous는 실패" — 효용 점검</a><span class="tier tier-b">B</span><span class="src-meta">데이터사이트 교육 · 2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S31"><span><a href="https://www.coingecko.com/en/coins/virtual-protocol" rel="noopener">Virtuals Protocol — 런치패드 리더, peak vs now</a><span class="tier tier-b">B</span><span class="src-meta">데이터 + 프로젝트 PR · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S32"><span><a href="https://defillama.com/protocol/giza" rel="noopener">Giza ARMA — 작동하는 자율 수익률 라우터 (steelman)</a><span class="tier tier-b">B</span><span class="src-meta">DefiLlama + 프로젝트 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S33"><span><a href="https://www.vaasblock.com/news/hyperliquid-hlp-vault-economics-perp-dex-2026/" rel="noopener">Hyperliquid HLP — 지속 수익 자동전략 (경계사례)</a><span class="tier tier-b">B</span><span class="src-meta">애널리틱스 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S34"><span><a href="https://www.coindesk.com/markets/2026/03/11/coinbase-backed-ai-payments-protocol-wants-to-fix-micropayment-but-demand-is-just-not-there-yet" rel="noopener">x402 결제 — 강세(Chainalysis) vs 수요 회의(CoinDesk)</a><span class="tier tier-b">B</span><span class="src-meta">독립 애널리틱스 + 대형 언론 · 2026-03~06 · accessed 2026-06-14</span></span></li>
+        <li id="src-S35"><span><a href="https://www.altrady.com/blog/crypto-bots/are-ai-crypto-trading-bots-profitable-2026" rel="noopener">클래식 봇 — Pionex 대규모 실사용, 조건부 edge</a><span class="tier tier-c">C</span><span class="src-meta">테스트 리뷰 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S36"><span><a href="https://www.coingecko.com/learn/top-bittensor-subnets-dtao" rel="noopener">Bittensor(TAO)/Fetch(FET) — 인프라 생존자</a><span class="tier tier-b">B</span><span class="src-meta">데이터+분석 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S37"><span><a href="https://www.coingecko.com/en/coins/aixbt-by-virtuals" rel="noopener">aixbt — 분석 에이전트(KOL), peak vs now</a><span class="tier tier-b">B</span><span class="src-meta">데이터+뉴스 · 2024–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S38"><span><a href="https://www.coindesk.com/tech/2024/12/10/the-truth-terminal-ai-crypto-s-weird-future" rel="noopener">Truth Terminal/GOAT — "AI agent szn" 내러티브 기원</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 (S-strong) · 2024-10~12 · accessed 2026-06-14</span></span></li>
+        <li id="src-S39"><span><a href="https://www.bankless.com/read/the-15-most-influential-ai-agents-on-twitte5" rel="noopener">피크-하이프 캐논 리스트 + 토큰생성 -99.5%</a><span class="tier tier-b">B</span><span class="src-meta">미디어 블로그 + 트레이드프레스 (S-strong) · 2024–2025 · accessed 2026-06-14</span></span></li>
+        <li id="src-S40"><span><a href="https://blog.kyberswap.com/how-ai-agents-trade-crypto-in-2026-defi-skills-mcp-and-execution/" rel="noopener">"wrapper/exit liquidity" 2026 회의 어휘 + $500K 절도</a><span class="tier tier-c">C</span><span class="src-meta">블로그+뉴스 (S-weak) · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S41"><span><a href="https://www.ccn.com/education/crypto/ai-agents-could-manipulate-crypto-markets/" rel="noopener">시스템/시장구조 리스크 — wash/spoofing/herding</a><span class="tier tier-c">C</span><span class="src-meta">크립토 교육 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S42"><span><a href="https://www.sec.gov/newsroom/speeches-statements/sec-cftc-project-crypto-090225" rel="noopener">미국 규제 — SEC/CFTC Project Crypto, 위임불가 감독</a><span class="tier tier-a">A</span><span class="src-meta">규제기관 1차 + 컴플라이언스 · 2025-09~2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S43"><span><a href="https://www.esma.europa.eu/sites/default/files/2025-04/ESMA75-453128700-1408_Final_Report_MiCA_Guidelines_on_prevention_and_detection_of_market_abuse.pdf" rel="noopener">EU MiCA — CASP 인가 + 시장남용·알고리즘 감시</a><span class="tier tier-a">A</span><span class="src-meta">ESMA 1차 + 로펌 alert · 2025-01~04 · accessed 2026-06-14</span></span></li>
+        <li id="src-S44"><span><a href="https://www.cftc.gov/PressRoom/PressReleases/8715-23" rel="noopener">자율 에이전트 책임 — 인간 책임 + Ooki DAO 선례</a><span class="tier tier-a">A</span><span class="src-meta">규제기관 1차 + 분석 · 2023-06 / 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S45"><span><a href="https://www.fsc.go.kr/po010101/82682" rel="noopener">한국 — 가상자산이용자보호법(2024-07-19 시행)</a><span class="tier tier-a">A</span><span class="src-meta">금융위 1차(보도자료) · 2024-07-18 · accessed 2026-06-14</span></span></li>
+        <li id="src-S46"><span><a href="https://www.alchera.ai/resource/blog/ekyc-special-money-act-kyc-response" rel="noopener">한국 — 특금법 KYC/트래블룰 + 익명 온체인 차단</a><span class="tier tier-b">B</span><span class="src-meta">산업/뉴스 요약 · 2024–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S47"><span><a href="https://www.dt.co.kr/article/12040926" rel="noopener">한국 — 법인거래 단계적 허용 + 해외거래소 앱 차단</a><span class="tier tier-b">B</span><span class="src-meta">로펌 인사이트 + 뉴스 · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S48"><span><a href="https://www.coindesk.com/business/2026/04/18/ai-is-increasingly-eating-into-vc-fundings-and-here-is-how-crypto-firms-are-adapting" rel="noopener">투자 — 크립토 VC의 AI 집중, 명명된 에쿼티 라운드</a><span class="tier tier-b">B</span><span class="src-meta">뉴스(펀딩 트래커) · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S49"><span><a href="https://www.datawallet.com/crypto/what-is-virtuals-protocol" rel="noopener">투자 — 비즈모델 + 토큰가≠매출(Virtuals -96%)</a><span class="tier tier-b">B</span><span class="src-meta">분석/익스플레이너 · 2024–2026 · accessed 2026-06-14</span></span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="methodology" id="methodology">
+  <div class="inner">
+    <h2>방법론</h2>
+    <p>작성일 2026-06-14. 8개 관점(정의·스펙트럼 / 시장 지형 / 기술 아키텍처 / 성과·실증 / 리스크·회의론 / 규제·법률 / 센티먼트·내러티브 / 투자·사업 기회)으로 병렬 리서치 후, 회의(skeptic) 패스와 3건의 청구검증(Paper Agents 연구 원문·섹터 시총·보안 사건)을 추가 수행했다. 총 80여 개 1차/2차 소스를 검토해 49개로 통합(deduplicated). 그중 tier-A(arXiv 논문·SEC/금융위/CFTC/ESMA 1차·OECD 사건등록부·Chainalysis·코드 직접 확인·라이브 데이터)가 다수다. 최신성(recency) 적용: 최근 12~18개월 우선, 모든 수치·시세에 날짜 명기.</p>
+    <p>한계: (1) 토큰 시총·시세는 금융 애그리게이터에 의존하며 동일 라벨에서도 출처 간 큰 차이(예: AI Agents 카테고리 $3.3B vs $2.53B)가 있어 출처·카테고리·날짜를 함께 표기하고 불확실로 다뤘다. (2) 프로젝트·벤더의 성과·매출·사용 주장은 "주장의 존재"는 B, "진실"은 독립·온체인 검증 전까지 D로 등급했다. (3) 가장 인용된 약세 연구(Paper Agents)는 1저자가 Pantera VC이고, "회복" 강세 글은 거래소·홍보 매체가 많아 이해상충을 양방향으로 명시했다. (4) 센티먼트는 1차 커뮤니티 스레드를 직접 읽지 못하고 매체 요약·시장 프록시에 의존했으며 애스트로터핑 오염을 디스카운트했다. (5) 자율 LLM 트레이딩의 수익성·섹터의 "성숙" 여부는 결국 미래에 달린 문제라 미해결로 남겼다. <b>council: grok (1 reviewer; codex stdin 행으로 중단)</b> — 외부 모델 적대적 검토 1회 수행, 9개 지적을 근거 대조 후 범위 한정·균형 보정으로 반영(증거의 과잉 일반화 축소, 한국 티어별 접근성 구분, 공격면·생존 사례 범위 명시, 모델 vs 아키텍처 표현 조정 등). <b>humanize: applied</b>(한국어 자연화 패스 수행).</p>
+    <p>본 보고서는 정보 제공 목적의 리서치 산출물이며 투자 권유나 매매 추천이 아니다. 암호화폐·AI 에이전트 거래는 원금 전액 손실 위험이 크고, 한국에서는 미신고 해외 거래소 이용이 특금법상 불법일 수 있다. 모든 판단과 책임은 본인에게 있다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대조 실험 — 일반응답 vs deep-research 스킬 (엔비디아 Rubin 한국 수혜주)</title>
+<style>
+  :root{--bg:#0e1014;--card:#171a21;--ink:#e7e9ee;--mut:#9aa3af;--faint:#6b7280;--line:#272c36;
+    --a:#76b900;--a2:#0b6e63;--b:#3b82f6;--warn:#d9a514;--neg:#e06a4a;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 22px 90px}
+  h1{font-size:27px;line-height:1.3;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;border-left:3px solid var(--a);padding-left:11px}
+  h3{font-size:16px;margin:22px 0 8px;color:#cdd3db}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:8px}
+  a{color:#9fd356}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:20px 0;font-size:15px;color:#d7dbe2}
+  .lead b{color:#fff}
+  /* open / preview */
+  .panes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  @media(max-width:820px){.panes{grid-template-columns:1fr}}
+  .pane{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pane .ph{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pane .ph b{font-size:15px}
+  .tag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px}
+  .tag.ctrl{background:#3a2a14;color:#f0c074}
+  .tag.exp{background:#15311b;color:#86d06a}
+  .pane iframe{width:100%;height:340px;border:0;background:#fff}
+  .mdview{margin:0;height:340px;overflow:auto;padding:14px 16px;background:#0c0e12;color:#c4cad3;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .open{font-size:12.5px;background:#222732;color:#cfe8a8;padding:5px 11px;border-radius:7px;text-decoration:none;white-space:nowrap}
+  .open:hover{background:#2c3340}
+  /* table */
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#1d212a;color:#cdd3db;font-size:13px}
+  td.metric{color:#cdd3db;font-weight:600;white-space:nowrap}
+  td.ctrlv{color:#f0c074}
+  td.expv{color:#86d06a;font-weight:700}
+  td.gap{color:#fff;font-weight:700}
+  .mut{color:var(--faint);font-size:12px}
+  /* bar charts */
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  @media(max-width:820px){.charts{grid-template-columns:1fr}}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .chart .ct{font-size:13.5px;font-weight:700;margin-bottom:2px}
+  .chart .cs{font-size:11.5px;color:var(--faint);margin-bottom:10px}
+  .chart svg{width:100%;height:auto;display:block}
+  .lg-ctrl{fill:#caa15a}.lg-exp{fill:#76b900}
+  .bl{fill:#9aa3af;font-size:11px}.bv{fill:#e7e9ee;font-size:11px;font-weight:700}
+  .legend{font-size:12px;color:var(--mut);margin:6px 0 0}
+  .legend span{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .qual{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:12px 0}
+  .qual details{border-bottom:1px solid var(--line);padding:12px 0}
+  .qual details:last-child{border-bottom:0}
+  .qual summary{cursor:pointer;font-weight:700;font-size:15px;color:#e7e9ee}
+  .qual summary .bad{color:var(--neg);font-weight:800;font-size:12px;margin-left:6px}
+  .qual p{margin:9px 0 2px;font-size:14px;color:#c4cad3}
+  .qual .ctrlbox{background:#2a1d14;border:1px solid #5a3a1a;border-radius:8px;padding:8px 11px;font-size:13px;color:#f0d8b8;margin:6px 0}
+  .qual .expbox{background:#132317;border:1px solid #2c5a32;border-radius:8px;padding:8px 11px;font-size:13px;color:#cfe8c0;margin:6px 0}
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  @media(max-width:820px){.verdict{grid-template-columns:1fr}}
+  .vcol{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+  .vcol.c1{background:#1c1710}.vcol.c2{background:#121e15}
+  .vcol h3{margin:0 0 8px}.vcol ul{margin:0;padding-left:18px;font-size:14px;color:#c4cad3}
+  .vcol li{margin-bottom:6px}
+  .disc{background:#2a1d14;border:1px solid #5a3a1a;border-radius:10px;padding:13px 16px;font-size:13px;color:#f0d8b8;margin-top:26px}
+  .foot{color:var(--faint);font-size:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>같은 질문, 두 가지 방식 — 일반응답 vs deep-research 스킬</h1>
+<div class="sub">주제: 엔비디아 Rubin/Vera Rubin · 젠슨 황 내한 한국 수혜주 · 기준일 2026-06-15 · 단일 출처 metrics.json</div>
+
+<div class="lead">
+<b>이 실험이 비교하는 것:</b> 차이는 "웹검색 도구의 유무"가 <b>아니다</b> — 두 트랙 모두 웹검색을 썼다. 차이는 <b>구조화 리서치 스킬(다관점 팬아웃 · 엔티티 전수 스윕 · 증거 원장 · 회의론·반증 검증 · 외부 LLM council · 한국어 humanize)의 유무</b>다. 왼쪽은 클로드코드에 그냥 프롬프트를 던진 1패스 응답(클로드코드가 실제 출력하는 마크다운 그대로), 오른쪽은 <code>deep-research-report</code> 스킬을 풀 가동한 결과다.
+</div>
+
+<h2>① 양쪽 산출물 — 바로 열기 / 미리보기</h2>
+<div class="panes">
+  <div class="pane">
+    <div class="ph"><b>일반응답 <span class="tag ctrl">대조군</span></b><a class="open" href="no-skill-answer.md" target="_blank">.md 원문 열기 ↗</a></div>
+    <pre class="mdview"># 엔비디아 Rubin / Vera Rubin · 젠슨 황 내한 — 한국 수혜주 정리
+
+*일반응답(대조군) · deep-research 스킬 미사용 · 웹검색 5회 1패스 · 기준일 2026-06-15*
+
+> ⚠️ 먼저 한계부터. 이건 빠른 1패스 답변입니다. 다관점 팬아웃·증거원장·반증 검증·외부 council 같은 구조화 리서치 파이프라인을 쓰지 않았고, 웹검색을 5회만 돌린 얕은 근거라 1차 출처(공시·IR) 교차검증을 하지 않았습니다(언론·블로그 요약 의존). 종목 연결강도 등급·반증 라운드·정량 차트도 없습니다. "거론된다 ≠ 실제 수혜 ≠ 계약·실적"이며, 투자 자문이 아닙니다.
+
+## 핵심 사실 요약
+- Rubin / Vera Rubin: Rubin GPU는 2개 레티클급 다이 + 288GB HBM4(8스택), Vera CPU 88코어. NVL144 랙. 2026 하반기 양산.
+- HBM4가 Rubin의 병목이자 핵심 — SK하이닉스·삼성전자·마이크론 공급 경쟁.
+- 젠슨 황 내한: LG전자·NAVER·SK텔레콤 등 단기 급등 후 차익실현 되돌림.
+
+## ① HBM · 메모리
+- SK하이닉스 — HBM 1위, Rubin용 HBM4 핵심 공급사.
+- 삼성전자 — HBM4·파운드리·HBM5 장기협력 논의.
+
+## ② 후공정 · 장비
+- 한미반도체 — HBM TC 본더 세계 1위.
+- 이오테크닉스 / 엠케이전자 / 윈팩 / 티에프이 / 오픈엣지테크놀로지 — 후공정·소재·IP 테마.
+
+## ③ 기판 · PCB · MLCC
+- 삼성전기 — AI 서버용 MLCC + FC-BGA.
+- LG이노텍 — FC-BGA 고부가 기판.
+
+## ④ 네트워킹 · 광 (CPO)
+- 광통신 소부장(라이콤/오이솔루션 등) — Spectrum-X 포토닉스 테마.
+- 광모듈 관련주 — Lumentum·Coherent 투자 이후 강세.
+
+## ⑤ 전력 · 인프라
+- HD현대일렉트릭 / 효성중공업 / LS ELECTRIC — 변압기·전력기기.
+- 대한전선 / 일진전기 / 산일전기 / LS전선 — 전선·케이블.
+
+## ⑥ 냉각 · 데이터센터
+- 냉각/액침·수냉 테마주 (구체 종목은 검증 필요)
+
+## ⑦ 수요 · 소버린 AI · SW
+- NAVER / SK텔레콤 / KT / LG전자 — 소버린·피지컬AI 협력 후보.
+
+## ⑧ 로보틱스 · 피지컬 AI
+- 레인보우로보틱스 / 두산로보틱스 / 로보티즈 / 티로보틱스 — 피지컬AI 테마.
+
+## 한눈에 — 연결 강도(주관적 직관)
+직접·강(SK하이닉스·삼성전자·한미반도체) → 실적연동·중(삼성전기·HD현대일렉트릭·효성중공업) → 간접·테마(광통신·전선·로봇·SW). 단, 이 등급은 체계적 검증 없이 1패스로 매긴 것이며 매출 노출도·계약 실체는 확인하지 않았습니다.
+
+---
+방법론: 스킬 없이 웹검색 5회 + 모델 지식으로 한 번에 작성. 1차 출처 검증·반증·council·humanize 없음. 차트 0. 거론 종목 약 30개.
+면책: 정보 제공 목적이며 투자 자문·매매 권유가 아닙니다.
+
+  (↑ 클로드코드가 실제로 출력하는 마크다운 원문 그대로. 전체는 .md 열기 링크 참조)</pre>
+  </div>
+  <div class="pane">
+    <div class="ph"><b>deep-research 스킬 <span class="tag exp">실험군</span></b><a class="open" href="report.html" target="_blank">새 탭에서 열기 ↗</a></div>
+    <iframe src="report.html" title="skill report"></iframe>
+  </div>
+</div>
+
+<h2>② 정량 비교 (metrics.json 단일 출처)</h2>
+<table>
+<tr><th>지표</th><th>일반응답(대조군)</th><th>스킬(실험군)</th><th>격차</th></tr>
+<tr><td class="metric">소요시간</td><td class="ctrlv">2.1분 (127초)</td><td class="expv">51.8분 (3,110초)</td><td class="gap">24.5×</td></tr>
+<tr><td class="metric">한글 자수(字)</td><td class="ctrlv">1,210자</td><td class="expv">14,257자</td><td class="gap">11.8×</td></tr>
+<tr><td class="metric">어절수</td><td class="ctrlv">551 어절</td><td class="expv">7,185 어절</td><td class="gap">13.0×</td></tr>
+<tr><td class="metric">생성 토큰(output)<div class="mut">메인 오케스트레이터 실측</div></td><td class="ctrlv">28,383</td><td class="expv">472,973<div class="mut">+ 서브에이전트 별도</div></td><td class="gap">16.7×</td></tr>
+<tr><td class="metric">총 처리 토큰<div class="mut">(캐시 read 포함, 실측)</div></td><td class="ctrlv">1,158,423</td><td class="expv">44,860,473</td><td class="gap">38.7×</td></tr>
+<tr><td class="metric">서브에이전트 토큰</td><td class="ctrlv">0<div class="mut">연구용 서브에이전트 없음</div></td><td class="expv">977,642<div class="mut">20개 실측 합</div></td><td class="gap">스킬에만</td></tr>
+<tr><td class="metric">API 종량제 환산 비용<div class="mut">Opus 4.8 단가, 구독 청구액 아님</div></td><td class="ctrlv">≈ $3.2</td><td class="expv">≈ $42 (메인) + ~$10 서브 ≈ <b>$50</b><div class="mut">cache_read가 52%인데 1/10 단가</div></td><td class="gap">약 13~16×</td></tr>
+<tr><td class="metric">디자인 / 형식</td><td class="ctrlv">마크다운 텍스트<div class="mut">native 형식, 가공 없음</div></td><td class="expv">디자인된 HTML 보고서</td><td class="gap">방법론이 핵심</td></tr>
+<tr><td class="metric">웹검색·도구 호출</td><td class="ctrlv">5회</td><td class="expv">≈375회<div class="mut">서브에이전트 도구호출 합</div></td><td class="gap">~75×</td></tr>
+<tr><td class="metric">소스 수(인용)</td><td class="ctrlv">9</td><td class="expv">106 <span class="mut">(정독 100+ 거의 전량 반영)</span></td><td class="gap">~11.8×</td></tr>
+<tr><td class="metric">본문 인용 수</td><td class="ctrlv">12</td><td class="expv">163</td><td class="gap">~13.6×</td></tr>
+<tr><td class="metric">검증/반증 라운드</td><td class="ctrlv">0</td><td class="expv">4 (회의론1+검증3)<div class="mut">+ council 2 reviewers</div></td><td class="gap">0 → 4</td></tr>
+<tr><td class="metric">외부 LLM council</td><td class="ctrlv">없음</td><td class="expv">grok + codex (2)<div class="mut">적출 ~20건 중 18건 반영</div></td><td class="gap">0 → 2</td></tr>
+<tr><td class="metric">차트(SVG)</td><td class="ctrlv">0</td><td class="expv">4</td><td class="gap">0 → 4</td></tr>
+<tr><td class="metric">표</td><td class="ctrlv">0 (불릿 리스트)</td><td class="expv">2 (비교표+마스터표)</td><td class="gap">근거·밀도 차이</td></tr>
+<tr><td class="metric">다룬 종목</td><td class="ctrlv">~30</td><td class="expv">60+ <span class="mut">(스크리닝 100+)</span></td><td class="gap">~2×, 등급화</td></tr>
+<tr><td class="metric">종목 연결강도 등급</td><td class="ctrlv">주관적 직관 1줄</td><td class="expv">4등급 사다리 + 출처</td><td class="gap">정성→정량</td></tr>
+</table>
+<div class="lead" style="font-size:13.5px"><b>※ 토큰 — 추정이 아니라 실측:</b> 클로드코드 세션 트랜스크립트(JSONL)의 usage를 두 트랙의 타임스탬프 구간으로 나눠 합산했다. 일반응답도 <b>0이 아니다</b> — 생성 28,383토큰, 캐시 포함 총 처리 1,158,423토큰을 썼다(웹검색 5회 결과가 cache로 누적). 스킬은 메인 오케스트레이터만 생성 472,973·총 처리 약 4,486만 토큰에, <b>서브에이전트 20개 977,642토큰이 별도로</b> 더해진다. 가장 직관적 비교는 <b>생성 토큰 약 16.7배, 총 처리 약 38.7배</b>. 단 양 트랙 모두 council 외부 CLI(grok/codex) 토큰은 미포함이다. <b>비용으로 보면</b> Opus 4.8 종량제 단가 환산 시 스킬 메인 ≈ $42(+서브 ~$10 ≈ $50), 일반응답 ≈ $3.2 — 약 13~16배다. 그 4,486만 중 4,350만(cache_read)은 1/10 단가($0.5/M)라 비용 기여가 $21.8(52%)에 그친다 — '4천만'은 <b>처리량이지 그만큼 비싼 게 아니다</b>. <b>이 달러는 종량제(API) 환산치이며 Max/Pro 구독 청구액이 아니다</b>(구독은 토큰당 과금이 아니라 5시간 윈도우 한도).</div>
+
+<div class="charts">
+  <div class="chart">
+    <div class="ct">소요시간 · 글자수 · 어절수</div>
+    <div class="cs">선형 스케일 · 막대 = 대조군(주황) vs 스킬(녹색)</div>
+    <svg viewBox="0 0 360 168" role="img" aria-label="시간·글자·어절 비교">
+      <!-- 소요시간(min) max 51.8 -> scale 250px -->
+      <text x="0" y="20" class="bl">시간(분)</text>
+      <rect x="78" y="12" width="10" height="10" class="lg-ctrl"/><text x="92" y="20" class="bv">2.1</text>
+      <rect x="78" y="26" width="250" height="11" class="lg-exp"/><text x="332" y="35" class="bv">51.8</text>
+      <!-- 한글 자수 max 13122 -> 250px -->
+      <text x="0" y="74" class="bl">한글 자</text>
+      <rect x="78" y="66" width="25" height="10" class="lg-ctrl"/><text x="107" y="74" class="bv">1,301</text>
+      <rect x="78" y="80" width="250" height="11" class="lg-exp"/><text x="332" y="89" class="bv">14,257</text>
+      <!-- 어절 max 6495 -> 250px -->
+      <text x="0" y="128" class="bl">어절</text>
+      <rect x="78" y="120" width="21" height="10" class="lg-ctrl"/><text x="104" y="128" class="bv">553</text>
+      <rect x="78" y="134" width="250" height="11" class="lg-exp"/><text x="332" y="143" class="bv">7,185</text>
+    </svg>
+  </div>
+  <div class="chart">
+    <div class="ct">근거의 깊이 — 소스 · 인용 · 검증 · 토큰</div>
+    <div class="cs">로그 스케일 · 막대는 서브에이전트 토큰, 메인 오케스트레이터 토큰은 아래 캡션에 실측 병기</div>
+    <svg viewBox="0 0 360 200" role="img" aria-label="근거 깊이 로그 비교">
+      <!-- log10 scale: x=70 + log10(v)*52 ; 1->70,10->122,100->174,1000->226,1e6->382(clip) ; width capped at ~270 -->
+      <text x="0" y="20" class="bl">소스</text>
+      <rect x="70" y="12" width="49" height="10" class="lg-ctrl"/><text x="123" y="20" class="bv">9</text>
+      <rect x="70" y="26" width="105" height="11" class="lg-exp"/><text x="179" y="35" class="bv">106</text>
+      <text x="0" y="64" class="bl">인용</text>
+      <rect x="70" y="56" width="56" height="10" class="lg-ctrl"/><text x="130" y="64" class="bv">12</text>
+      <rect x="70" y="70" width="115" height="11" class="lg-exp"/><text x="189" y="79" class="bv">163</text>
+      <text x="0" y="108" class="bl">웹/도구</text>
+      <rect x="70" y="100" width="36" height="10" class="lg-ctrl"/><text x="110" y="108" class="bv">5</text>
+      <rect x="70" y="114" width="134" height="11" class="lg-exp"/><text x="208" y="123" class="bv">~375</text>
+      <text x="0" y="152" class="bl">검증라운드</text>
+      <text x="70" y="152" class="bv">0</text>
+      <rect x="70" y="158" width="32" height="11" class="lg-exp"/><text x="106" y="167" class="bv">4 (+council 2)</text>
+      <text x="0" y="190" class="bl">서브에이전트토큰</text>
+      <text x="86" y="190" class="bv">0</text>
+      <rect x="100" y="182" width="160" height="10" class="lg-exp"/><text x="264" y="190" class="bv">977,642</text>
+    </svg>
+    <div class="mut" style="margin-top:6px">위 막대는 서브에이전트 토큰(0 vs 977,642 실측). 메인 오케스트레이터는 별도로 <b>생성 토큰 28,383 vs 472,973(약 16.7배)</b>, 총 처리(캐시 포함) <b>1.16M vs 44.9M(약 38.7배)</b> — 트랜스크립트 실측. 일반응답 총 토큰은 0이 아니다.</div>
+  </div>
+</div>
+<div class="legend"><span style="background:#caa15a"></span>일반응답(대조군) &nbsp;&nbsp;<span style="background:#76b900"></span>deep-research 스킬(실험군)</div>
+
+<h2>③ 정성 차이 — 스킬이 바로잡거나 더 잡아낸 것</h2>
+<p class="sub">대조군이 1패스로 놓치거나 뭉갠 사실관계를, 스킬은 반증 검증 + 외부 council로 적발·정정했다. 펼쳐서 확인.</p>
+<div class="qual">
+  <details open>
+    <summary>발표 ≠ MOU ≠ 계약 ≠ 실적 — "26만 장"의 정체<span class="bad">대조군 혼동</span></summary>
+    <div class="ctrlbox"><b>일반응답:</b> "GPU 26만 장(약 14조 원)"을 젠슨 황 내한 수혜의 근거처럼 나열. 발표·MOU·계약·실적을 구분하지 않음.</div>
+    <div class="expbox"><b>스킬:</b> 26만 장은 <b>2025-10 APEC 경주</b>의 블랙웰 '이니셔티브'이고, <b>2026-06 방한</b>은 HBM4 퀄·SK 파트너십·네이버 기가와트급 AI팩토리 계획 — <b>두 사건을 분리</b>. 26만 장 중 구속력 있는 계약은 정부 1.46조·13,136장뿐임을 명시(반증 검증 V1 + council 교차).</div>
+  </details>
+  <details>
+    <summary>Rubin 사양·HBM4 사실관계<span class="bad">대조군 부정확</span></summary>
+    <div class="ctrlbox"><b>일반응답:</b> Rubin·HBM4를 개략 나열, 출처 없음. CPO·광 수혜를 현재 수혜로 뭉뚱그릴 소지.</div>
+    <div class="expbox"><b>스킬:</b> HBM4 288GB 8스택·I/O 2048bit 등 1차 출처(NVIDIA 블로그) 기반. <b>마이크론은 인증 O / VR200 물량 미배정</b> 분리, <b>scale-up CPO는 Rubin Ultra(2027 H2)부터 점진→Feynman(2028)</b>으로 광주 시점 착시 교정. (codex가 트랜지스터 336억×2 오류를 약 3,360억으로 정정.)</div>
+  </details>
+  <details>
+    <summary>선반영·수급 — "이미 가격에 들어갔다"<span class="bad">대조군 누락</span></summary>
+    <div class="ctrlbox"><b>일반응답:</b> 급등 종목을 수혜주로 나열할 뿐, 선반영·차익실현·밸류에이션 과열을 다루지 않음.</div>
+    <div class="expbox"><b>스킬:</b> 내한 국면이 단기 고점(고점대비 -19%), 외국인 5일 24.1조 순매도 로테이션, 레인보우로보틱스 PER ~9,000배(이익 거의 無) 등 정량 제시. "-25% 동반조정" 보도를 <b>-19%로 정정</b>, "삼성전기 목표가 추월"을 <b>반증</b>.</div>
+  </details>
+  <details>
+    <summary>'엔비디아 직접' vs '거시 테마'의 분리<span class="bad">대조군 과장</span></summary>
+    <div class="ctrlbox"><b>일반응답:</b> 전력·전선·냉각·로봇·소버린을 모두 '엔비디아 수혜주'로 동급 나열.</div>
+    <div class="expbox"><b>스킬:</b> 전력·전선 28종목 중 엔비디아 직접 협력은 LG전자 1곳뿐, 나머지는 <b>북미 그리드 슈퍼사이클</b>임을 분리. 로봇·SW는 한국이 엔비디아의 <b>고객</b>(방향성 역전)임을 지적. 발주처가 엔비디아 아닌 종목(산일전기·LS ELECTRIC 등)은 council 지적 반영해 <b>간접으로 강등</b>.</div>
+  </details>
+  <details>
+    <summary>종목 등급화 — 직관 1줄 vs 4등급 + 출처<span class="bad">대조군 얕음</span></summary>
+    <div class="ctrlbox"><b>일반응답:</b> "직접·강 / 실적연동·중 / 간접·테마"를 <b>체계적 검증 없이 1패스로</b> 매겼다고 스스로 고지.</div>
+    <div class="expbox"><b>스킬:</b> 엔티티 전수 스윕 4레인으로 60+ 종목을 <b>직접공시 / 실적연동 / 간접 / 테마</b> 4등급 + 한 줄 근거 + 출처[S#]로 등급화한 마스터 테이블. 디아이 998억→1,960억 정정, 두산 '단독' 강등 등 검증 반영.</div>
+  </details>
+</div>
+
+<h2>④ 언제 어느 쪽이 충분한가</h2>
+<div class="verdict">
+  <div class="vcol c1">
+    <h3 style="color:#f0c074">일반응답이면 충분할 때</h3>
+    <ul>
+      <li>빠른 1차 감 잡기 · 카테고리/종목 이름 풀을 5분 안에 훑고 싶을 때</li>
+      <li>의사결정 비용이 낮고, 사실관계 오류를 스스로 감당할 수 있을 때</li>
+      <li>이미 도메인을 알아 "발표≠계약"을 머릿속에서 보정할 수 있을 때</li>
+      <li>출처·검증·정량 차트가 필요 없는 사내 메모 수준</li>
+    </ul>
+  </div>
+  <div class="vcol c2">
+    <h3 style="color:#86d06a">스킬이 필요할 때</h3>
+    <ul>
+      <li>실제 투자·리포트처럼 <b>틀린 사실 하나가 비싼</b> 의사결정</li>
+      <li>"거론된다"와 "공시됐다"와 "실적이다"를 <b>가려야</b> 할 때</li>
+      <li>선반영·밸류에이션·수급을 <b>정량</b>으로 봐야 할 때</li>
+      <li>전수 종목을 <b>출처와 등급</b>으로 추적·감시 리스트화해야 할 때</li>
+      <li>외부 모델 교차검증으로 <b>환각·과장을 솎아내야</b> 할 때</li>
+    </ul>
+  </div>
+</div>
+<p style="font-size:14.5px;color:#c4cad3">요약하면, <b>스킬의 값은 '더 길게 쓴 것'이 아니라 '발표를 실적으로 오해하지 않게 막아준 것'</b>이다. 24.5배의 시간과 약 16.7배의 생성 토큰(여기에 서브에이전트 97.7만 토큰까지)을 더 쓴 대가로, 사건 분리·수치 정정·등급화·시점 교정 같은 <b>의사결정을 바꾸는 정정 18건</b>을 얻었다. 빠른 감이 필요하면 왼쪽, 돈이 걸린 판단이면 오른쪽이다.</p>
+
+<div class="disc">⚠️ <b>면책</b> — 본 비교 페이지와 양쪽 산출물은 정보 제공·방법론 비교 목적이며 <b>투자 자문이나 특정 종목의 매매 권유가 아니다.</b> 모든 종목·수치는 기재된 출처·날짜 기준이고 추정은 추정으로 표기했다. 투자 판단과 책임은 투자자 본인에게 있다.</div>
+
+<div class="foot">
+측정 방법(정직 고지): 토큰은 클로드코드 세션 트랜스크립트(JSONL)의 assistant usage를 두 트랙의 타임스탬프 구간으로 필터·합산한 <b>실측값</b>이다(일반응답 생성 28,383·총처리 1,158,423 / 스킬 메인 생성 472,973·총처리 4,486만, 서브에이전트 20개 977,642 별도). 글자수는 validator, 시간은 wall-clock 타임스탬프, 웹검색은 호출 카운트다. 턴 사이 절대 정밀 시간과 council 외부 CLI(grok/codex) 토큰만 측정불가/미포함이다. 대조군의 '서브에이전트 토큰 0'은 연구용 서브에이전트가 없다는 뜻이지, 일반응답이 토큰을 0개 썼다는 뜻이 결코 아니다. 환각 수치는 배제했다. 단일 출처: <a href="metrics.json">metrics.json</a>.
+</div>
+</div>
+</body>
+</html>

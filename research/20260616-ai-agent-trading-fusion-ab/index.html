@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASE vs FUSION — 딥리서치 합성 A/B 비교</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#1a1d23; --muted:#5b6270; --faint:#8a909c; --line:#e2e5ea;
+    --bg:#fbfbfc; --panel:#ffffff; --panel-2:#f3f5f8;
+    --base:#94a3b8; --base-soft:#eef1f5;
+    --fuse:#0b6e63; --fuse-soft:#e3f1ef;
+    --win:#14532d; --win-soft:#e9f4ec;
+    --warn-soft:#fef6e0; --warn-line:#d9a514;
+    --shadow:0 10px 30px rgba(26,29,35,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Inter",ui-sans-serif,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  a{color:var(--fuse);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{padding:56px 0 30px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--bg))}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  h1{font-size:34px;line-height:1.2;margin:.35em 0 .25em;letter-spacing:-.01em}
+  .lede{color:var(--muted);font-size:17px;max-width:760px}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--faint)}
+  .meta b{color:var(--muted);font-weight:600}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .n{color:var(--faint);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:600}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+  /* verdict banner */
+  .verdict{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:6px}
+  @media(max-width:720px){.verdict{grid-template-columns:1fr}}
+  .vcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+  .vcard.win{background:var(--win-soft);border-color:#bfe0c8}
+  .vbig{font-size:40px;font-weight:740;letter-spacing:-.02em;line-height:1}
+  .vbig small{font-size:16px;font-weight:600;color:var(--muted)}
+  .delta{display:inline-block;margin-top:8px;background:var(--win);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:650}
+  .vcard p{margin:.5em 0 0;font-size:14px;color:var(--muted)}
+  .scorepair{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+  .pill{font-size:13px;padding:2px 10px;border-radius:999px;font-weight:650}
+  .pill.b{background:var(--base-soft);color:#475569}
+  .pill.f{background:var(--fuse-soft);color:var(--fuse)}
+
+  /* legend */
+  .legend{display:flex;gap:18px;margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:3px;display:inline-block}
+  .sw.b{background:var(--base)} .sw.f{background:var(--fuse)}
+
+  /* judge bars */
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+  @media(max-width:560px){.row{grid-template-columns:84px 1fr}}
+  .rlab{font-size:14px;font-weight:600}
+  .rlab small{display:block;color:var(--faint);font-weight:500;font-size:12px}
+  .track{display:flex;flex-direction:column;gap:6px}
+  .bar{position:relative;height:22px;background:var(--panel-2);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;color:#fff;font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
+  .fill.b{background:var(--base)} .fill.f{background:var(--fuse)}
+  .row.avg{padding-top:14px;margin-top:4px;border-top:1px dashed var(--line)}
+  .row.avg .rlab{font-weight:740}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:650}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tagf{color:var(--fuse);font-weight:650}
+  .tagb{color:#475569;font-weight:650}
+
+  /* dimension heatmap */
+  .heat{display:grid;grid-template-columns:1.6fr repeat(2,minmax(70px,.7fr)) 1.5fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  .heat>div{padding:11px 14px;border-bottom:1px solid var(--line)}
+  .heat .h{background:var(--panel-2);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:650;border-bottom:1px solid var(--line)}
+  .heat .dim{font-weight:600}
+  .heat .cell{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .heat .note{color:var(--muted);font-size:13px}
+  .c-strong{background:#0b6e63;color:#fff}
+  .c-mid{background:#cfe7e2}
+  .c-weak{background:#f1f4f7;color:#475569}
+  @media(max-width:640px){.heat{grid-template-columns:1.4fr 56px 56px 1.3fr}}
+
+  /* diff cards */
+  .diffs{display:flex;flex-direction:column;gap:16px}
+  .diff{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .diff .dt{padding:13px 18px;background:var(--panel-2);font-weight:680;font-size:15.5px;border-bottom:1px solid var(--line)}
+  .diff .cols{display:grid;grid-template-columns:1fr 1fr}
+  @media(max-width:640px){.diff .cols{grid-template-columns:1fr}}
+  .diff .col{padding:16px 18px}
+  .diff .col.b{border-right:1px solid var(--line);background:#fcfcfd}
+  @media(max-width:640px){.diff .col.b{border-right:0;border-bottom:1px solid var(--line)}}
+  .diff .clab{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:7px}
+  .diff .col.b .clab{color:#64748b}
+  .diff .col.f .clab{color:var(--fuse)}
+  .diff .col p{margin:0;font-size:14.5px;color:#2b3038}
+  .diff .col.f{background:var(--fuse-soft)}
+
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);
+    border-radius:11px;padding:11px 16px;font-weight:640;font-size:14.5px;box-shadow:var(--shadow)}
+  .btn.f{background:var(--fuse);color:#fff;border-color:var(--fuse)}
+  .btn.f:hover{text-decoration:none;filter:brightness(1.05)}
+  .btn small{font-weight:500;opacity:.8}
+
+  .callout{background:var(--warn-soft);border:1px solid #f0dca0;border-left:4px solid var(--warn-line);
+    border-radius:10px;padding:14px 18px;font-size:14px;color:#5c4a12;margin-top:8px}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:13px}
+  footer b{color:var(--muted)}
+  .kicker{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Deep-Research Skill · A/B 평가</div>
+    <h1>단일 패스 vs 셀프 퓨전 — 무엇이 달라졌나</h1>
+    <p class="lede">주제 <b>“AI 에이전트 코인 및 주식 거래 시장”</b>에 대해, <b>동일한 근거 풀</b>에서
+    합성 방식만 바꿔 두 보고서를 작성하고 블라인드 심사 5명이 채점했다. 퓨전 제품(유료) 없이
+    Claude 패널 3명을 병렬로 돌려 합성한 결과가 단일 패스를 일관되게 앞섰다.</p>
+    <div class="meta">
+      <span><b>설계</b> 통제 A/B · 유일 변수 = 합성(단일패스 vs 패널→judge→synth)</span>
+      <span><b>심사</b> claude×3 + codex + grok (라벨 무작위)</span>
+      <span><b>날짜</b> 2026-06-16</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="verdict">
+      <div class="vcard win">
+        <div class="eyebrow" style="color:#3f7a55">종합 판정</div>
+        <div class="scorepair">
+          <div class="vbig">88.8 <small>FUSION</small></div>
+        </div>
+        <div class="scorepair" style="margin-top:6px">
+          <div class="vbig" style="font-size:24px;color:var(--muted)">80.2 <small>BASE</small></div>
+          <span class="delta">+8.6 · 5인 만장일치</span>
+        </div>
+        <p>평균차가 심사단 분산을 초과 → “노이즈가 아닌 실제 개선”. OpenRouter Fusion 글의
+        셀프퓨전 <b>+6.7</b>과 정합(여기선 +8.6, 외부 유료 모델 0).</p>
+      </div>
+      <div class="vcard">
+        <div class="eyebrow">한 줄 요약</div>
+        <p style="font-size:15px;color:var(--ink);margin-top:8px">
+        이득은 <span class="tagf">분석 깊이 · 모순/불확실성 처리 · 사실·인용 충실도</span>에 집중됐다 —
+        독립 패널들의 답을 <b>구조화해 충돌을 드러내고 근거로 해소</b>하는 바로 그 지점.
+        유일하게 단일 패스가 가끔 앞선 항목은 <span class="tagb">가독성</span>(퓨전본이 더 무거움).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">01</span>심사별 총점</h2>
+    <p class="sub">5명의 독립 심사위원이 각 보고서를 0–100점으로 채점. 라벨(X/Y)은 심사마다 무작위로 섞어 위치편향을 상쇄했다.</p>
+    <div class="legend">
+      <span><i class="sw b"></i> BASE — 단일 패스 합성</span>
+      <span><i class="sw f"></i> FUSION — 패널→judge→synth</span>
+    </div>
+    <div class="bars">
+      <div class="row"><div class="rlab">claude J1</div><div class="track">
+        <div class="bar"><div class="fill b" style="width:74%">74</div></div>
+        <div class="bar"><div class="fill f" style="width:83%">83</div></div></div></div>
+      <div class="row"><div class="rlab">claude J2</div><div class="track">
+        <div class="bar"><div class="fill b" style="width:82%">82</div></div>
+        <div class="bar"><div class="fill f" style="width:85%">85</div></div></div></div>
+      <div class="row"><div class="rlab">claude J3<small>엄격 모드</small></div><div class="track">
+        <div class="bar"><div class="fill b" style="width:78%">78</div></div>
+        <div class="bar"><div class="fill f" style="width:89%">89</div></div></div></div>
+      <div class="row"><div class="rlab">codex<small>모델 다양성</small></div><div class="track">
+        <div class="bar"><div class="fill b" style="width:84%">84</div></div>
+        <div class="bar"><div class="fill f" style="width:92%">92</div></div></div></div>
+      <div class="row"><div class="rlab">grok<small>모델 다양성</small></div><div class="track">
+        <div class="bar"><div class="fill b" style="width:83%">83</div></div>
+        <div class="bar"><div class="fill f" style="width:95%">95</div></div></div></div>
+      <div class="row avg"><div class="rlab">평균</div><div class="track">
+        <div class="bar"><div class="fill b" style="width:80.2%">80.2</div></div>
+        <div class="bar"><div class="fill f" style="width:88.8%">88.8</div></div></div></div>
+    </div>
+    <table style="margin-top:24px">
+      <thead><tr><th>심사</th><th>모델</th><th class="num">BASE</th><th class="num">FUSION</th><th class="num">차</th><th>승자</th></tr></thead>
+      <tbody>
+        <tr><td>J1</td><td>claude</td><td class="num">74</td><td class="num">83</td><td class="num">+9</td><td class="tagf">FUSION</td></tr>
+        <tr><td>J2</td><td>claude</td><td class="num">82</td><td class="num">85</td><td class="num">+3</td><td class="tagf">FUSION</td></tr>
+        <tr><td>J3</td><td>claude (엄격)</td><td class="num">78</td><td class="num">89</td><td class="num">+11</td><td class="tagf">FUSION</td></tr>
+        <tr><td>J4</td><td>codex</td><td class="num">84</td><td class="num">92</td><td class="num">+8</td><td class="tagf">FUSION</td></tr>
+        <tr><td>J5</td><td>grok</td><td class="num">83</td><td class="num">95</td><td class="num">+12</td><td class="tagf">FUSION</td></tr>
+        <tr style="background:var(--fuse-soft)"><td><b>평균</b></td><td></td><td class="num"><b>80.2</b></td><td class="num"><b>88.8</b></td><td class="num"><b>+8.6</b></td><td class="tagf"><b>5/5</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">02</span>어느 항목에서 갈렸나</h2>
+    <p class="sub">6개 평가 항목별로 5명 중 몇 명이 어느 쪽을 우위로 봤는지 집계. 퓨전의 이득은 깊이·모순처리에 몰리고, 가독성은 거의 단일 패스 쪽이었다.</p>
+    <div class="heat">
+      <div class="h">평가 항목 (배점)</div><div class="h cell">BASE 우위</div><div class="h cell">FUSION 우위</div><div class="h">해석</div>
+
+      <div class="dim">분석 깊이 (20)</div><div class="cell c-weak">0</div><div class="cell c-strong">5</div>
+      <div class="note">“명목치 강등” 추론을 분석 레이어로 노출 — 전승</div>
+
+      <div class="dim">불확실성·모순 처리 (15)</div><div class="cell c-weak">0</div><div class="cell c-strong">5</div>
+      <div class="note">충돌을 “누가 무엇으로 반박”까지 장부화 — 전승</div>
+
+      <div class="dim">사실·인용 충실도 (20)</div><div class="cell c-weak">0</div><div class="cell c-strong">5</div>
+      <div class="note">Virtuals 12배 과대치 정정을 3곳에서 일관 추적</div>
+
+      <div class="dim">포괄성 (20)</div><div class="cell c-weak">0</div><div class="cell c-strong">5</div>
+      <div class="note">상장주 3계층·테마주 반증으로 주식 축 보강</div>
+
+      <div class="dim">출처 질·다양성 (15)</div><div class="cell c-mid">1</div><div class="cell c-strong">4</div>
+      <div class="note">대체로 퓨전 우위, J2만 BASE 손 — 혼전</div>
+
+      <div class="dim" style="border-bottom:0">구조·가독성 (10)</div>
+      <div class="cell c-mid" style="border-bottom:0">2</div>
+      <div class="cell c-mid" style="border-bottom:0">1</div>
+      <div class="note" style="border-bottom:0">무승부 2 · 퓨전본이 더 무거움(유일 약점)</div>
+    </div>
+    <div class="callout">
+      <span class="kicker">읽는 법.</span> 퓨전이 이긴 자리는 모두 <b>여러 독립 패스를 교차시켜야 보이는</b> 항목이다.
+      반대로 단일 패스가 지키는 건 <b>간결함</b>뿐 — 이 약점은 개선 가능하다(아래 ④).
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">03</span>구체적으로 무엇이 달랐나</h2>
+    <p class="sub">두 보고서는 사실 골격이 거의 같다(동일 근거 풀). 차이는 “충돌하는 근거를 만났을 때의 처리”에서 났다.</p>
+    <div class="diffs">
+
+      <div class="diff">
+        <div class="dt">① Virtuals 시총 — 매체 $5.01B vs 실측 $413M (12배 충돌)</div>
+        <div class="cols">
+          <div class="col b"><div class="clab">BASE · 단일 패스</div>
+            <p>“1차 데이터 채택”이라고 <b>표 각주로 봉합</b>. 충돌이 있었다는 사실이 본문에서 흐릿하게 처리됨.</p></div>
+          <div class="col f"><div class="clab">FUSION</div>
+            <p>“매체 $5.01B는 실측 $413M의 <b>약 12배 과대</b>”라는 정정 자체를 <b>본문·인사이트·방법론 3곳에서 일관 추적</b>. 독자가 오류의 크기를 본다.</p></div>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="dt">② 섹터 시총 $3.3B의 지위</div>
+        <div class="cols">
+          <div class="col b"><div class="clab">BASE · 단일 패스</div>
+            <p>CoinGecko $3.3B를 사실에 가깝게 제시하고 “워시트레이딩만큼 할인하라”고 단언. <b>강등의 근거·과정은 비노출.</b></p></div>
+          <div class="col f"><div class="clab">FUSION</div>
+            <p>“합의 패널이 사실로 제시 → 회의 패널의 DOJ 기소·워시 70%+ 증거가 강등” — <b>‘사실 → 오염된 명목치’로 단계적 강등하는 추론 과정</b>을 드러냄.</p></div>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="dt">③ 상장주(주식 축) 커버리지</div>
+        <div class="cols">
+          <div class="col b"><div class="clab">BASE · 단일 패스</div>
+            <p>Robinhood 중심으로 <b>주식 축이 얇음</b>. 심사단이 “토큰 섹터에 쏠렸다”고 공통 지적.</p></div>
+          <div class="col f"><div class="clab">FUSION</div>
+            <p><b>3계층으로 통합</b>: 브로커리지(Robinhood) · 검증된 실물 HFT(Virtu, 순익 $912M) · 테마주(C3.ai −46% 반증). 어느 한 패널도 단독으론 못 잡은 통합.</p></div>
+        </div>
+      </div>
+
+      <div class="diff">
+        <div class="dt">④ 모순을 다루는 방식</div>
+        <div class="cols">
+          <div class="col b"><div class="clab">BASE · 단일 패스</div>
+            <p><code>.uncertain</code> 콜아웃으로 불확실성을 정직하게 표기. 단, <b>모순의 출처(어느 패널)는 추적 안 함.</b></p></div>
+          <div class="col f"><div class="clab">FUSION</div>
+            <p>방법론에 <b>“융합이 잡은 보정 4건” vs “불확실로 유지한 충돌 2건”(피크 범위·99% 소멸률)을 분리 장부화.</b> 해소된 것과 남긴 것을 구분.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">04</span>한계와 개선 루프</h2>
+    <p class="sub">정직한 단서: 이 테스트는 합성 변수만 분리했고(공정성 위해 BASE에도 3패널 근거를 모두 제공 — 보수적 조건), 풀 파이프라인 2회를 독립 수행한 건 아니다.</p>
+    <p style="font-size:15px;color:#2b3038">평가 하니스의 항목별 집계가 곧 <b>개선 work-list</b>다. 퓨전의 유일 약점인
+    <span class="tagb">가독성</span>(정보밀도↑, 절번호 04/04b 드리프트)을 겨냥해
+    <code>references/fusion-synthesis.md</code>에 가드를 추가했다 —
+    <i>“충돌 추적은 새 표/콜아웃 대신 본문 산문으로 녹이고, 절번호 연속성을 유지하라.”</i>
+    다음 회차에 동일 A/B를 재실행해 구조 점수가 회복되는지 확인하는 것이 측정→귀인→수정 순환이다.</p>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap">
+    <h2><span class="n">05</span>원문 보고서 열기</h2>
+    <p class="sub">두 보고서 모두 구조 검증 PASS. 분량도 동급(BASE 3,783어절·30출처 / FUSION 4,114어절·32출처)이라 비교가 공정하다.</p>
+    <div class="cta">
+      <a class="btn" href="report-BASE.html">BASE 보고서 열기 <small>단일 패스</small></a>
+      <a class="btn f" href="report-FUSED.html">FUSION 보고서 열기 <small>패널→judge→synth</small></a>
+      <a class="btn" href="EVAL-SUMMARY.md">평가 집계 원본 (EVAL-SUMMARY.md)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>방법론.</b> 통제 A/B — 동일 근거 풀(패널 A/B/C 노트)에서 합성 방식만 변경. 블라인드 쌍대비교,
+    라벨 X/Y는 심사별 무작위(J1·J3·J5 BASE-우선, J2·J4 FUSION-우선). 6항목 루브릭 100점
+    (포괄성20·사실/인용20·분석깊이20·출처15·불확실성15·구조10). 심사: claude×3 + codex + grok.
+    하니스 정의: <code>.claude/skills/deep-research-report/references/quality-eval.md</code> ·
+    퓨전 단계: <code>references/fusion-synthesis.md</code> (Phase 3.5).
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono: "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #fbfbfa;
+  --color-panel: #ffffff;
+  --color-panel-2: #f4f3f0;
+  --color-line: #e6e4df;
+  --color-line-2: #d8d5cd;
+  --color-ink: #17191d;
+  --color-mut: #585d66;
+  --color-faint: #8b9099;
+
+  /* skill / 우위 = accent (teal) ; baseline / cost = neutral */
+  --color-accent: #0b6e63;
+  --color-accent-soft: #e3f1ef;
+  --color-accent-ink: #074b43;
+  --color-base: #9aa0a8;
+  --color-base-soft: #eceae5;
+  --color-cost: #9a3412;
+  --color-cost-soft: #f7ede7;
+  --color-warn: #b7860b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

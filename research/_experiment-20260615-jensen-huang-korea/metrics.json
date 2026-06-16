@@ -1,0 +1,94 @@
+{
+  "topic": "엔비디아 젠슨 황 방한(내한)의 배경·발언·한국 산업에 대한 의미",
+  "skill_version": "e146071",
+  "date": "2026-06-15",
+  "baseline": {
+    "runtime_sec": { "value": 88, "measured": true, "note": "date +%s 시작~종료 (웹검색 4회 + 단일 작성)" },
+    "chars": { "value": 3545, "measured": true, "note": "wc -m (공백 포함)" },
+    "chars_nospace": { "value": 3126, "measured": true, "note": "tr -d 공백 후 wc -m" },
+    "citations": { "value": 10, "measured": true, "note": "본문 인라인 출처 링크 수 (각주 footer 제외)" },
+    "sources": { "value": 10, "measured": true, "note": "본문 고유 출처 URL 수 (7개 도메인)" },
+    "source_types": ["news", "wiki"],
+    "source_type_count": { "value": 2, "measured": true, "note": "뉴스 매체 + 나무위키. tier/1차출처 검증 없음" },
+    "tool_calls": { "value": 4, "measured": true, "note": "WebSearch 4회, WebFetch 0회 — 파이프라인 없음" },
+    "est_output_tokens": { "value": 1013, "measured": false, "note": "추정: 글자수(공백포함 3545)/3.5. 정확치는 이 단계 직후 /cost 로 확인" }
+  },
+  "skill": {
+    "runtime_sec": { "value": 3180, "measured": true, "note": "date +%s 스킬 시작~검증 종료 wall-clock (53분). 13관점 병렬 팬아웃+회의+검증+갭루프+카운슬+휴머나이즈+검증 전 과정 포함" },
+    "chars": { "value": 26977, "measured": true, "note": "report.html 가시 텍스트(공백 포함 근사)" },
+    "chars_nospace": { "value": 21588, "measured": true, "note": "가시 텍스트 공백 제외" },
+    "hangul_chars": { "value": 9880, "measured": true, "note": "validate_report.py 한글자(字) 출력. baseline 1167자와 직접 비교 가능한 본문 분량 지표" },
+    "words_eojeol": { "value": 5849, "measured": true, "note": "validate_report.py 어절 수" },
+    "citations": { "value": 182, "measured": true, "note": "본문 인라인 [S#] 인용 횟수" },
+    "distinct_sources_cited": { "value": 141, "measured": true, "note": "본문에서 인용된 고유 출처(S#) 수" },
+    "references": { "value": 141, "measured": true, "note": "참고문헌 목록 항목 수(URL 보유 출처)" },
+    "ledger_sources": { "value": 147, "measured": true, "note": "통합 ledger 전역 ID 수(중복 제거). validator 기준 읽은 고유 URL=154" },
+    "sources_read_unique": { "value": 154, "measured": true, "note": "validate_report.py 'read sources' (evidence/*.md 고유 URL)" },
+    "source_coverage_pct": { "value": 89, "measured": true, "note": "읽은 출처 중 인용 비율 137/154 (validator)" },
+    "source_type_dist": { "news": 86, "vendor_official": 14, "video": 7, "data": 5, "sentiment": 9, "social": 1, "blog": 5, "analyst": 3, "filing": 1, "gov_primary": 1, "opinion": 1, "uncategorized": 14 },
+    "source_type_count": { "value": 11, "measured": true, "note": "ledger에서 식별된 의미있는 출처 유형 가짓수(미분류 제외). baseline=2종" },
+    "tier_a_count": { "value": 21, "measured": true, "note": "1차·공식 출처(NVIDIA 뉴스룸/IR, 정부 보도자료, 공시, 1차 데이터). ledger 147개 중" },
+    "tier_a_ratio_pct": { "value": 14, "measured": true, "note": "tier A / 147" },
+    "tier_ab_count": { "value": 112, "measured": true, "note": "A+B(1차+양질 저널리즘/명명 애널리스트/수동자막)" },
+    "tier_ab_ratio_pct": { "value": 76, "measured": true, "note": "A+B / 147" },
+    "charts": { "value": 3, "measured": true, "note": "인라인 SVG 차트(HBM 점유율·GPU 배분·주가 변동률)" },
+    "perspectives": { "value": 13, "measured": true, "note": "관점 서브에이전트 수(팩트/발언/HBM/AI인프라/로봇/증시/정책/회의론/글로벌/R&D/정량/센티먼트/2차효과)" },
+    "uncertainty_callouts": { "value": 5, "measured": true, "note": "불확실/충돌 콜아웃 5개(uncertain 4 + conflict 1) — 검증 미통과 주장 강등" },
+    "video_transcripts": { "value": 7, "measured": true, "note": "yt-dlp 자막 1차기록(type: video). 신규 기능 사용 — 황 기자회견/키노트 verbatim 확보" },
+    "subagents": { "value": 19, "measured": true, "note": "13 관점 + 1 skeptic + 3 verifier + 2 gap" },
+    "subagent_tokens_total": { "value": 986221, "measured": true, "note": "각 Agent 결과의 subagent_tokens 합계(실측). 19개 에이전트" },
+    "subagent_tool_calls": { "value": 376, "measured": true, "note": "서브에이전트 도구 호출 총합(웹검색+페치+파일쓰기). 순수 웹페치만 분리 측정 불가" },
+    "gap_rounds": { "value": 1, "measured": true, "note": "anti-drift 게이트 통과 갭 1라운드(G1 6월 합의 실체·G2 한국 전력/메모리 비용) 후 신규 적격 갭 0 → 수렴" },
+    "verify_rounds": { "value": 4, "measured": true, "note": "skeptic 1 + verifier 3(양보 임계 ≥4/5). 26만 성격·슈퍼을·증시인과 모두 강등" },
+    "council": { "value": "codex (1 reviewer, 10건 중 10건 반영)", "measured": true, "note": "grok은 인트로 1줄만 반복 산출 → 비생산 스킵(미집계). gemini 미설치" },
+    "gather_lanes": { "value": "single-model(claude) Phase1 + 교차검증 verifier×3 + council codex + grok→X 라이브시그널", "measured": true, "note": "grok X(트위터) 1차 센티먼트 수집 성공(15 dated posts). Polymarket 해당 시장 없음 skip" },
+    "est_output_tokens": { "value": 986221, "measured": true, "note": "스킬은 측정된 subagent_tokens가 곧 산출 토큰의 핵심. 메인루프 작성 토큰 별도(미분리)" }
+  },
+  "qualitative": [
+    {
+      "question": "엔비디아의 GPU 26만 장 공급은 '확정된 계약'인가?",
+      "baseline_answer": "'블랙웰 GPU 26만 장(약 14조 원)을 우선 공급하겠다는 한국 인프라·기술 발전 AI 이니셔티브를 발표했다'고 서술. 발표를 사실로 전달할 뿐 법적 성격·이행 여부는 구분하지 않음.",
+      "skill_answer": "총량·기업별 배분은 NVIDIA 뉴스룸 1차 사실이나, 딜의 법적 성격은 '비구속 MOU/의향'(agreement·contract 단어 부재)이고 14조원/$9.8B는 1차 출처 없는 업계 추정치다. 2026-06 기준 실제 롤아웃 착수 물량은 정부 몫 ~1.3만 장(전체 약 4%)에 불과. 검증 점수와 함께 '확정 구매계약' 읽기를 명시적으로 강등.",
+      "skill_citations": ["S17", "S142", "S39", "S48"]
+    },
+    {
+      "question": "삼성·SK하이닉스는 HBM '슈퍼을'로 격상됐나?",
+      "baseline_answer": "'설계 단계부터 참여하는 슈퍼을로 도약했다는 분석이 나온다'며 언론 프레임을 그대로 인용. 반론·조건은 제시하지 않음.",
+      "skill_answer": "HBM4 커스텀 base-die 설계단계 공동개발은 실재 → '강해진 을'은 사실. 그러나 '슈퍼을/갑을 역전'은 verifier 검증 2~3/5로 연성화: 황의 '3각 밀당'은 수요독점 레버리지, NVIDIA 3사 멀티소싱이 협상력 제한, 가격은 시클리컬, 설계참여는 마이크론도 동일. '슈퍼을'은 황 발언이 아닌 교수 1인의 수사임을 명시.",
+      "skill_citations": ["S88", "S141", "S91", "S81"]
+    },
+    {
+      "question": "젠슨 황 방한이 한국 증시를 끌어올렸나?",
+      "baseline_answer": "증시 영향·수치를 다루지 않음. AI 버블·공급망 종속 우려를 한 문단으로 일반 언급하는 데 그침.",
+      "skill_answer": "지수·시총 수치는 정확(코스피 6/1 8,788.38, 삼전닉스 시총 50.7%)하나 인과는 반증됨(검증 2/5): 6/5 급락은 글로벌 반도체 충격(브로드컴 -12.59%, SOX -10.3%)·환율·외국인 3.5조 순매도가 원인. 방한은 방향 견인이 아니라 차익실현 내러티브의 트리거. 날짜 라벨·교란요인 병기.",
+      "skill_citations": ["S46", "S104", "S106", "S105"]
+    }
+  ],
+  "differentiators": {
+    "lead": [
+      { "metric": "본문 인용 수", "baseline": 10, "skill": 182, "ratio": "18.2배", "measured": true, "note": "근거에 달린 출처 인용 [S#]" },
+      { "metric": "고유 출처 수(참고문헌)", "baseline": 10, "skill": 141, "ratio": "14.1배", "measured": true },
+      { "metric": "출처 유형 다양성", "baseline": 2, "skill": 11, "ratio": "5.5배", "measured": true, "note": "baseline=뉴스·위키 2종; skill=뉴스·1차공식·영상·데이터·센티먼트·소셜·블로그·애널리스트·공시·정부·칼럼" },
+      { "metric": "1차·공식 출처(tier A)", "baseline": 0, "skill": 21, "ratio": "0 → 21 (신규 확보)", "measured": true, "note": "분모 0 → 배수 대신 신규 확보 표기" },
+      { "metric": "영상 트랜스크립트(1차 발언 기록)", "baseline": 0, "skill": 7, "ratio": "0 → 7 (신규 확보)", "measured": true, "note": "yt-dlp 자막 — 황 발언 verbatim" }
+    ],
+    "secondary": [
+      { "metric": "본문 분량(한글자)", "baseline": 1167, "skill": 9880, "ratio": "8.5배", "measured": true, "note": "baseline의 wc -m 3545는 인라인 URL로 부풀려진 값; 실제 한글 본문은 1167자" },
+      { "metric": "관점(perspective) 수", "baseline": 1, "skill": 13, "ratio": "13배", "measured": true },
+      { "metric": "정량 차트", "baseline": 0, "skill": 3, "ratio": "0 → 3 (신규 확보)", "measured": true },
+      { "metric": "불확실성 콜아웃(검증 강등)", "baseline": 0, "skill": 5, "ratio": "0 → 5 (신규 확보)", "measured": true },
+      { "metric": "검증가능성(인용 단락 비율)", "baseline": null, "skill": 73, "ratio": "본문 claim 단락의 73%가 [S#] 보유", "measured": true, "unit": "%" },
+      { "metric": "적대적 검증 라운드(skeptic+verifier)", "baseline": 0, "skill": 4, "ratio": "0 → 4 (신규 확보)", "measured": true },
+      { "metric": "갭 재팬아웃 라운드", "baseline": 0, "skill": 1, "ratio": "0 → 1 (수렴)", "measured": true },
+      { "metric": "서브에이전트", "baseline": 0, "skill": 19, "ratio": "0 → 19", "measured": true },
+      { "metric": "출처 커버리지", "baseline": null, "skill": 89, "ratio": "읽은 154개 중 137개 인용", "measured": true, "unit": "%" }
+    ],
+    "cost": [
+      { "metric": "소요 시간", "baseline_sec": 88, "skill_sec": 3180, "ratio": "약 36배", "measured": true, "note": "비용: 13관점 병렬+검증+카운슬 wall-clock 53분 vs 단일답변 88초" },
+      { "metric": "측정 토큰(서브에이전트)", "baseline": 1013, "skill": 986221, "baseline_measured": false, "skill_measured": true, "note": "baseline은 추정(글자수/3.5), skill은 19개 에이전트 subagent_tokens 실측. 직접 비교는 추정/실측 혼재라 lead 제외" },
+      { "metric": "인용 1건당 토큰(효율)", "baseline": null, "skill": 5419, "measured": true, "note": "986221/182 — 토큰을 검증된 인용으로 전환한 효율 맥락" },
+      { "metric": "출처 1건당 토큰(효율)", "baseline": null, "skill": 6709, "measured": true, "note": "986221/147" }
+    ],
+    "hero": { "metric": "본문 인용 수", "baseline": 10, "skill": 182, "ratio_x": 18.2, "label": "근거 인용 10 → 182건" }
+  }
+}

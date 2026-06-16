@@ -44,7 +44,9 @@ Stricter than the standalone skill, because this is HTML with an evidence ledger
    orphaned, never reattached to a different claim.
 3. **Numbers, dates, units, proper nouns, model/product/org names, direct quotes,
    English industry acronyms** (LLM, GPU, MCP, API …) — the skill's standard
-   Do-NOT list. Not one character changes.
+   Do-NOT list. Not one character changes. (This includes **video-transcript
+   quotes**, even auto-caption ones flagged as approximate — leave the wording as
+   captured; do not "smooth" a transcribed quote.)
 4. **The template's deliberate structure.** Do not delete bold/`<strong>` used for
    takeaways, do not flatten `<ul>`/`<table>` into prose, do not rewrite headings
    into a different shape. (So **skip rules J-1, J-3, C-9, C-10** — they fight the

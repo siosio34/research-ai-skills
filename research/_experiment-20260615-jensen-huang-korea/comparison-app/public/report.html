@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔비디아 젠슨 황 방한: 배경·발언·한국 산업에 대한 의미</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1a1d23;
+    --muted: #5b6270;
+    --faint: #8a909c;
+    --line: #e2e5ea;
+    --bg: #fbfbfc;
+    --panel: #ffffff;
+    --panel-2: #f3f5f8;
+    --accent: #0b6e63;
+    --accent-soft: #e3f1ef;
+    --risk: #9a3412;
+    --risk-soft: #fdf0e7;
+    --opp: #14532d;
+    --opp-soft: #e9f4ec;
+    --warn-soft: #fef6e0;
+    --warn-line: #d9a514;
+    --shadow: 0 10px 30px rgba(26, 29, 35, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- header ---------- */
+  header.masthead {
+    background: linear-gradient(180deg, #10231f 0%, #173a34 100%);
+    color: #f3f6f5; padding: 72px 24px 56px;
+  }
+  .masthead-inner { max-width: 880px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #9fc5be; margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18;
+    letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800;
+  }
+  .subtitle { font-size: 18px; color: #c9d8d4; max-width: 700px; margin: 0 0 28px; }
+  .meta-grid {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 13.5px; color: #a8bcb7;
+    border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px;
+  }
+  .meta-grid b { color: #e8efed; font-weight: 600; margin-right: 6px; }
+
+  /* ---------- layout ---------- */
+  .page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px;
+    display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 960px) { .page { grid-template-columns: 1fr; gap: 32px; } }
+
+  nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  @media (max-width: 960px) { nav.toc { position: static; } }
+  nav.toc .toc-title {
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 12px;
+  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a {
+    display: block; padding: 6px 12px; color: var(--muted);
+    border-left: 2px solid var(--line); border-radius: 0 6px 6px 0;
+  }
+  nav.toc a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  nav.toc li.toc-sub a { padding-left: 26px; font-size: 13px; }
+
+  main { min-width: 0; max-width: 820px; }
+  main section { margin-bottom: 64px; }
+  h2 {
+    font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 800;
+    padding-top: 8px;
+  }
+  .section-kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  h3 { font-size: 20px; margin: 36px 0 12px; letter-spacing: -.005em; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .lede { font-size: 17.5px; color: var(--muted); margin-bottom: 24px; }
+
+  /* ---------- summary ---------- */
+  #summary .summary-box {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 12px;
+    padding: 28px 32px; box-shadow: var(--shadow); font-size: 17px;
+  }
+  #summary .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ---------- insight cards ---------- */
+  .insight-list { display: grid; gap: 14px; }
+  .insight {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; box-shadow: var(--shadow);
+  }
+  .insight .insight-head {
+    display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px;
+  }
+  .insight .num {
+    flex: none; font-size: 13px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 2px 10px;
+  }
+  .insight b.takeaway { font-size: 16.5px; }
+  .insight p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- citations ---------- */
+  sup.cite { line-height: 0; font-size: 11.5px; font-weight: 700; }
+  sup.cite a {
+    color: var(--accent); background: var(--accent-soft);
+    padding: 1px 5px; border-radius: 5px; margin-left: 2px;
+  }
+  sup.cite a:hover { text-decoration: none; filter: brightness(.92); }
+
+  /* ---------- callouts ---------- */
+  .callout {
+    border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 15px;
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .callout.uncertain { background: var(--warn-soft); border-color: #ecd9a0; }
+  .callout.uncertain > strong { color: #8a6306; }
+  .callout.conflict { background: #f4eef8; border-color: #d8c6e6; }
+  .callout.conflict > strong { color: #6b21a8; }
+
+  /* ---------- tables ---------- */
+  .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  caption { text-align: left; font-weight: 700; padding: 14px 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 13px; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .pos { color: var(--opp); font-weight: 600; }
+  td .neg { color: var(--risk); font-weight: 600; }
+
+  /* ---------- risks & opportunities ---------- */
+  .ro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .ro-grid { grid-template-columns: 1fr; } }
+  .ro-col { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--line); }
+  .ro-col.risks-col { background: var(--risk-soft); }
+  .ro-col.opps-col { background: var(--opp-soft); }
+  .ro-col h3 { margin: 0 0 14px; font-size: 17px; }
+  .ro-col.risks-col h3 { color: var(--risk); }
+  .ro-col.opps-col h3 { color: var(--opp); }
+  .ro-col ul { padding-left: 20px; margin: 0; }
+  .ro-col li { margin-bottom: 12px; font-size: 15px; }
+  .ro-col li b { display: block; }
+
+  /* ---------- references ---------- */
+  #references ol { padding-left: 0; counter-reset: src; list-style: none; }
+  #references li {
+    counter-increment: src; padding: 12px 14px; border-bottom: 1px solid var(--line);
+    font-size: 14.5px; display: flex; gap: 12px; align-items: baseline;
+  }
+  #references li::before {
+    content: "S" counter(src); flex: none; font-weight: 800; font-size: 12px;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 2px 8px;
+  }
+  #references li .src-meta { color: var(--faint); font-size: 13px; display: block; }
+  .tier {
+    display: inline-block; font-size: 11px; font-weight: 800; border-radius: 5px;
+    padding: 1px 7px; margin-left: 8px; vertical-align: 1px;
+  }
+  .tier-a { background: #dcefe3; color: #14532d; }
+  .tier-b { background: #e0ebf7; color: #1e4e8c; }
+  .tier-c { background: #fdf0d8; color: #92600a; }
+  .tier-d { background: #f6e0e0; color: #9b1c1c; }
+
+  /* ---------- charts (inline SVG, self-contained; see references/charts.md) ---------- */
+  figure.chart { margin: 24px 0; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); padding: 20px 22px 14px; box-shadow: var(--shadow); }
+  figure.chart .chart-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+  figure.chart .chart-sub { font-size: 12.5px; color: var(--faint); margin-bottom: 14px; }
+  figure.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  figure.chart figcaption { font-size: 11.5px; color: var(--faint); margin-top: 10px; line-height: 1.5; }
+  figure.chart text { font-family: inherit; fill: var(--muted); }
+  .cl-bar { fill: var(--accent); }
+  .cl-bar-2 { fill: #14532d; }
+  .cl-pos { fill: #2f8f6f; }
+  .cl-neg { fill: #c2603f; }
+  .cl-hi { fill: #c98b3a; }
+  .cl-axis { stroke: var(--line); stroke-width: 1; }
+  .cl-zero { stroke: #b9bec7; stroke-width: 1.5; }
+  .cl-val { fill: var(--ink); font-weight: 700; font-size: 12px; }
+  .cl-lbl { fill: var(--muted); font-size: 12.5px; }
+  .cl-line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .cl-dot { fill: var(--accent); }
+  .cl-dot-crash { fill: #c2603f; }
+  .cl-note { fill: var(--faint); font-size: 11px; }
+
+  /* ---------- methodology footer ---------- */
+  footer.methodology {
+    border-top: 1px solid var(--line); background: var(--panel-2);
+    padding: 36px 24px 56px; color: var(--muted); font-size: 14px;
+  }
+  footer.methodology .inner { max-width: 820px; margin: 0 auto; }
+  footer.methodology h2 { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+
+  /* ---------- print ---------- */
+  @media print {
+    nav.toc { display: none; }
+    .page { display: block; }
+    header.masthead { background: #173a34; -webkit-print-color-adjust: exact; }
+    main section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Deep Research Report · 2026-06-16</div>
+    <h1>엔비디아 젠슨 황 방한: 배경·발언·한국 산업에 대한 의미</h1>
+    <p class="subtitle">두 차례 방한(2025-10 APEC 경주 · 2026-06)이 한국의 메모리·AI 인프라·로보틱스 산업에 무엇을 남겼나 — 약속의 실체와 비용까지.</p>
+    <div class="meta-grid">
+      <span><b>작성</b> 2026-06-16</span>
+      <span><b>독자</b> 반도체·AI 산업 실무자·투자자·정책 담당</span>
+      <span><b>깊이</b> deep · 13 관점 + 회의·검증 + 갭루프</span>
+      <span><b>출처</b> 141개(인용) · tier A 21 · 154 read</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#summary">01 · 핵심 요약</a></li>
+      <li><a href="#insights">02 · 핵심 인사이트</a></li>
+      <li><a href="#analysis">03 · 심층 분석</a></li>
+      <li class="toc-sub"><a href="#analysis-1">방한의 사실 골격</a></li>
+      <li class="toc-sub"><a href="#analysis-2">황이 실제로 한 말</a></li>
+      <li class="toc-sub"><a href="#analysis-3">HBM·메모리: '슈퍼을'의 진실</a></li>
+      <li class="toc-sub"><a href="#analysis-4">GPU 26만 장과 소버린 AI</a></li>
+      <li class="toc-sub"><a href="#analysis-5">칩 너머: 로봇·자율주행·R&D</a></li>
+      <li class="toc-sub"><a href="#analysis-6">증시·수혜주: 측정과 귀인</a></li>
+      <li class="toc-sub"><a href="#analysis-7">2차 효과: 누가 비용을 치르나</a></li>
+      <li class="toc-sub"><a href="#analysis-8">글로벌 위상</a></li>
+      <li><a href="#comparison">04 · 비교 분석</a></li>
+      <li><a href="#risks">05 · 리스크와 기회</a></li>
+      <li><a href="#conclusion">06 · 결론과 관전 포인트</a></li>
+      <li><a href="#references">07 · 참고문헌</a></li>
+      <li><a href="#methodology">방법론 · 한계</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="section-kicker">01</div>
+      <h2>핵심 요약</h2>
+      <div class="summary-box">
+        <p>엔비디아 젠슨 황은 7개월 사이 한국을 두 번 찾았다. <b>2025년 10월 APEC 경주</b> 방문은 블랙웰 GPU 26만+ 장 공급 등 숫자를 푼 '하드딜'이었고, <b>2026년 6월</b> 재방문은 신규 수치 없이 관계를 다진 '소프트딜'이었다. 두 방문을 뭉뚱그린 보도가 과장의 출발점이다.</p>
+        <p>핵심 결론은 셋이다. 첫째, "26만 장"의 총량·배분은 NVIDIA 1차 사실이지만 그 성격은 <b>구속력 있는 구매계약이 아니라 의향성 MOU</b>이며, 14조원이라는 금액은 업계 추정치다. 2026년 6월 시점의 실제 인도분은 정부 몫 약 1.3만 장(전체의 ~4%)에 그친다. 둘째, K-메모리는 HBM4 설계단계 공동개발로 <b>'강해진 을'</b>이 된 것은 맞지만, NVIDIA의 3사 멀티소싱과 시클리컬 가격구조 탓에 '슈퍼을/갑을 역전'은 검증에서 연성화 대상(2~3/5)이다. 셋째, 방한은 한국 증시를 <b>'끌어올린' 것이 아니라 변동성을 증폭</b>했다 — 6월 5일 급락은 글로벌 반도체 충격(SOX -10.3%)이 원인이었고, 방한 기대는 차익실현 내러티브로 소비됐다.</p>
+        <p>한국이 얻은 진짜 상방은 자금이 아니라 <b>공급망 불가결성</b>(베라 루빈=한국 메모리 필수)과 R&D·생태계 임베딩이다. 한국은 사우디·일본처럼 GPU를 사들이기만 하는 구매국에 머물지 않는다 — 대형 GPU 수요자인 동시에 NVIDIA가 메모리 공동개발·R&D를 투입하는 공급망 파트너로, 대만에 이은 2축에 가깝다. 그러나 비용도 분명하다 — HBM 편식에 따른 범용 메모리 가격 급등, 데이터센터 전력 부담, 對中 수출통제 노출이 다운스트림 IT와 공적 인프라로 전가된다. 실무자·투자자는 환대의 온도가 아니라 공시·인도·가동률로 이 딜을 추적해야 한다.</p>
+
+      </div>
+    </section>
+
+    <section id="insights">
+      <div class="section-kicker">02</div>
+      <h2>핵심 인사이트</h2>
+      <div class="insight-list">
+        <div class="insight"><div class="insight-head"><span class="num">1</span><b class="takeaway">방한은 둘로 나뉜다 — 2025년 하드딜, 2026년 소프트딜</b></div><p>2025-10 APEC에서 GPU 26만 장 등 숫자를 풀었고, 2026-06 재방문은 신규 수치 없이 관계를 다진 사업 방문이다. 두 방문을 뭉뚱그린 보도가 과장의 출발점이다.<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S26">[S26]</a></sup></p></div>
+        <div class="insight"><div class="insight-head"><span class="num">2</span><b class="takeaway">"26만 장"은 비구속 MOU·의향이지 확정 구매계약이 아니다</b></div><p>총량·배분은 NVIDIA 1차 사실이나, 법적 성격은 MOU이고 14조원/$9.8B는 업계 추정치다. 2026-06 실제 인도분은 정부 몫 약 1.3만 장(전체의 ~4%)에 그친다.<sup class="cite"><a href="#src-S142">[S142]</a></sup><sup class="cite"><a href="#src-S39">[S39]</a></sup></p></div>
+        <div class="insight"><div class="insight-head"><span class="num">3</span><b class="takeaway">K-메모리는 '강해진 을'은 맞고 '슈퍼을'은 과장</b></div><p>HBM4 설계단계 공동개발은 실재(강해진 을). 그러나 NVIDIA의 3사 멀티소싱·수요독점 레버리지·시클리컬 가격구조 탓에 '갑을 역전'은 검증 점수 2~3/5로 연성화 대상이다.<sup class="cite"><a href="#src-S88">[S88]</a></sup><sup class="cite"><a href="#src-S141">[S141]</a></sup></p></div>
+        <div class="insight"><div class="insight-head"><span class="num">4</span><b class="takeaway">방한이 증시를 '끌어올린' 것은 아니다 — 변동성을 증폭했다</b></div><p>지수·시총 수치는 정확하나, 6/5 급락은 글로벌 반도체 충격(SOX -10.3%)이 원인이다. 방한은 '뉴스에 판다'식 차익실현의 트리거였고, 삼전닉스 50.7% 쏠림이 진폭을 키웠다.<sup class="cite"><a href="#src-S106">[S106]</a></sup><sup class="cite"><a href="#src-S104">[S104]</a></sup></p></div>
+        <div class="insight"><div class="insight-head"><span class="num">5</span><b class="takeaway">진짜 비용은 범용 메모리·전력에 있다</b></div><p>HBM 편식으로 DDR5가 단기 급등했고, 한국 데이터센터 전기요금은 4년간 +35%, 신규 전력요청은 원전 53기 분량이다. 패자는 경쟁 칩이 아니라 다운스트림 IT·전력 인프라다.<sup class="cite"><a href="#src-S62">[S62]</a></sup><sup class="cite"><a href="#src-S13">[S13]</a></sup></p></div>
+        <div class="insight"><div class="insight-head"><span class="num">6</span><b class="takeaway">한국은 공동설계 파트너, 단 대만에 이은 2축</b></div><p>한국은 대형 GPU 수요자이자 NVIDIA가 메모리 공동개발·R&D를 투입하는 공급망 파트너다. 레버리지는 자금이 아니라 공급망 불가결성(베라 루빈=한국 메모리 필수). 대만(연 $150B 지출)에는 못 미친다.<sup class="cite"><a href="#src-S131">[S131]</a></sup><sup class="cite"><a href="#src-S132">[S132]</a></sup></p></div>
+
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="section-kicker">03</div>
+      <h2>심층 분석</h2>
+      <p class="lede">8개 핵심 질문을 따라 방한의 사실 골격부터 발언·HBM·GPU 수치·로봇·증시·2차 비용·글로벌 위상까지 짚는다. 각 절은 "증거 → 이견 → 평가" 순으로, 검증을 통과하지 못한 주장은 불확실 콜아웃으로 강등했다.</p>
+      <section class="sub" id="analysis-1">
+        <h3>두 번의 방한: 하드딜과 소프트딜로 갈린다</h3>
+        <p>젠슨 황은 7개월 사이 한국을 두 차례 찾았고, 두 방문의 성격은 분명히 다르다. 첫 번째는 <b>2025년 10월 APEC 경주</b> 방문이다. 약 15년 만의 방한이었고<sup class="cite"><a href="#src-S28">[S28]</a></sup>, 10월 30일 저녁 강남 깐부치킨에서 이재용·정의선과의 '치맥 회동'<sup class="cite"><a href="#src-S20">[S20]</a></sup>, 10월 31일 이재명 대통령과의 회동 및 APEC CEO 서밋 폐막 기조연설<sup class="cite"><a href="#src-S23">[S23]</a></sup><sup class="cite"><a href="#src-S24">[S24]</a></sup>로 이어진 '하드딜'이었다. 이 자리에서 NVIDIA는 '한국 인프라·기술 발전 AI 이니셔티브'를 공개하며 블랙웰 GPU <b>26만+ 장</b> 공급 계획을 발표했다<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S18">[S18]</a></sup><sup class="cite"><a href="#src-S1">[S1]</a></sup><sup class="cite"><a href="#src-S19">[S19]</a></sup><sup class="cite"><a href="#src-S22">[S22]</a></sup>.</p>
+        <p>두 번째는 <b>2026년 6월 5~9일</b> 방문으로, 대만 타이베이 행사(6/1~4) 직후 입국했다<sup class="cite"><a href="#src-S26">[S26]</a></sup>. 이번엔 공식 정부 행사나 신규 GPU·투자 수치 발표가 없는 관계강화·사업 점검 성격이었다 — 삼성·SK 회동, 페이커와의 만남, 유퀴즈 출연, 잠실 시구 같은 '셀럽화' 일정이 두드러졌다<sup class="cite"><a href="#src-S25">[S25]</a></sup><sup class="cite"><a href="#src-S59">[S59]</a></sup><sup class="cite"><a href="#src-S52">[S52]</a></sup>. 즉 2025년이 숫자를 푼 <b>하드딜</b>이라면, 2026년은 그 약속을 다지는 <b>소프트딜</b>이다.</p>
+        <div class="callout uncertain"><strong>확정 vs 의향 — 검증 결과</strong> "26만 장 공급"의 총량과 기업별 배분(정부 5.2만·삼성 5만·SK 5만·현대차 5만·네이버 6만)은 NVIDIA 뉴스룸이 직접 명시한 1차 사실이다<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S40">[S40]</a></sup>. 그런데 검증해 보면 이 딜의 <b>법적 성격은 구속력 있는 구매계약이 아니라 비구속 MOU/의향</b>이다. NVIDIA 보도자료는 "agreement·contract·purchase"가 아니라 "working with / plans to deploy"만 쓰며, 현대차 건은 명시적으로 3자 MoU다<sup class="cite"><a href="#src-S142">[S142]</a></sup><sup class="cite"><a href="#src-S4">[S4]</a></sup><sup class="cite"><a href="#src-S115">[S115]</a></sup>. "14조원/$9.8B"라는 금액도 NVIDIA·정부 1차 문서에 없는 <b>업계 추정치</b>(완전 이행 가정)이며 공식 확정된 것은 현대차의 약 $3B뿐이다<sup class="cite"><a href="#src-S48">[S48]</a></sup><sup class="cite"><a href="#src-S7">[S7]</a></sup>.</p></div>
+        <p>이 구분이 왜 중요하냐면, 축하성 보도가 두 방문을 뭉뚱그려 "황이 또 와서 새 선물을 풀었다"는 인상을 주기 때문이다. 실제로 2026년 6월에 새로 서명·확정된 항목은 거의 없으며, 가장 단단한 것조차 SK하이닉스와의 '다년 기술 파트너십' 발표 수준이다(후술). 회동 대상으로 거론된 국내 기업만 9곳을 넘었지만, 회동의 수가 곧 합의의 구속력은 아니다<sup class="cite"><a href="#src-S51">[S51]</a></sup>. 사실 골격 자체는 신뢰도가 높지만, '확정 구매계약'으로 읽는 순간 과장이 된다.</p>
+      </section>
+
+      <section class="sub" id="analysis-2">
+        <h3>황이 실제로 한 말: 영상 1차기록으로 본 메시지</h3>
+        <p>이 보고서는 황의 발언을 언론 요약이 아니라 <b>영상 트랜스크립트 1차기록</b>으로 직접 확인했다. YTN이 중계한 SK 본사 공동 기자회견 영상에서 황은 "물리적 AI(physical AI)의 시대가 마침내 도래했고, 로보틱스에서 한국보다 잘 준비된 나라는 없다"<sup class="cite"><a href="#src-S73">[S73]</a></sup>, "Jetson Thor will have SK inside"라며 AI 슈퍼컴퓨터→CPU→PC→로보틱스로 협력을 넓히겠다고 말했다<sup class="cite"><a href="#src-S73">[S73]</a></sup>. AI 인프라에 대해서는 "AI가 마침내 수익을 내기 시작했다 — 수익이 나면 모두가 더 많은 팩토리를 원한다"는 수요 낙관론을 폈다<sup class="cite"><a href="#src-S74">[S74]</a></sup><sup class="cite"><a href="#src-S98">[S98]</a></sup>.</p>
+        <p>가장 많이 인용된 "More HBM"은 흥미롭게도 영상 자막에는 기자의 전언으로만 남고, <b>verbatim 원문은 텍스트 매체에서 확보</b>됐다 — 깐부치킨 강남점에서의 "HBM! 더 많은 HBM!"과 컴퓨텍스 웨이퍼 친필 "Please make more"가 그것이다<sup class="cite"><a href="#src-S80">[S80]</a></sup><sup class="cite"><a href="#src-S76">[S76]</a></sup><sup class="cite"><a href="#src-S77">[S77]</a></sup><sup class="cite"><a href="#src-S78">[S78]</a></sup><sup class="cite"><a href="#src-S79">[S79]</a></sup>. 영상·텍스트를 교차하면 "한국 메모리를 더 달라"는 메시지의 1차성은 분명하다.</p>
+        <div class="callout conflict"><strong>주의 — '슈퍼을'은 황의 말이 아니다</strong> 'K반도체 슈퍼을 도약'은 한 교수·언론의 해석 프레임이지 황의 발언이 아니다<sup class="cite"><a href="#src-S81">[S81]</a></sup>. 또한 GTC 키노트 공식 영상은 한국어 더빙본이어서 황의 영어 원문이 아니다<sup class="cite"><a href="#src-S74">[S74]</a></sup>. 따라서 본문은 '슈퍼을'을 황 인용이 아닌 시장 해석으로만 다룬다.</p></div>
+        <p>발언의 무게중심은 'HBM 더', '한국=피지컬 AI 거점', 'R&D 채용 개시' 세 가지다. 셋 다 한국을 단순 구매처가 아니라 NVIDIA가 <b>돈과 인력을 투입하는 쪽</b>으로 묘사하는데, 이 프레이밍이 사실인지 마케팅 수사인지는 뒤의 글로벌 비교에서 다시 따진다.</p>
+      </section>
+
+      <section class="sub" id="analysis-3">
+        <h3>HBM·메모리: '강해진 을'은 맞고 '슈퍼을'은 과장</h3>
+        <p>한국 산업에 가장 직접적인 의미는 HBM이다. 검증 가능한 사실은 두 가지다. 첫째, <b>커스텀 HBM4 base-die를 설계 단계부터 공동개발</b>하는 구조가 실재한다 — SK하이닉스는 base die를 자체 D램 공정에서 TSMC 3nm 로직 파운드리로 옮겼고, 삼성은 자체 4nm 로직 die를 쓴다<sup class="cite"><a href="#src-S88">[S88]</a></sup><sup class="cite"><a href="#src-S87">[S87]</a></sup><sup class="cite"><a href="#src-S82">[S82]</a></sup><sup class="cite"><a href="#src-S84">[S84]</a></sup><sup class="cite"><a href="#src-S89">[S89]</a></sup>. 둘째, 황이 직접 "메모리 3사가 HBM4 퀄을 통과했고 베라 루빈 양산에 들어간다"고 확인했다<sup class="cite"><a href="#src-S83">[S83]</a></sup>. 관계가 부품 납품에서 전략적 공동개발로 격상된 것은 분명한 <b>'강해진 을'</b>이다.</p>
+        <figure class="chart">
+          <div class="chart-title">2026년 HBM 시장 비트 점유율 추정</div>
+          <div class="chart-sub">SK하이닉스가 선두, 정확한 %는 비트/매출/출하 기준별로 변동</div>
+          <svg viewBox="0 0 640 150" role="img" aria-label="HBM 점유율">
+            <line class="cl-axis" x1="120" y1="10" x2="120" y2="130"/>
+            <rect class="cl-bar" x="120" y="20" width="250" height="26"/><text class="cl-val" x="378" y="38">~50%</text><text class="cl-lbl" x="10" y="38">SK하이닉스</text>
+            <rect class="cl-bar-2" x="120" y="58" width="140" height="26"/><text class="cl-val" x="268" y="76">~28%</text><text class="cl-lbl" x="10" y="76">삼성전자</text>
+            <rect class="cl-hi" x="120" y="96" width="110" height="26"/><text class="cl-val" x="238" y="114">~22%</text><text class="cl-lbl" x="10" y="114">마이크론</text>
+          </svg>
+          <figcaption>출처: TrendForce 2026 HBM 비트 점유율 추정<sup class="cite"><a href="#src-S44">[S44]</a></sup><sup class="cite"><a href="#src-S42">[S42]</a></sup><sup class="cite"><a href="#src-S43">[S43]</a></sup>. 베라 루빈 HBM4 한정으로는 SK ~70%·삼성 ~30% 추정(UBS·Counterpoint)으로 더 쏠리나, 모두 추정치다<sup class="cite"><a href="#src-S45">[S45]</a></sup><sup class="cite"><a href="#src-S85">[S85]</a></sup><sup class="cite"><a href="#src-S86">[S86]</a></sup>.</figcaption>
+        </figure>
+        <div class="callout uncertain"><strong>'슈퍼을/갑을 역전'은 연성화 대상 (검증 점수 2~3/5)</strong> 반대 증거가 만만치 않다. ① 황의 "3각 밀당"과 "2배 증설도 부족하다"는 발언은 공급자 파워가 아니라 <b>수요독점(monopsony) 레버리지</b>의 표현이다<sup class="cite"><a href="#src-S75">[S75]</a></sup>. ② NVIDIA의 의도적 3사(삼성·SK·마이크론) 멀티소싱은 개별 공급사의 협상력을 제한한다<sup class="cite"><a href="#src-S91">[S91]</a></sup>. ③ 삼성은 HBM4 '동가(同價)' 계약을 목전에 두는 등 가격 압박이 여전하다<sup class="cite"><a href="#src-S141">[S141]</a></sup>. ④ '설계 단계 참여'는 마이크론도 동일하게 하므로 그 자체로 한국만 격상시키지 않는다<sup class="cite"><a href="#src-S91">[S91]</a></sup>. 가격 레버리지는 2027~28 부족·2028~29 공급과잉 시나리오를 오가는 <b>시클리컬</b> 현상이다<sup class="cite"><a href="#src-S130">[S130]</a></sup><sup class="cite"><a href="#src-S126">[S126]</a></sup><sup class="cite"><a href="#src-S90">[S90]</a></sup>. 결론: '강해진 을'은 사실, '슈퍼을/갑'은 과장된 수사다.</p></div>
+        <p>실무적 함의는 분명하다. 한국 메모리의 협상력 상승은 <b>HBM 부족 사이클 안에서</b> 성립하는 조건부 우위이지, 구조적 갑을 역전이 아니다. SK가 베라 루빈 초도물량의 약 65%를 주도한다는 보도<sup class="cite"><a href="#src-S111">[S111]</a></sup>는 SK의 양산 수율 우위를 보여주지만, 동시에 삼성·마이크론이 뒤를 받치는 한 NVIDIA는 언제든 물량을 재배분할 수 있다.</p>
+      </section>
+
+      <section class="sub" id="analysis-4">
+        <h3>GPU 26만 장과 소버린 AI: 숫자의 해부</h3>
+        <p>"26만 장"을 둘러싼 다섯 가지 숫자(21만/25만+/26만/27만/30만)는 서로 모순이 아니라 <b>같은 딜의 다른 절단면</b>이다. 검증 결과: 26만 = 공식 발표된 총 계획 물량(약정 기준), 21만 = 정부 몫을 뺀 기업분만<sup class="cite"><a href="#src-S41">[S41]</a></sup>, "25만+(over a quarter-million)" = 영문 1차 표현으로 26만과 동일<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S92">[S92]</a></sup><sup class="cite"><a href="#src-S93">[S93]</a></sup>, 27만 = 정부분을 별도 가산한 일부 매체 어림치, 30만 = 국가 미래 총보유 전망이다.</p>
+        <figure class="chart">
+          <div class="chart-title">블랙웰 GPU 26만 장 배분 (2030년까지 배치 계획)</div>
+          <div class="chart-sub">정부 공공분 5.2만 + 민간 약 21만 = 약 26만 장</div>
+          <svg viewBox="0 0 640 190" role="img" aria-label="GPU 배분">
+            <line class="cl-axis" x1="120" y1="10" x2="120" y2="170"/>
+            <rect class="cl-bar-2" x="120" y="18" width="156" height="24"/><text class="cl-val" x="284" y="35">6.0만</text><text class="cl-lbl" x="10" y="35">네이버클라우드</text>
+            <rect class="cl-bar" x="120" y="50" width="135" height="24"/><text class="cl-val" x="263" y="67">5.2만</text><text class="cl-lbl" x="10" y="67">정부(공공)</text>
+            <rect class="cl-bar" x="120" y="82" width="130" height="24"/><text class="cl-val" x="258" y="99">5.0만</text><text class="cl-lbl" x="10" y="99">삼성전자</text>
+            <rect class="cl-bar" x="120" y="114" width="130" height="24"/><text class="cl-val" x="258" y="131">5.0만</text><text class="cl-lbl" x="10" y="131">SK</text>
+            <rect class="cl-bar" x="120" y="146" width="130" height="24"/><text class="cl-val" x="258" y="163">5.0만</text><text class="cl-lbl" x="10" y="163">현대차그룹</text>
+          </svg>
+          <figcaption>출처: NVIDIA 뉴스룸<sup class="cite"><a href="#src-S17">[S17]</a></sup>, 정책브리핑<sup class="cite"><a href="#src-S40">[S40]</a></sup>, 뉴시스(공공 5만·민간 20만)<sup class="cite"><a href="#src-S113">[S113]</a></sup>. 정부분은 매체별 5만~5.2만으로 표기 차이.</figcaption>
+        </figure>
+        <p>중요한 현실 점검: <b>2026년 6월 시점에 1차 도입(롤아웃)에 착수한 물량은 정부 몫 약 1만 3,136장(H200 3,056 + B200 10,080)으로, 예산 반영·발주 기준 전체의 약 4%</b>에 그친다(H200은 호퍼 세대로 블랙웰과 혼재)<sup class="cite"><a href="#src-S39">[S39]</a></sup><sup class="cite"><a href="#src-S50">[S50]</a></sup>. 나머지 96%는 2030년까지의 미래 약정이다. '26만 장 = 한국 AI 도약 확정'으로 읽으면 안 되는 이유다.</p>
+        <p>소버린 AI는 구체성이 있다. 정부 공공분 5만 장의 일부로 독자 AI 파운데이션 모델(5개 정예팀 선정, 예산 약 2,136억 원)과 국가AI컴퓨팅센터(해남 솔라시도)를 추진한다<sup class="cite"><a href="#src-S116">[S116]</a></sup><sup class="cite"><a href="#src-S114">[S114]</a></sup><sup class="cite"><a href="#src-S117">[S117]</a></sup><sup class="cite"><a href="#src-S119">[S119]</a></sup>. 이는 'AI 3대 강국(G3)' 국가 전략과 직접 연결된다<sup class="cite"><a href="#src-S112">[S112]</a></sup>.</p>
+      </section>
+
+      <section class="sub" id="analysis-5">
+        <h3>칩 너머: 로봇·자율주행·R&D의 실체</h3>
+        <p>"칩을 넘어 로봇으로"는 이번 방한의 핵심 서사다. 다만 <b>확정과 비전을 엄격히 갈라야</b> 한다. 확정된 가장 단단한 항목은 2025년 10월 발표된 현대차-NVIDIA 건이다 — 블랙웰 GPU 5만 장 + 약 $3B 공동투자 + 시설 3종(Physical AI Application Center, AI Technology Center, 데이터센터), 제품명까지 명시(자율주행 DRIVE AGX Thor, 스마트팩토리 Omniverse, 로보틱스 Isaac Sim)<sup class="cite"><a href="#src-S95">[S95]</a></sup><sup class="cite"><a href="#src-S96">[S96]</a></sup><sup class="cite"><a href="#src-S94">[S94]</a></sup>.</p>
+        <p>반면 2026년 6월의 추가분은 대부분 <b>방향 합의·구상</b> 수준이다. 정의선 회장과의 양재 회동은 새만금 'AI 밸리'를 논의했으나 신규 투자규모·일정은 미발표였다<sup class="cite"><a href="#src-S97">[S97]</a></sup>. LG(Isaac GR00T 기반 로봇 개발 전 과정 협력)<sup class="cite"><a href="#src-S5">[S5]</a></sup>와 두산(Agentic Robot OS)<sup class="cite"><a href="#src-S99">[S99]</a></sup>은 NVIDIA 자체 블로그조차 "계획/모색" 표현을 쓴다<sup class="cite"><a href="#src-S6">[S6]</a></sup><sup class="cite"><a href="#src-S7">[S7]</a></sup>. 휴머노이드(현대차 보스턴다이내믹스 아틀라스 2028 공장 배치)는 NVIDIA가 컴퓨트·플랫폼 레이어를 대는 4각 분업의 일부일 뿐이다<sup class="cite"><a href="#src-S100">[S100]</a></sup><sup class="cite"><a href="#src-S101">[S101]</a></sup><sup class="cite"><a href="#src-S102">[S102]</a></sup>.</p>
+        <p>R&D 센터는 <b>채용은 확정, 건물은 미정</b>이라는 분할 판정이 정확하다. NVIDIA 공식 채용 페이지에 서울 기반 'Solutions Architect, Physical AI and Robotics' 공고가 실재하고<sup class="cite"><a href="#src-S33">[S33]</a></sup>, 황은 "이미 채용을 시작했다"고 말했다<sup class="cite"><a href="#src-S29">[S29]</a></sup><sup class="cite"><a href="#src-S31">[S31]</a></sup><sup class="cite"><a href="#src-S32">[S32]</a></sup><sup class="cite"><a href="#src-S34">[S34]</a></sup><sup class="cite"><a href="#src-S35">[S35]</a></sup>. 다만 부지·규모·완공 시점은 "서울 유력" 수준에서 미확정이다<sup class="cite"><a href="#src-S30">[S30]</a></sup>. 황 본인이 대만계 이민자 출신 성공 사례라는 점에서, 그의 행보는 한국의 해외 인재 유치·유학생 정책 논의에도 불을 붙였다<sup class="cite"><a href="#src-S38">[S38]</a></sup>. 생태계의 실체는 오히려 NVentures의 첫 한국 스타트업 투자(Point2, 2026-04)에서 더 분명히 드러난다<sup class="cite"><a href="#src-S36">[S36]</a></sup><sup class="cite"><a href="#src-S37">[S37]</a></sup>.</p>
+      </section>
+
+      <section class="sub" id="analysis-6">
+        <h3>증시·수혜주: 숫자는 맞지만 인과는 다르다</h3>
+        <p>방한과 증시의 관계는 정직하게 다뤄야 한다. 숫자 자체는 정확하다 — 코스피는 5월 29일 8,476.15에 이어 방한 직전 6월 1일 8,788.38(+3.68%)로 사상 최고치를 연이어 경신했고<sup class="cite"><a href="#src-S46">[S46]</a></sup>, 삼성전자+SK하이닉스 합산 시총이 코스피의 50.7%(5/29 기준)로 사상 처음 절반을 넘었다<sup class="cite"><a href="#src-S104">[S104]</a></sup><sup class="cite"><a href="#src-S47">[S47]</a></sup><sup class="cite"><a href="#src-S103">[S103]</a></sup>. 그런데 정작 방한 첫날인 6월 5일 삼성전자 -6.40%, SK하이닉스 -9.92%가 급락했고, 네이버는 이틀간 -18.63% 빠졌다<sup class="cite"><a href="#src-S105">[S105]</a></sup><sup class="cite"><a href="#src-S107">[S107]</a></sup>.</p>
+        <figure class="chart">
+          <div class="chart-title">방한 전후 주가·지수 변동률</div>
+          <div class="chart-sub">'소문에 사서 뉴스에 판다' — 기대 선반영 후 차익실현</div>
+          <svg viewBox="0 0 640 200" role="img" aria-label="주가 변동률 다이버징">
+            <line class="cl-zero" x1="300" y1="10" x2="300" y2="185"/>
+            <text class="cl-note" x="300" y="198" text-anchor="middle">0%</text>
+            <rect class="cl-pos" x="300" y="18" width="74" height="22"/><text class="cl-val" x="380" y="34">+3.68%</text><text class="cl-lbl" x="20" y="34">코스피 6/1(최고)</text>
+            <rect class="cl-neg" x="236" y="52" width="64" height="22"/><text class="cl-val" x="150" y="68">-6.40%</text><text class="cl-lbl" x="20" y="68">삼성전자 6/5</text>
+            <rect class="cl-neg" x="201" y="86" width="99" height="22"/><text class="cl-val" x="120" y="102">-9.92%</text><text class="cl-lbl" x="20" y="102">SK하이닉스 6/5</text>
+            <rect class="cl-neg" x="113" y="120" width="187" height="22"/><text class="cl-val" x="20" y="136">-18.63%</text><text class="cl-lbl" x="320" y="136">네이버 6/5~6(2일)</text>
+          </svg>
+          <figcaption>출처: 거래소·서울신문<sup class="cite"><a href="#src-S46">[S46]</a></sup>, 서울경제<sup class="cite"><a href="#src-S104">[S104]</a></sup>, 증시키워드<sup class="cite"><a href="#src-S105">[S105]</a></sup>, 한국경제(네이버)<sup class="cite"><a href="#src-S107">[S107]</a></sup>. 날짜 기준 상이 — 50.7%는 5/29, 최고치는 6/1.</figcaption>
+        </figure>
+        <div class="callout uncertain"><strong>인과 귀인은 반증됨 (검증 점수 2/5)</strong> "황 방한이 증시를 끌어올렸다"는 명제는 성립하지 않는다. 6월 5일 급락은 한국·서울발 이벤트가 아니라 <b>글로벌 반도체 충격</b>이었다 — 같은 날 브로드컴 -12.59%, 필라델피아 반도체지수(SOX) -10.3%(2020년 3월 이후 최대), 원/달러 1,549~1,562원 급등, 외국인 3.5조 순매도<sup class="cite"><a href="#src-S106">[S106]</a></sup><sup class="cite"><a href="#src-S110">[S110]</a></sup>. 미국 SOX가 -10.3% 빠진 것을 서울 방문이 일으킬 수는 없다. 방한은 방향성 동인이 아니라 선반영된 기대에 대한 <b>'뉴스에 판다'식 차익실현의 타이밍·트리거</b>였고<sup class="cite"><a href="#src-S56">[S56]</a></sup><sup class="cite"><a href="#src-S54">[S54]</a></sup>, 50.7% 쏠림이 그 진폭을 키웠다. 보고서는 "견인했다"가 아니라 "차익실현 변동성과 맞물렸고, 50.7% 쏠림이 진폭을 키웠다"로 표기한다(인과 단정엔 이벤트 스터디가 필요하다).</p></div>
+        <p>수혜주는 연결강도 사다리로 봐야 한다. <b>직접</b>(SK하이닉스·삼성전자·네이버·LG·현대차·두산), <b>실적연동</b>(한미반도체 TC본더, 삼성전기 ABF기판, LG이노텍), <b>간접</b>(두산에너빌리티 등 데이터센터 전력), <b>테마/내러티브</b>(LG CNS·LG전자의 센티먼트發 상한가)다<sup class="cite"><a href="#src-S108">[S108]</a></sup><sup class="cite"><a href="#src-S109">[S109]</a></sup>. 네이버의 19% 폭락은 엔비디아 연결이 허구여서가 아니라(1GW AI 팩토리 계획은 실재), 밸류에이션 과열·실행 의문 때문이다<sup class="cite"><a href="#src-S107">[S107]</a></sup>.</p>
+      </section>
+
+      <section class="sub" id="analysis-7">
+        <h3>2차 효과: 누가 비용을 치르나</h3>
+        <p>축하 일색 보도가 건너뛴 질문은 '누가 잃나'다. 가장 잘 입증된 손실 채널은 <b>범용 메모리 편식</b>이다. HBM 폭증이 일반 D램·낸드 캐파를 잠식하면서 — 마이크론은 "HBM 1비트 생산은 일반 D램 3비트를 포기하는 것"이라 밝혔다<sup class="cite"><a href="#src-S62">[S62]</a></sup> — DDR5 가격이 단기 급등했다. DDR5 32GB가 수개월 새 약 4배 뛰었다는 정황은 국제 트래커로도 교차 확인된다<sup class="cite"><a href="#src-S64">[S64]</a></sup><sup class="cite"><a href="#src-S11">[S11]</a></sup><sup class="cite"><a href="#src-S8">[S8]</a></sup><sup class="cite"><a href="#src-S9">[S9]</a></sup><sup class="cite"><a href="#src-S10">[S10]</a></sup><sup class="cite"><a href="#src-S63">[S63]</a></sup>. 같은 반도체 산업 안에서도 메모리 3사는 수혜, PC·스마트폰·서버 등 다운스트림 IT와 소비자는 비용을 치르는 양극화가 발생한다.</p>
+        <div class="callout uncertain"><strong>전력 부담 — 한국 1차 수치로 교정</strong> 일부 보도의 "전기요금 76% 급등"은 사실 미국 PJM 경매 데이터여서 한국 사례로 쓸 수 없다<sup class="cite"><a href="#src-S66">[S66]</a></sup>. 한국 1차 수치로 교정하면: 데이터센터에 적용되는 일반용 전기요금은 2021→2025년 약 +35%(128.47→172.99원/kWh) 올랐고<sup class="cite"><a href="#src-S14">[S14]</a></sup>, 산업부 집계상 2029년까지 신규 데이터센터 전력 요청은 약 49,397MW(원전 53기 상당)에 달한다<sup class="cite"><a href="#src-S13">[S13]</a></sup><sup class="cite"><a href="#src-S12">[S12]</a></sup><sup class="cite"><a href="#src-S65">[S65]</a></sup><sup class="cite"><a href="#src-S67">[S67]</a></sup><sup class="cite"><a href="#src-S16">[S16]</a></sup>. 수도권 집중(약 78%)과 5~8년의 송전망 건설 지연이 병목이다<sup class="cite"><a href="#src-S15">[S15]</a></sup>. 단 49,397MW는 '요청'이지 확정 수요가 아니다.</p></div>
+        <p>세 번째 비용은 <b>지정학</b>이다. 미국의 對中 반도체 수출통제 강화 속에서 삼성은 중국이 최대 매출처라 구형 HBM의 對中 노출이 직접 리스크이고, SK는 반대로 對미·엔비디아 의존이 크다<sup class="cite"><a href="#src-S70">[S70]</a></sup><sup class="cite"><a href="#src-S71">[S71]</a></sup><sup class="cite"><a href="#src-S118">[S118]</a></sup>. 한편 "엔비디아 독점이 한국을 압박한다"는 가설은 메모리 측에서는 <b>반증</b>된다 — 엔비디아든 ASIC·TPU든 모든 AI 칩이 HBM/DDR을 쓰므로 한국 메모리 수요의 하방은 떠받쳐진다<sup class="cite"><a href="#src-S68">[S68]</a></sup>. 다만 이것이 한국 업체의 가격·마진·점유율 안전까지 보장하지는 않는다 — ASIC·TPU 확산은 HBM 세대·패키징·공급사 배분을 바꿔 가격 압박 리스크를 남긴다<sup class="cite"><a href="#src-S69">[S69]</a></sup><sup class="cite"><a href="#src-S72">[S72]</a></sup>. 한국의 진짜 패자는 경쟁 칩이 아니라 다운스트림 IT·전력 인프라·對中 노출 기업이다.</p>
+      </section>
+
+      <section class="sub" id="analysis-8">
+        <h3>글로벌 위상: 공동설계 파트너, 그러나 2축</h3>
+        <p>한국은 단순 고객을 넘어선 <b>공동설계·인프라 파트너</b>가 맞다. 다만 동급 비교에서 과장은 금물이다. NVIDIA는 대만에 연 최대 $150B를 '지출'하는 로직·CoWoS 패키징 축을 두고 있고<sup class="cite"><a href="#src-S131">[S131]</a></sup>, 한국은 그에 이은 <b>메모리·피지컬 AI 2축</b>이다. 일본은 소프트뱅크가 블랙웰을 도입·운영하는 구매·고객 성격이 짙다<sup class="cite"><a href="#src-S134">[S134]</a></sup><sup class="cite"><a href="#src-S58">[S58]</a></sup><sup class="cite"><a href="#src-S57">[S57]</a></sup>. 닛케이의 "한국·대만=공동설계 / 일본=고객" 프레임은 부분 검증된다 — 분류축은 NVIDIA가 돈을 '쓰는 곳'인지 '받는 곳'인지다<sup class="cite"><a href="#src-S27">[S27]</a></sup><sup class="cite"><a href="#src-S136">[S136]</a></sup>.</p>
+        <p>딜 규모로 보면 한국 직접 거래(~$10B, 26만 장)는 사우디 HUMAIN의 $15~20B 지향보다 작고<sup class="cite"><a href="#src-S133">[S133]</a></sup>, 소버린 AI 절대 투자규모로는 한국이 글로벌 7위권이다<sup class="cite"><a href="#src-S135">[S135]</a></sup>. 한국의 레버리지는 <b>자금이 아니라 공급망 불가결성</b>이다 — 베라 루빈은 한국 메모리 없이 만들 수 없다<sup class="cite"><a href="#src-S132">[S132]</a></sup><sup class="cite"><a href="#src-S137">[S137]</a></sup>. 황이 일본을 사실상 건너뛰자 일본 내부에서 'AI 소외론'이 번진 것<sup class="cite"><a href="#src-S140">[S140]</a></sup>은, 역설적으로 한국이 차지한 위치의 무게를 보여준다. APEC 2025의 '인프라 약속'에서 2026의 'R&D·생태계 임베딩'으로 단계가 진화한 것이 한국 위상의 본질적 상승이다.</p>
+      </section>
+
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">04</div>
+      <h2>비교 분석</h2>
+      <p class="lede">방한의 의미는 세 개의 대조축에서 가장 선명하게 드러난다 — 2025 vs 2026, 한국의 글로벌 위상, 그리고 수혜와 비용.</p>
+      <div class="table-wrap"><table>
+        <caption>표 1 · 2025-10(하드딜) vs 2026-06(소프트딜)</caption>
+        <thead><tr><th>구분</th><th>2025년 10월 (APEC 경주)</th><th>2026년 6월</th></tr></thead>
+        <tbody>
+          <tr><td>성격</td><td>국가 이니셔티브 발표(하드딜)</td><td>관계강화·사업 점검(소프트딜)</td></tr>
+          <tr><td>신규 수치</td><td class="pos">GPU 26만 장, 현대차 $3B 등</td><td class="neg">신규 GPU·투자 수치 없음</td></tr>
+          <tr><td>정부 행사</td><td>대통령 회동·APEC 기조연설</td><td>부총리 면담(서명 없음)</td></tr>
+          <tr><td>최대 성과</td><td>26만 장 약정(MOU)<sup class="cite"><a href="#src-S17">[S17]</a></sup></td><td>SK 다년 기술 파트너십 발표<sup class="cite"><a href="#src-S2">[S2]</a></sup><sup class="cite"><a href="#src-S3">[S3]</a></sup><sup class="cite"><a href="#src-S82">[S82]</a></sup></td></tr>
+          <tr><td>상징</td><td>치맥·깐부 회동</td><td>페이커·유퀴즈·시구(셀럽화)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>표 2 · NVIDIA에게 한국은 어떤 위치인가 (국가 비교)</caption>
+        <thead><tr><th>국가</th><th>역할</th><th>NVIDIA의 자금 흐름</th><th>딜 규모(개략)</th></tr></thead>
+        <tbody>
+          <tr><td>대만</td><td>로직·패키징 1축</td><td class="pos">지출(연 최대 $150B)<sup class="cite"><a href="#src-S131">[S131]</a></sup></td><td>최대</td></tr>
+          <tr><td>한국</td><td>메모리·피지컬 AI 2축</td><td class="pos">지출+공동개발</td><td>~$10B(26만 장)<sup class="cite"><a href="#src-S132">[S132]</a></sup></td></tr>
+          <tr><td>사우디</td><td>소버린 AI 구매국</td><td class="neg">수령(GPU 판매)</td><td>$15~20B 지향<sup class="cite"><a href="#src-S133">[S133]</a></sup></td></tr>
+          <tr><td>일본</td><td>도입·운영 고객</td><td class="neg">수령(소프트뱅크)</td><td>—<sup class="cite"><a href="#src-S134">[S134]</a></sup></td></tr>
+        </tbody>
+      </table></div>
+      <p>한국의 위상은 "돈을 받는 나라"(사우디·일본)가 아니라 "NVIDIA가 돈과 R&D를 쓰는 나라"(대만·한국) 쪽에 있다는 점이 핵심이다. 다만 그 우위는 자본이 아니라 HBM·제조 공급망 불가결성에서 나오며, 이는 부족 사이클이 끝나면 약해질 수 있는 조건부 우위다. (이 비교는 가장 많이 거론된 4개국에 한정한 것으로, 미국 제조·광네트워크나 이스라엘 R&D 등 다른 투자 축은 본 분석의 출처 범위 밖이다.)</p>
+
+    </section>
+
+    <section id="risks">
+      <div class="section-kicker">05</div>
+      <h2>리스크와 기회</h2>
+      <div class="ro-grid">
+        <div class="ro-col risks-col">
+          <h3>리스크 · 비용</h3>
+          <ul>
+            <li><b>26만 장 → 매출 전환 미보장</b>한국 자체 AI 수요는 최태원 회장 인정으로도 10~20MW 수준. MOU가 실제 매출로 이어진다는 보장은 없고, 배치 2~3년이면 구세대화한다.<sup class="cite"><a href="#src-S124">[S124]</a></sup><sup class="cite"><a href="#src-S138">[S138]</a></sup><sup class="cite"><a href="#src-S123">[S123]</a></sup></li>
+            <li><b>AI 버블·순환금융 우려</b>Man Group은 capex $200B 대비 매출 $12B의 '닫힌 순환 루프'를 지적한다. GPU 감가상각(1년 vs 4~6년) 논쟁도 미결이다.<sup class="cite"><a href="#src-S120">[S120]</a></sup><sup class="cite"><a href="#src-S121">[S121]</a></sup><sup class="cite"><a href="#src-S60">[S60]</a></sup><sup class="cite"><a href="#src-S122">[S122]</a></sup><sup class="cite"><a href="#src-S129">[S129]</a></sup></li>
+            <li><b>범용 메모리·전력 비용 전가</b>HBM 편식으로 DDR5 급등, 한국 DC 전기요금 4년 +35%·신규 전력요청 원전 53기분. 다운스트림 IT와 공적 전력망이 부담한다.<sup class="cite"><a href="#src-S62">[S62]</a></sup><sup class="cite"><a href="#src-S13">[S13]</a></sup></li>
+            <li><b>CUDA·생태계 종속</b>소버린 AI를 표방해도 컴퓨트·SW 스택이 NVIDIA에 묶이는 lock-in 역설. 황의 발언에 공급사 주가부양 동기가 있다는 경계도 있다.<sup class="cite"><a href="#src-S125">[S125]</a></sup><sup class="cite"><a href="#src-S139">[S139]</a></sup><sup class="cite"><a href="#src-S128">[S128]</a></sup><sup class="cite"><a href="#src-S127">[S127]</a></sup></li>
+            <li><b>對中 수출통제 끼임</b>삼성은 중국이 최대 매출처라 구형 HBM 對中 노출이 직접 리스크.<sup class="cite"><a href="#src-S71">[S71]</a></sup></li>
+
+          </ul>
+        </div>
+        <div class="ro-col opps-col">
+          <h3>기회 · 상방</h3>
+          <ul>
+            <li><b>HBM 설계단계 공동개발로 '강해진 을'</b>커스텀 HBM4 base-die 공동개발은 부품 납품을 넘어선 전략 파트너십. 관계의 질이 실제로 격상됐다.<sup class="cite"><a href="#src-S88">[S88]</a></sup><sup class="cite"><a href="#src-S87">[S87]</a></sup></li>
+            <li><b>공급망 불가결성이라는 레버리지</b>베라 루빈은 한국 메모리 없이 불가. 자금이 아닌 기술·공급망으로 협상력을 갖는 구조.<sup class="cite"><a href="#src-S132">[S132]</a></sup></li>
+            <li><b>피지컬 AI·로보틱스 거점화</b>현대차 5만 GPU AI 팩토리(확정) + LG·두산 협력으로 제조 데이터×컴퓨트 결합 거점 가능성.<sup class="cite"><a href="#src-S95">[S95]</a></sup><sup class="cite"><a href="#src-S49">[S49]</a></sup><sup class="cite"><a href="#src-S21">[S21]</a></sup></li>
+            <li><b>R&D 임베딩·생태계 투자</b>서울 R&D 채용 개시, NVentures의 첫 한국 스타트업 투자(Point2 $76M)로 생태계가 실체화.<sup class="cite"><a href="#src-S33">[S33]</a></sup><sup class="cite"><a href="#src-S36">[S36]</a></sup></li>
+            <li><b>소버린 AI·G3 국가전략 가속</b>정부 5만 장으로 독자 파운데이션 모델(5팀)·국가AI컴퓨팅센터 추진.<sup class="cite"><a href="#src-S116">[S116]</a></sup></li>
+
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="section-kicker">06</div>
+      <h2>결론과 관전 포인트</h2>
+      <p>젠슨 황의 두 차례 방한은 한국 산업에 분명한 상방을 열었지만, 그 실체는 축하 헤드라인보다 조건부이고 단계적이다. 핵심 질문별로 압축하면:</p>
+      <ul>
+        <li><b>무엇이 확정됐나?</b> GPU 26만 장 약정의 총량·배분과 현대차 5만 장·$3B는 1차로 확정. 단 딜의 성격은 비구속 MOU이며 대부분은 2030년까지의 미래 약정이다(2026-06 실인도 ~4%).</li>
+        <li><b>K-메모리에 무슨 의미인가?</b> 설계단계 공동개발로 '강해진 을'은 사실. 그러나 '슈퍼을/갑을 역전'은 부족 사이클 안의 조건부 우위로, 구조적 역전이 아니다.</li>
+        <li><b>증시 효과는?</b> 기대 선반영 후 글로벌 충격에 차익실현. 방한은 변동성을 증폭했을 뿐 방향을 견인하지 않았다.</li>
+        <li><b>비용은 누가?</b> 범용 메모리 가격·전력 부담·對中 노출이 실질 비용. 다운스트림 IT와 전력 인프라가 떠안는다.</li>
+      </ul>
+      <p><b>무엇을 지켜봐야 하나(관전 포인트):</b> ① MOU가 실제 구매계약·매출로 전환되는 속도(특히 SK 다년 계약의 물량·금액 공시), ② 베라 루빈 양산에서 삼성 HBM4 점유 회복 여부, ③ HBM 사이클이 2028~29 공급과잉으로 돌아설 때 협상력 지속성, ④ 서울 R&D 센터의 부지·규모 공식화, ⑤ 데이터센터 전력·송전망 병목 해소, ⑥ <b>GPU 비용 부담 주체·리스 구조·전력 PPA 단가·가동률 손익분기</b> — 누가 비용을 지고 한국 내 AI 수요가 임대료를 감당하는가.</p>
+      <p><b>판단을 바꿀 변수:</b> NVIDIA·정부의 구속력 있는 구매계약 문서가 공개되거나, 한국 AI 내수 수요가 약정 물량을 흡수할 만큼 커지면 '의향'은 '실체'로 격상된다. 반대로 AI capex 회수 의문이 현실화하면 26만 장은 '고철' 리스크 경고가 맞았던 것이 된다. 실무자·투자자는 환대의 온도가 아니라 <b>공시·인도·가동률</b>이라는 단단한 지표로 이 딜을 추적해야 한다.<sup class="cite"><a href="#src-S53">[S53]</a></sup><sup class="cite"><a href="#src-S55">[S55]</a></sup></p>
+
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">07</div>
+      <h2>참고문헌</h2>
+      <ol>
+        <li id="src-S1"><span><a href="https://blogs.nvidia.com/blog/korea-ecosystem-2026/" rel="noopener" target="_blank">NVIDIA Newsroom — &quot;Seoul Purpose: How NVIDIA and South Korea Are Building the Future of AI&quot;</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: G1-june-deals, P9-global</span></span></li>
+        <li id="src-S2"><span><a href="https://news.skhynix.co.kr/multi-year-tech-partnership-with-nvidia/" rel="noopener" target="_blank">SK hynix Newsroom — &quot;SK하이닉스, 엔비디아와 AI 팩토리용 메모리 발전 위한 장기 기술 파트너십 발표&quot;</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: G1-june-deals</span></span></li>
+        <li id="src-S3"><span><a href="https://www.sedaily.com/article/20053454" rel="noopener" target="_blank">서울경제 — &quot;젠슨 황, 방한 최대 성과로 &#x27;SK하이닉스와 다년 파트너십&#x27;&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G1-june-deals</span></span></li>
+        <li id="src-S4"><span><a href="https://biz.heraldcorp.com/article/10766420" rel="noopener" target="_blank">헤럴드경제 — &quot;배경훈-젠슨 황 면담, GPU 26만장·AI 팩토리 연내 도입 &#x27;박차&#x27;&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G1-june-deals, P7-policy</span></span></li>
+        <li id="src-S5"><span><a href="https://www.fnnews.com/news/202606081220107345" rel="noopener" target="_blank">파이낸셜뉴스 — &quot;LG-엔비디아, 로봇 개발 전 과정 협력…황 &#x27;LG 기술 세계 최고&#x27;&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G1-june-deals</span></span></li>
+        <li id="src-S6"><span><a href="https://blogs.nvidia.co.kr/blog/nvidia-and-doosan-group-physical-ai/" rel="noopener" target="_blank">NVIDIA Blog Korea — &quot;NVIDIA-두산그룹, 피지컬 AI와 AI 팩토리 인프라 발전 위해 협력&quot;</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: G1-june-deals, P5-robotics</span></span></li>
+        <li id="src-S7"><span><a href="https://invezz.com/en-ae/news/2026/06/08/nvidias-5-korea-deals-explained-what-sk-hynix-naver-and-lg-gain/" rel="noopener" target="_blank">Invezz — &quot;Nvidia&#x27;s 5 Korea deals explained&quot; (corroboration; fetch blocked HTTP 403)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: G1-june-deals</span></span></li>
+        <li id="src-S8"><span><a href="https://korea.counterpointresearch.com/memory-price-tracker-january-2026/" rel="noopener" target="_blank">Counterpoint Research — Memory Price Tracker (Jan 2026)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S9"><span><a href="https://korea.counterpointresearch.com/memory-price-surge-triggers-shifts-in-smarphone-bom-structure/" rel="noopener" target="_blank">Counterpoint Research — Memory price surge &amp; smartphone BOM</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S10"><span><a href="https://korea.counterpointresearch.com/advanced-memory-prices-likely-to-double-as-dram-crunch-spreads-on-nvidia-pivot-structural-factors/" rel="noopener" target="_blank">Counterpoint Research — Advanced memory prices double on Nvidia pivot</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S11"><span><a href="https://wccftech.com/ddr5-memory-prices-are-insane-in-south-korea-16-gb-5600-modules-300-32-gb-modules-500-kits-nearing-600-usd/" rel="noopener" target="_blank">wccftech / tweaktown / TechRadar — DDR5 소매가 (국제 트래커, 한국 소매 포함)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S12"><span><a href="https://biz.heraldcorp.com/article/10533072" rel="noopener" target="_blank">산업통상자원부 데이터 (헤럴드경제 Deep Spot 인용)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S13"><span><a href="https://www.hankyung.com/article/2024052135661" rel="noopener" target="_blank">한국경제 — &quot;5년 뒤 AI DC 전력 감당하려면 원전 53개 더 필요&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S14"><span><a href="https://www.dataeconomy.co.kr/news/articleView.html?idxno=40068" rel="noopener" target="_blank">한국데이터경제신문 — 데이터센터 3사 전력비 비교 (한전 요금 인용)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S15"><span><a href="https://www.hankyung.com/article/2023072486061" rel="noopener" target="_blank">한국경제 — &quot;수도권에 DC 75% 집중&quot; / 매일신문·매일일보 (수도권 집중·송전망)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S16"><span><a href="https://www.hankyung.com/article/202606122413Y" rel="noopener" target="_blank">한국경제(연합) — 데이터센터 전력 2030년 2배 / 가트너 (글로벌, 플래그)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: G2-korea-costs</span></span></li>
+        <li id="src-S17"><span><a href="https://blogs.nvidia.com/blog/korea-ai-apec-ceo-summit/" rel="noopener" target="_blank">Korea Joins AI Industrial Revolution: NVIDIA CEO Jensen Huang Unveils Historic Partnership at APEC Summit</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P1-timeline, P4-ai-infra, P9-global</span></span></li>
+        <li id="src-S18"><span><a href="https://www.kedglobal.com/tech,-media-telecom/newsView/ked202510310020" rel="noopener" target="_blank">Nvidia strikes AI alliance with S.Korea, pledges 260,000 GPUs worth $9.8 billion by 2030</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline, P11-quant</span></span></li>
+        <li id="src-S19"><span><a href="https://www.koreaherald.com/article/10606193" rel="noopener" target="_blank">Korea secures 260,000 Nvidia GPUs for AI push</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S20"><span><a href="https://www.hankyung.com/article/202510315713g" rel="noopener" target="_blank">&quot;한국 기쁘게 할 발표&quot; 예고한 젠슨 황…&#x27;품귀&#x27; GPU 26만장 풀었다</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S21"><span><a href="https://nvidianews.nvidia.com/news/sk-group-ai-factory" rel="noopener" target="_blank">NVIDIA and SK Group Build AI Factory to Drive Korea&#x27;s Manufacturing and Digital Transformation</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S22"><span><a href="https://v.daum.net/v/20251031222015844" rel="noopener" target="_blank">젠슨 황 깜짝 선물은 GPU 26만장…&quot;한국 AI 주권국가될 것&quot;</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S23"><span><a href="https://www.news1.kr/amp/industry/general-industry/5961335 ; https://www.seoul.co.kr/news/economy/2025/10/31/20251031500260" rel="noopener" target="_blank">李대통령 열고 젠슨 황 닫았다…&#x27;협력&#x27; 강조한 APEC CEO 서밋 종료 / 서울신문 연설</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S24"><span><a href="https://www.etnews.com/20260609000176" rel="noopener" target="_blank">젠슨 황, 방한 일정 마치고 출국 &quot;한국과 함께 AI 인프라 확장 기대&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S25"><span><a href="https://imnews.imbc.com/replay/2026/nwtoday/article/6827879_37012.html" rel="noopener" target="_blank">젠슨 황 오늘 &#x27;삼쏘 회동&#x27;…&#x27;AI 협력&#x27; 광폭 행보 (MBC)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S26"><span><a href="https://www.ajunews.com/view/20260601141622751 ; https://news.knn.co.kr/news/article_sns/1347" rel="noopener" target="_blank">[GTC 2026 대만] 젠슨 황 5일 방한 유력…&#x27;2차 깐부회동&#x27; / KNN</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S27"><span><a href="https://www.ajunews.com/view/20260615112112353" rel="noopener" target="_blank">젠슨 황, 韓·中·대만 돌고 일본은 &#x27;패싱&#x27;… 닛케이 &quot;AI혁명 낙오 우려&quot;</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S28"><span><a href="https://biz.heraldcorp.com/article/10596954" rel="noopener" target="_blank">젠슨 황, 15년 만의 방한…1700인 글로벌 리더 경주 총집결 (배경/위상)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P1-timeline</span></span></li>
+        <li id="src-S29"><span><a href="https://www.etnews.com/20260605000303" rel="noopener" target="_blank">엔비디아, 韓 R&amp;D 센터 짓는다…젠슨 황 &quot;이미 인력 채용 중&quot; (전자신문)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S30"><span><a href="https://biz.heraldcorp.com/article/10765070" rel="noopener" target="_blank">엔비디아, 한국에 AI기술센터 세운다…젠슨 황 &quot;서울 유력&quot; (헤럴드경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S31"><span><a href="https://www.edaily.co.kr/News/Read?newsId=04227926645478768&amp;mediaCodeNo=257" rel="noopener" target="_blank">&quot;韓 차세대 산업은 로보틱스…R&amp;D센터 채용중&quot; [젠슨황 2차 깐부회동] (이데일리)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S32"><span><a href="https://www.sedaily.com/article/20052210" rel="noopener" target="_blank">7개월만에 韓 찾은 젠슨 황 &quot;한국에 R&amp;D 설립 위해 채용 시작&quot; (서울경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S33"><span><a href="https://jobs.nvidia.com/careers/job/893394441582" rel="noopener" target="_blank">Solutions Architect, Physical AI and Robotics — NVIDIA Careers (1차 채용공고)</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S34"><span><a href="https://www.asiae.co.kr/en/article/2026060522095872883" rel="noopener" target="_blank">&quot;Full-Scale Physical AI Research Begins in Korea&quot;… NVIDIA Begins Recruitment for Seoul AI Technology Center (아시아경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S35"><span><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003241376" rel="noopener" target="_blank">젠슨 황 만난 배경훈 부총리 &quot;AI 팩토리 연내·R&amp;D센터 조속히 추진&quot; (오마이뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S36"><span><a href="https://en.sedaily.com/technology/2026/04/23/nvidia-makes-first-investment-in-korea-based-startup-point2" rel="noopener" target="_blank">Nvidia Makes First Investment in Korea-Based Startup Point2 Technology (서울경제 EN)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S37"><span><a href="https://blogs.nvidia.co.kr/blog/nvidia-tech-day-korea/" rel="noopener" target="_blank">한국의 AI 스타트업 성장 위해 함께하는 NVIDIA / Inception·DLI (NVIDIA Blog Korea)</a><span class="tier tier-b">B</span><span class="src-meta">1차·공식 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S38"><span><a href="https://www.hankookilbo.com/news/article/A2026061009550004646" rel="noopener" target="_blank">젠슨 황이 보여준 외국인 유학생 정책 (한국일보 오피니언)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P10-rnd</span></span></li>
+        <li id="src-S39"><span><a href="https://www.koreaherald.com/article/10678398" rel="noopener" target="_blank">Korea begins rollout of 10,000 Nvidia GPUs under 260,000-unit plan (Korea Herald)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant, SKEPTIC</span></span></li>
+        <li id="src-S40"><span><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148954462" rel="noopener" target="_blank">GPU 26만 장과 내년도 AI 예산 (대한민국 정책브리핑) [P4-5 교차]</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant, P4-ai-infra, P7-policy</span></span></li>
+        <li id="src-S41"><span><a href="https://www.mt.co.kr/industry/2025/10/31/2025103112543473233" rel="noopener" target="_blank">엔비디아 &#x27;21만대 이상&#x27; 블랙웰 GPU / 30만 보유전망 (머니투데이) [P4-4 교차]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant, P4-ai-infra</span></span></li>
+        <li id="src-S42"><span><a href="https://truefriend.com/main/research/research/StrategyDetail.jsp?jkGubun=6&amp;id=152650" rel="noopener" target="_blank">반도체: 2026~2027 HBM Update (한국투자증권 리서치)</a><span class="tier tier-b">B</span><span class="src-meta">시장데이터 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S43"><span><a href="https://news.skhynix.com/2026-market-outlook-focus-on-the-hbm-led-memory-supercycle/" rel="noopener" target="_blank">BofA / SK하이닉스 뉴스룸 2026 전망 (SK hynix Newsroom)</a><span class="tier tier-b">B</span><span class="src-meta">1차·공식 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S44"><span><a href="https://www.4th.kr/news/articleView.html?idxno=2107631" rel="noopener" target="_blank">TrendForce: 2026 HBM 비트 점유율 (포쓰저널/TrendForce 인용) [P3-6 교차]</a><span class="tier tier-b">B</span><span class="src-meta">시장데이터 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S45"><span><a href="https://choicestock.co.kr/stock/news_view/136414" rel="noopener" target="_blank">Vera Rubin HBM4 공급 점유 추정 (초이스스탁/UBS·카운터포인트 인용)</a><span class="tier tier-c">C</span><span class="src-meta">시장데이터 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S46"><span><a href="https://www.seoul.co.kr/news/economy/2026/05/29/20260529500225" rel="noopener" target="_blank">코스피 사상 최고 8476.15 (서울신문/거래소) [P6-1 교차]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant, P6-markets</span></span></li>
+        <li id="src-S47"><span><a href="https://www.thescoop.co.kr/news/articleView.html?idxno=310365" rel="noopener" target="_blank">삼전닉스 시총 비중 50%+ (더스쿠프/서울경제 종합) [P6-3 교차]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S48"><span><a href="https://www.pressian.com/pages/articles/2026060817293566096" rel="noopener" target="_blank">현대차 30억$ + 새만금 9조원 (코리아헤럴드·프레시안·이데일리 종합) [P1/P4 교차]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S49"><span><a href="https://blogs.nvidia.co.kr/blog/sk-group-ai-factory/" rel="noopener" target="_blank">SK AI팩토리 / 네이버 AI팩토리 전력·규모 (NVIDIA 블로그·뉴스핌) [P4-7/P6-7 교차]</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P11-quant, P4-ai-infra</span></span></li>
+        <li id="src-S50"><span><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956932" rel="noopener" target="_blank">1차 GPU 예산 1조4,600억원 (정책브리핑) [P4-6 교차]</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant, P4-ai-infra</span></span></li>
+        <li id="src-S51"><span><a href="https://biz.heraldcorp.com/article/10766589" rel="noopener" target="_blank">회동 기업 수 9곳+ (헤럴드경제/AI타임스/나무위키 종합) [P1 교차]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P11-quant</span></span></li>
+        <li id="src-S52"><span><a href="https://www.venturesquare.net/1090608" rel="noopener" target="_blank">유퀴즈부터 치킨 113박스까지…한국 달군 &#x27;젠슨 황 효과&#x27; (벤처스퀘어)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S53"><span><a href="https://www.venturesquare.net/1090495" rel="noopener" target="_blank">[VS기획] 젠슨 황 방한으로 본 한국 AI 산업의 현재…스타트업·자본시장은 무엇을 준비해야 하나 (벤처스퀘어)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S54"><span><a href="https://www.koreadaily.com/article/20260609023025357" rel="noopener" target="_blank">&quot;韓 반도체 주식 과열…젠슨 황 투자 조언 삼가야&quot; 전문가 경고 (미주중앙일보)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S55"><span><a href="http://www.opinionnews.co.kr/news/articleView.html?idxno=139919" rel="noopener" target="_blank">위클리 PICK 3 — 젠슨 황 방한 (오피니언뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S56"><span><a href="https://www.fnnews.com/news/202606051449046955" rel="noopener" target="_blank">&quot;젠슨 황 &#x27;삼쏘&#x27; 뉴스 떴을때, 팔아야했나&quot; 동맹주 개미들 &#x27;희망고문&#x27;에 갇힌 주말 [개미의 세계] (파이낸셜뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S57"><span><a href="https://www.fnnews.com/news/202606142152297287" rel="noopener" target="_blank">&quot;젠슨 황, 일본 패싱&quot; 닛케이 보도에…&quot;한심하다, 또 잃어버린 30년&quot; 비관 (파이낸셜뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S58"><span><a href="https://www.sedaily.com/article/20055535" rel="noopener" target="_blank">日 건너뛴 젠슨 황 행보에…안에서 번지는 &#x27;AI 소외론&#x27; (서울경제)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S59"><span><a href="https://imnews.imbc.com/news/2026/society/article/6826972_36918.html" rel="noopener" target="_blank">젠슨 황, 유재석 만난다…방한 중 &#x27;유퀴즈&#x27; 출연 (MBC뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment</span></span></li>
+        <li id="src-S60"><span><a href="https://www.tradingkey.com/kr/analysis/stocks/us-stocks/261965400-nvda-qcom-ai-samsung-skhynix-dram-mu-hbm4-tradingkey" rel="noopener" target="_blank">젠슨 황의 방한과 AI 버블에 대해 알아야 할 사항은? (TradingKey)</a><span class="tier tier-c">C</span><span class="src-meta">센티먼트 · 인용 perspective: P12-sentiment, P3-hbm, P8-skeptic-risk</span></span></li>
+        <li id="src-S62"><span><a href="https://magazine.hankyung.com/business/article/202512043643b" rel="noopener" target="_blank">&quot;범용 D램, HBM 수익성 추월&quot; 고객사 늘어난 반도체, 내년은? [2026 대전망]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S63"><span><a href="https://blog.kwt.co.kr/d램-가격-대란-2026-3개월-새-4배-폭등-원인과-전망-총정리/" rel="noopener" target="_blank">D램 가격 대란 2026 — 3개월 새 4배 폭등, 원인과 전망 총정리</a><span class="tier tier-c">C</span><span class="src-meta">블로그 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S64"><span><a href="https://kr.investing.com/news/stock-market-news/article-1700277" rel="noopener" target="_blank">DDR5 &#x27;공급대란&#x27; 온다…D램 제조사 4분기 가격책정 지연 여파 (Investing.com / The Guru)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S65"><span><a href="https://www.electimes.com/news/articleView.html?idxno=363963" rel="noopener" target="_blank">(2026 신년기획) &#x27;AI 전력 전쟁&#x27;이 시작됐다 — 데이터센터 국가경쟁력 핵심 인프라 (전기신문)</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S66"><span><a href="https://www.esgtimes.kr/news/489662" rel="noopener" target="_blank">AI 데이터센터 폭증 후폭풍… 전기요금 76% 급등 논란 확산 (ESG타임즈)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S67"><span><a href="https://www.mstoday.co.kr/news/articleView.html?idxno=100203" rel="noopener" target="_blank">AI 데이터센터 전력 수요 급증… 전 세계 사용량 2배 (MS TODAY / IEA 인용)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S68"><span><a href="https://www.tech42.co.kr/엔비디아-ai-칩-철옹성-무너뜨릴-경쟁자들/" rel="noopener" target="_blank">엔비디아 AI칩 철옹성 무너뜨릴 경쟁자들 (테크42) / 트렌드포스 ASIC 전망 (디일렉)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S69"><span><a href="https://www.newspim.com/news/view/20260507000835" rel="noopener" target="_blank">&quot;엔비디아 없이도 AI는 돌아간다&quot; — 추론 국면이 바꾼 판도 (뉴스핌)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S70"><span><a href="https://www.koreaittimes.com/news/articleView.html?idxno=140500" rel="noopener" target="_blank">美 엔비디아 대중 수출규제… 韓 반도체 위기와 기회 (Korea IT Times)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S71"><span><a href="https://www.kimchang.com/ko/insights/detail.kc?sch_section=4&amp;idx=26242" rel="noopener" target="_blank">미 상무부 대중국 반도체 수출통제 강화와 국내기업 영향 (김·장)</a><span class="tier tier-a">A</span><span class="src-meta">공시·법률 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S72"><span><a href="https://m.boannews.com/html/detail.html?idx=120683" rel="noopener" target="_blank">AI 반도체 산업 양극화 / 인재 쏠림 (보안뉴스·인공지능신문 종합)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P13-second-order</span></span></li>
+        <li id="src-S73"><span><a href="https://www.youtube.com/watch?v=FiD0Ejd368E" rel="noopener" target="_blank">YTN — 젠슨 황·최태원 동반 기자회견…AI 협력 방안 발표 [세상만사]</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S74"><span><a href="https://www.youtube.com/watch?v=jw_o0xr8MWU" rel="noopener" target="_blank">NVIDIA — NVIDIA GTC Keynote 2026</a><span class="tier tier-b">B</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S75"><span><a href="https://www.youtube.com/watch?v=dvbk1ltco5I" rel="noopener" target="_blank">SBS 뉴스 — &quot;얼마면 될까? 이젠 HBM으로 사겠어&quot;..&#x27;밀당&#x27; 젠슨 황 (자막뉴스)</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S76"><span><a href="https://www.youtube.com/watch?v=u2GA7kVto5c" rel="noopener" target="_blank">SBS 8뉴스 — 삼성전자 현대차 주가 &#x27;쑥&#x27;…젠슨 황 무슨 말 했길래 (GTC)</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S77"><span><a href="https://www.youtube.com/watch?v=AD1ONXJBYec" rel="noopener" target="_blank">MBC 뉴스투데이 — 젠슨 황 &quot;한국이 원하면 GTC 한국에서&quot;</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S78"><span><a href="https://www.youtube.com/watch?v=Jok2vCBV69g" rel="noopener" target="_blank">연합뉴스TV — 젠슨황, GTC서 &quot;삼성에 감사&quot;…협력 강조</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S79"><span><a href="https://www.youtube.com/watch?v=q-iGjHxfbEM" rel="noopener" target="_blank">서울경제TV — &quot;한국에 깜짝 선물&quot;…젠슨 황 폭탄 발언</a><span class="tier tier-c">C</span><span class="src-meta">영상 트랜스크립트 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S80"><span><a href="https://zdnet.co.kr/view/?no=20260607195353" rel="noopener" target="_blank">ZDNet Korea — 젠슨 황 &quot;HBM! 더 많은 HBM!&quot;...전영현 회동</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P2-statements</span></span></li>
+        <li id="src-S81"><span><a href="https://www.fnnews.com/news/202606130900273595" rel="noopener" target="_blank">파이낸셜뉴스 — &quot;More HBM!&quot;의 의미…K반도체, 설계부터 참여 &#x27;슈퍼을&#x27; 도약</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P2-statements, P3-hbm</span></span></li>
+        <li id="src-S82"><span><a href="https://thenextweb.com/news/nvidia-locks-in-sk-hynix-for-the-ai-memory-race-as-the-chip-industrys-toughest-bottleneck-gets-its-own-multi-year-deal" rel="noopener" target="_blank">NVIDIA locks in SK Hynix for the AI memory race — multi-year deal (The Next Web)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S83"><span><a href="https://v.daum.net/v/7vR0Z1u5ER" rel="noopener" target="_blank">젠슨황 &quot;메모리 3사 HBM4 퀄 통과…베라루빈 본격 양산&quot; (Daum/연합 계열)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S84"><span><a href="https://www.ceoscoredaily.com/page/view/2026060915144331549" rel="noopener" target="_blank">젠슨 황, 삼성 전영현 만났다…&quot;HBM4E·HBM5 등 첨단 메모리 협력 추진&quot; (CEO스코어데일리)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S85"><span><a href="https://www.trendforce.com/news/2026/01/28/news-sk-hynix-reportedly-to-supply-about-two-thirds-of-nvidia-hbm4-samsung-targets-early-delivery/" rel="noopener" target="_blank">[News] SK hynix Reportedly to Supply About Two-Thirds of NVIDIA HBM4; Samsung Targets Early Delivery (TrendForce)</a><span class="tier tier-a">A</span><span class="src-meta">시장데이터 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S86"><span><a href="https://www.trendforce.com/news/2026/03/09/news-samsung-sk-hynix-reportedly-tapped-as-nvidia-rubin-hbm4-suppliers-shipments-could-start-in-march/" rel="noopener" target="_blank">[News] Samsung, SK hynix Reportedly Tapped as NVIDIA Rubin HBM4 Suppliers; Shipments Could Start in March (TrendForce)</a><span class="tier tier-a">A</span><span class="src-meta">시장데이터 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S87"><span><a href="https://www.hankyung.com/article/2026030866641" rel="noopener" target="_blank">엔비디아 차세대 AI 칩, 삼성·SK HBM4만 쓴다 (한국경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S88"><span><a href="https://www.thelec.kr/news/articleView.html?idxno=53636" rel="noopener" target="_blank">SK하이닉스, GTC 2026서 커스텀 HBM4 모형 공개 (디일렉 THE ELEC)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S89"><span><a href="https://skywork.ai/skypage/ko/... (검색 스니펫 종합, 디일렉 53636 보강)" rel="noopener" target="_blank">(검색 종합) 커스텀 HBM4 설계 단계 공동개발 — base die 로직 파운드리</a><span class="tier tier-c">C</span><span class="src-meta">블로그 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S90"><span><a href="https://www.tech42.co.kr/... (검색 스니펫)" rel="noopener" target="_blank">(배경) 엔비디아 팹리스 구조상 메모리 협상력 한계 (검색 종합: 테크42 등)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S91"><span><a href="https://www.sammyfans.com/2026/06/05/jensen-huang-clears-samsung-sk-hynix-micron-hbm4/" rel="noopener" target="_blank">Jensen Huang clears Samsung, SK Hynix and Micron&#x27;s HBM4 for Vera Rubin (Sammy Fans)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P3-hbm</span></span></li>
+        <li id="src-S92"><span><a href="https://nvidianews.nvidia.com/news/south-korea-ai-infrastructure" rel="noopener" target="_blank">NVIDIA, South Korea Government and Industrial Giants Build AI Infrastructure and Ecosystem (NVIDIA Newsroom)</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P4-ai-infra</span></span></li>
+        <li id="src-S93"><span><a href="https://www.thelec.kr/news/articleView.html?idxno=43114" rel="noopener" target="_blank">엔비디아 &quot;삼성·SK·현대차·네이버에 GPU 26만장 공급&quot; (디일렉)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P4-ai-infra</span></span></li>
+        <li id="src-S94"><span><a href="https://www.fnnews.com/news/202606090500566313" rel="noopener" target="_blank">젠슨 황 만난 SK·현대차·LG·두산…엔비디아 AI 협력 (파이낸셜뉴스, 2026-06)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P4-ai-infra</span></span></li>
+        <li id="src-S95"><span><a href="https://nvidianews.nvidia.com/news/hyundai-motor-group-ai-factory" rel="noopener" target="_blank">NVIDIA and Hyundai Motor Group Team on AI Factory to Power AI-Driven Mobility Solutions</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S96"><span><a href="https://www.hyundaimotorgroup.com/en/news/CONT0000000000192393" rel="noopener" target="_blank">Hyundai Motor Group Announces NVIDIA Blackwell AI Factory (Hyundai 공식 newsroom)</a><span class="tier tier-a">A</span><span class="src-meta">1차·공식 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S97"><span><a href="https://www.fnnews.com/news/202606081048005621" rel="noopener" target="_blank">젠슨 황, 정의선 회장과 &#x27;새만금 AI 밸리&#x27; 논의…자율주행 넘어 로봇·AI팩토리 협력 (파이낸셜뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S98"><span><a href="https://www.fnnews.com/news/202606130800241336" rel="noopener" target="_blank">젠슨 황 &quot;韓, AI인프라 확장 필수&quot;…AI팩토리 구축 협력 [방한 4대 키워드①] (파이낸셜뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S99"><span><a href="https://zdnet.co.kr/view/?no=20260608081427" rel="noopener" target="_blank">잠실 달군 젠슨 황, 이번엔 두산과 AI팩토리 손잡았다 (ZDNet Korea)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S100"><span><a href="https://www.tech42.co.kr/현대차-보스턴다이내믹스-아틀라스-공개-2028년-공장/" rel="noopener" target="_blank">현대차, 보스턴다이내믹스 &#x27;아틀라스&#x27; 공개...2028년 공장 배치 (테크42)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S101"><span><a href="https://wowtale.net/2026/01/06/252791/" rel="noopener" target="_blank">현대차, 美 보스턴다이내믹스-구글과 협업…&#x27;CES 2026&#x27;서 AI 로보틱스 전략 공개 (와우테일)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S102"><span><a href="https://www.fnnews.com/news/202606120700366457" rel="noopener" target="_blank">현대차-엔비디아 AI 동맹 강화…VLA 전환 가속·알파마요 채택하나 (파이낸셜뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P5-robotics</span></span></li>
+        <li id="src-S103"><span><a href="https://www.sjsori.com/news/articleView.html?idxno=86415" rel="noopener" target="_blank">NZSI INDEX 6/1 — 젠슨 황 방문이 기업가치를 높이는가 (세종의소리)</a><span class="tier tier-b">B</span><span class="src-meta">애널리스트 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S104"><span><a href="https://www.sedaily.com/article/20052594" rel="noopener" target="_blank">코스피 변동성·삼전닉스 쏠림 — 코스피 시총 50.7% (서울경제 마켓시그널 / 종합)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S105"><span><a href="https://v.daum.net/v/20260608075905608" rel="noopener" target="_blank">젠슨 황 수혜주 차익실현 — 삼성전자·SK하이닉스 급락 (다음/증시키워드)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S106"><span><a href="https://www.ytn.co.kr/_ln/0134_202606051345426952" rel="noopener" target="_blank">젠슨 황 방한에도 관련주 급락하는 이유? (YTN)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S107"><span><a href="https://www.hankyung.com/article/2026061090211" rel="noopener" target="_blank">45만원 간다더니…젠슨 황 떠나자 다시 19% 폭락 — 네이버 (한국경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S108"><span><a href="https://www.newspim.com/news/view/20260609001036" rel="noopener" target="_blank">&#x27;HBM 넘어 로봇까지&#x27; — 젠슨 황 방한 결산 (뉴스핌)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S109"><span><a href="https://www.newsis.com/view/NISX20260609_0003661770" rel="noopener" target="_blank">현대차·LG·두산 &#x27;로보틱스 동맹&#x27; (뉴시스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S110"><span><a href="https://biz.heraldcorp.com/article/10768303" rel="noopener" target="_blank">황 &quot;주가 하락? 싸게 살 기회&quot; — 韓증시 과열 경고 (헤럴드경제)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S111"><span><a href="https://www.sedaily.com/NewsView/2H1R3F3V7C" rel="noopener" target="_blank">HBM4 공급 각축 — SK 65% / 삼성 35% 초도물량 (딜사이트·서울경제·한경 종합)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P6-markets</span></span></li>
+        <li id="src-S112"><span><a href="https://m.boannews.com/html/detail.html?idx=140097" rel="noopener" target="_blank">과기정통부, &#x27;소버린 AI&#x27; 개발에 엔비디아 GPU 5만 개 확보 (보안뉴스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S113"><span><a href="https://www.newsis.com/view/NISX20251031_0003385059" rel="noopener" target="_blank">정부, 엔비디아 GPU 26만장 확보…공공 5만장·민간 20만장 (뉴시스)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S114"><span><a href="https://www.aitimes.kr/news/articleView.html?idxno=39891" rel="noopener" target="_blank">&quot;AI 고속도로 구축 본격화&quot;…국가AI컴퓨팅센터 1.5만장 소버린 인프라 (인공지능신문)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S115"><span><a href="https://www.newspim.com/news/view/20260608001052" rel="noopener" target="_blank">젠슨 황 만난 배경훈 부총리 &quot;GPU 26만장 조기 공급 요청&quot; (뉴스핌)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S116"><span><a href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=307&amp;mPid=208&amp;bbsSeqNo=94&amp;nttSeqNo=3186073" rel="noopener" target="_blank">「독자 AI 파운데이션 모델」 프로젝트 발표평가 결과, 5개 정예팀 선정 (과기정통부 보도자료)</a><span class="tier tier-a">A</span><span class="src-meta">정부 1차 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S117"><span><a href="https://byline.network/2025/08/8042/" rel="noopener" target="_blank">독자 AI 파운데이션 모델 사업 5개 정예팀 정해졌다 (바이라인네트워크)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S118"><span><a href="https://zdnet.co.kr/view/?no=20250715151931" rel="noopener" target="_blank">엔비디아 젠슨 황, 트럼프 설득해 H20 GPU 대중 수출 규제 풀어 (ZDNet Korea)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S119"><span><a href="https://www.samsungsds.com/kr/insights/sovereign-ai-for-korea.html" rel="noopener" target="_blank">소버린 AI, 한국의 AI 어디까지 와 있고 앞으로 어떤 기회가 올까 (삼성SDS 인사이트)</a><span class="tier tier-c">C</span><span class="src-meta">블로그 · 인용 perspective: P7-policy</span></span></li>
+        <li id="src-S120"><span><a href="https://www.man.com/insights/the-ai-bubble" rel="noopener" target="_blank">The AI Bubble (Man Group Insights)</a><span class="tier tier-a">A</span><span class="src-meta">애널리스트 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S121"><span><a href="https://natlawreview.com/article/deep-quarry-useful-lives-gpus-key-considerations" rel="noopener" target="_blank">Michael Burry GPU 감가상각 논쟁 (National Law Review / Deep Quarry)</a><span class="tier tier-b">B</span><span class="src-meta">애널리스트 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S122"><span><a href="https://www.newspim.com/news/view/20260612001072" rel="noopener" target="_blank">오픈AI발 가격전쟁? 칩 수요 전제 흔드나 (뉴스핌 GAM)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S123"><span><a href="https://www.khan.co.kr/article/202511022020005" rel="noopener" target="_blank">GPU 26만장의 의미와 5가지 숙제 (경향신문, 손재권)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S124"><span><a href="https://themiilk.com/articles/a963b18c6" rel="noopener" target="_blank">GPU 26만장, 고철로 만들지 않으려면 (더밀크, 손재권)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk, SKEPTIC</span></span></li>
+        <li id="src-S125"><span><a href="https://www.digitaltoday.co.kr/en/view/51996/nvidia-steps-up-push-into-south-koreas-ai-ecosystem-with-cuda-style-lock-in-strategy" rel="noopener" target="_blank">Nvidia CUDA식 종속 전략 (DigitalToday, 석대건)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S126"><span><a href="https://www.kavout.com/market-lens/is-the-ai-boom-fueling-a-global-memory-crisis" rel="noopener" target="_blank">메모리 글로벌 위기 / 시클리컬 우려 (Kavout Market Lens)</a><span class="tier tier-c">C</span><span class="src-meta">블로그 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S127"><span><a href="https://www.cnbc.com/2026/05/25/memory-stocks-cyclical-boom-bust-samsung-sk-hynix.html" rel="noopener" target="_blank">메모리 주식 붐버스트 경고 (CNBC) — [부분 접근]</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S128"><span><a href="https://thediplomat.com/2025/11/south-koreas-semiconductor-dependence-is-becoming-a-structural-economic-risk/" rel="noopener" target="_blank">한국 반도체 의존 = 구조적 경제 리스크 (The Diplomat) — [접근 불가]</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S129"><span><a href="https://www.techi.com/nvidia-insider-selling/" rel="noopener" target="_blank">엔비디아 내부자 매도 (TECHi / CNBC)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S130"><span><a href="https://biz.newdaily.co.kr/site/data/html/2026/03/30/2026033000155.html" rel="noopener" target="_blank">HBM4 수율·원가 압박 / 협상력 한계 (newdaily, investchosun 종합)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: P8-skeptic-risk</span></span></li>
+        <li id="src-S131"><span><a href="https://asia.nikkei.com/business/technology/artificial-intelligence/nvidia-spending-up-to-150bn-a-year-on-taiwan-ai-suppliers-jensen-huang" rel="noopener" target="_blank">Nvidia spending up to $150bn a year on Taiwan AI suppliers: Jensen Huang (Nikkei Asia)</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S132"><span><a href="https://asia.nikkei.com/business/technology/artificial-intelligence/nvidia-s-jensen-huang-charms-south-korea-clinching-ai-factory-deal-with-sk" rel="noopener" target="_blank">Nvidia&#x27;s Jensen Huang charms South Korea, clinching AI factory deal with SK (Nikkei Asia)</a><span class="tier tier-a">A</span><span class="src-meta">뉴스 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S133"><span><a href="https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia" rel="noopener" target="_blank">HUMAIN and NVIDIA Announce Strategic Partnership / Saudi Arabia AI Factories (NVIDIA Newsroom + analyst coverage)</a><span class="tier tier-b">B</span><span class="src-meta">1차·공식 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S134"><span><a href="https://nvidianews.nvidia.com/news/nvidia-and-softbank-accelerate-japans-journey-to-global-ai-powerhouse" rel="noopener" target="_blank">NVIDIA and SoftBank Corp. Accelerate Japan&#x27;s Journey to Global AI Powerhouse (NVIDIA Newsroom)</a><span class="tier tier-b">B</span><span class="src-meta">1차·공식 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S135"><span><a href="https://finance.biggo.com/news/6j3Tx50B5edQG9E4-_v2" rel="noopener" target="_blank">Over 130 Sovereign AI Projects Underway Worldwide; UAE and Japan Dominate Investment as South Korea Ranks 7th (BigGo Finance)</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S136"><span><a href="https://photoncap.net/p/nvidia-did-not-come-to-korea-to-sell" rel="noopener" target="_blank">NVIDIA Did Not Come to Korea to Sell GPUs: Physical AI Supply Chain (Photon Capital)</a><span class="tier tier-c">C</span><span class="src-meta">블로그 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S137"><span><a href="https://www.techtimes.com/articles/317079/20260524/nvidia-computex-2026-jensen-huang-flies-tsmc-vera-rubin-ramp-strains-taiwan-supply-chain.htm" rel="noopener" target="_blank">Nvidia at Computex 2026: Huang Flies to TSMC as Vera Rubin Ramp Strains Taiwan Supply Chain (Tech Times) + CoWoS context</a><span class="tier tier-c">C</span><span class="src-meta">뉴스 · 인용 perspective: P9-global</span></span></li>
+        <li id="src-S138"><span><a href="https://www.news1.kr/it-science/general-it/5735401" rel="noopener" target="_blank">&#x27;H200&#x27;이 벌써 구형…1년 주기 감가상각 충격 (뉴스1)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: SKEPTIC</span></span></li>
+        <li id="src-S139"><span><a href="https://www.bloomberg.com/opinion/articles/2026-06-08/jensen-huang-is-talking-up-his-suppliers-it-s-worrying" rel="noopener" target="_blank">Jensen Huang Is Talking Up His Suppliers. It&#x27;s Worrying (Bloomberg Opinion)</a><span class="tier tier-b">B</span><span class="src-meta">칼럼 · 인용 perspective: SKEPTIC</span></span></li>
+        <li id="src-S140"><span><a href="https://en.sedaily.com/international/2026/06/14/jensen-huang-skips-japan-stoking-fears-of-ai-isolation" rel="noopener" target="_blank">Jensen Huang Skips Japan, Stoking Fears of AI Isolation (Seoul Economic Daily EN)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: SKEPTIC</span></span></li>
+        <li id="src-S141"><span><a href="https://www.foeconomy.co.kr/id/jpg2wiLXS8o4lBGYNAXF" rel="noopener" target="_blank">삼성 HBM4 &#x27;동가(同價)&#x27; 계약 목전 (FO이코노미)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: SKEPTIC</span></span></li>
+        <li id="src-S142"><span><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008330487" rel="noopener" target="_blank">한국 GPU 26만장 MOU 성격·취소가능성 (SBS 스프)</a><span class="tier tier-b">B</span><span class="src-meta">뉴스 · 인용 perspective: SKEPTIC</span></span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="methodology" id="methodology">
+  <div class="inner">
+    <h2>방법론 · 한계</h2>
+    <p><b>실행:</b> 2026-06-15~16, deep-research-report 스킬(스킬 버전 git e146071). 13개 관점 서브에이전트 병렬 팬아웃 → 회의(skeptic) 1 + 검증(verifier) 3(양보 임계 ≥4/5) → 갭 재팬아웃 1라운드(2건) → 합의. 외부 LLM 카운슬(codex·grok) 검토 및 한국어 휴머나이즈 패스 적용.</p>
+    <p><b>출처:</b> 읽은 고유 출처 154개(validator 기준), 통합 ledger 147개, 참고문헌(인용) 141개, 본문 인용 137개(89% coverage). 신뢰도 tier A(1차·공식) 21개·A+B 112개(통합 ledger 147개 기준 76%). 출처 유형: 뉴스, NVIDIA·기업 공식(1차), 정부 보도자료(1차), 시장데이터(TrendForce·Counterpoint), 영상 트랜스크립트 7건(yt-dlp 자막), 센티먼트(grok→X 1차 수집 RAN), 공시·법률, 애널리스트, 블로그. 최신성 창: 2025-10~2026-06 집중.</p>
+    <p><b>라이브 시그널:</b> grok→X(트위터) 1차 센티먼트 수집 실행 성공(15개 dated 포스트). Polymarket 예측시장은 해당 주제에 resolvable 시장이 없어 skip.</p>
+    <p><b>한계·불확실:</b> (1) 26만 장 딜의 구속력·정확 금액(14조원), SK 다년 계약의 물량·금액은 1차 공시 미확인 → '추정/의향'으로 표기. (2) Vera Rubin HBM4 점유율(SK ~70%·삼성 ~30%)은 애널리스트 추정. (3) 증시 단일 귀인은 분리 불가로 명시. (4) 일부 2차효과 수치(범용 메모리 정밀 가격)는 글로벌 계약가 기준으로, 한국 한정 실측과 구분. (5) GTC 키노트 공식영상은 한국어 더빙이라 황 영어 원문 아님 — 발언은 텍스트·기자회견으로 교차검증.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>

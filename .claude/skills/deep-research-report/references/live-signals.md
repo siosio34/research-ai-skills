@@ -20,6 +20,14 @@ Claude Phase-1 subagents. Run them inline (orchestrator) or hand the command to
 the relevant perspective subagent. Everything below is read-only and needs **no
 API keys**.
 
+> **Third no-key first-party source: video transcripts.** When the load-bearing
+> source is a *spoken* one (keynote, earnings call, interview, demo),
+> `scripts/youtube_transcript.py "<url>"` pulls the captions as text + metadata →
+> a `type: video` ledger entry. Same opt-in-by-topic, no-key, additive contract as
+> the two below; grading and the "said ≠ true" rule live in
+> `references/evidence-ledger.md` (Video-transcript evidence), usage in SKILL.md
+> Phase 1. Not repeated here.
+
 ---
 
 ## 1. Grok → first-party X (Twitter) sentiment

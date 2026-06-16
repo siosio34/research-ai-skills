@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Local tooling state & session logs (may contain transcripts)
+.omx/
+
+# Deploy / env
+.vercel/
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+*.log
+Thumbs.db
+
+# Local Claude config (keep skills/agents, drop machine-local bits)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

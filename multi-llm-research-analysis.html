@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-LLM Research Project Analysis</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17191f;
+      --muted: #5d6472;
+      --line: #d7dbe3;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --panel-2: #eef3f7;
+      --accent: #0f766e;
+      --accent-2: #7c3aed;
+      --accent-3: #b45309;
+      --good: #146c43;
+      --warn: #9a3412;
+      --shadow: 0 18px 44px rgba(25, 31, 42, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(rgba(12, 16, 22, .78), rgba(12, 16, 22, .9)),
+        url("https://opengraph.githubassets.com/1/assafelovic/gpt-researcher") center / cover no-repeat;
+      color: #fff;
+      padding: 48px 24px 40px;
+    }
+
+    .hero-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      color: rgba(255, 255, 255, .76);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: .95;
+      max-width: 980px;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: rgba(255, 255, 255, .84);
+      font-size: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      border: 1px solid rgba(255, 255, 255, .28);
+      background: rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(8px);
+    }
+
+    main {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    section {
+      margin: 44px 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 30px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 900px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 17px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 124px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #eef3f7;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      color: #343b48;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .stars {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    .bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+      width: 150px;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .cards {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(15, 118, 110, .5), transparent 34%),
+        linear-gradient(135deg, #111827, #263244);
+      color: #f8fafc;
+      display: flex;
+    }
+
+    .card-media::before {
+      content: attr(data-label);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: rgba(255, 255, 255, .86);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .card-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.92);
+    }
+
+    .card-media img.is-broken {
+      display: none;
+    }
+
+    .card-body {
+      padding: 20px 20px 20px 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rank {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .repo-link {
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .tag {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      color: #394150;
+      font-weight: 650;
+    }
+
+    .card p {
+      margin: 8px 0;
+      color: #313746;
+    }
+
+    .card dl {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 14px;
+      margin: 14px 0 0;
+    }
+
+    .card dt {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .card dd {
+      margin: 0;
+      color: #202632;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: .92em;
+      background: #edf2f7;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pattern {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 170px;
+    }
+
+    .pattern b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .pattern p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .review {
+      background: #111827;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 190px;
+    }
+
+    .review span {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .review p {
+      margin: 8px 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .takeaway {
+      border-left: 5px solid var(--accent);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .takeaway ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .source-list {
+      columns: 2;
+      column-gap: 28px;
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+
+    .source-list li {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 32px 24px 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .summary-grid,
+      .pattern-grid,
+      .review-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .card-media {
+        height: 180px;
+      }
+
+      .card-body {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: 76vh;
+        padding: 32px 18px;
+      }
+
+      main {
+        padding: 28px 18px 56px;
+      }
+
+      .summary-grid,
+      .pattern-grid,
+      .review-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card dl {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        columns: 1;
+      }
+
+      h1 {
+        font-size: 38px;
+        line-height: 1.02;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">GitHub implementation audit · 2026-06-10 KST</div>
+      <h1>멀티 LLM 리서치 프로젝트 구현 분석</h1>
+      <p>앞서 선별한 deep research, multi-agent research, research skill 프로젝트를 최근 6개월 유지보수와 1,000 stars 초과 기준으로 다시 걸렀다. 남은 6개만 star 순으로 정렬하고, 실제 예시 결과물·데모 링크까지 붙였다.</p>
+      <div class="meta-row">
+        <span class="pill">6 repos retained</span>
+        <span class="pill">Cutoff: pushed after 2025-12-10</span>
+        <span class="pill">Star floor: > 1,000</span>
+        <span class="pill">5 review passes recorded</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>요약 판단</h2>
+      <p class="lede">맞다. “최근 6개월 안에 push가 없거나 stars가 1,000개 이하인 repo”는 메인 실전 후보에서 빼는 쪽이 깔끔하다. 리서치 에이전트는 검색 API, 모델 호출, 브라우저 도구, MCP, 프롬프트 규약 변화에 민감해서 유지보수와 사용자 신호가 약하면 도입 리스크가 빠르게 커진다.</p>
+      <div class="summary-grid">
+        <div class="metric"><strong>6개</strong><span>최근 6개월 유지보수 + 1,000 stars 초과 필터를 통과한 후보</span></div>
+        <div class="metric"><strong>최고 제품형</strong><span>GPT Researcher: web/local/MCP/frontend/deep mode까지 가장 성숙</span></div>
+        <div class="metric"><strong>최고 설계 참고</strong><span>open_deep_research: LangGraph supervisor가 병렬 researcher subgraph를 호출</span></div>
+        <div class="metric"><strong>기준 밖 예외</strong><span>TIGER Lab OpenResearcher: 연구품질은 강하지만 775 stars라 표에서는 제외</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Star 순위</h2>
+      <p class="lede">Star 수와 마지막 push일은 GitHub API로 재확인했다. 기준일은 2026-06-10이며, 2025-12-10 이전에 마지막 push된 repo와 stars가 1,000개 이하인 repo는 실전 후보 표에서 제외했다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Repository</th>
+              <th>Stars</th>
+              <th>Last Push</th>
+              <th>Primary Language</th>
+              <th>Implementation Type</th>
+              <th>Best For</th>
+              <th>Example / Demo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><a href="https://github.com/assafelovic/gpt-researcher">assafelovic/gpt-researcher</a></td><td class="stars">27,611<div class="bar"><span style="width: 100%"></span></div></td><td>2026-05-28</td><td>Python</td><td>Productized autonomous research agent</td><td>범용 웹/로컬/MCP 리서치 도구</td><td><a href="https://github.com/assafelovic/gpt-researcher/tree/master/docs/docs/examples">Examples</a>, <a href="https://github.com/assafelovic/gpt-researcher/blob/master/docs/docs/examples/detailed_report.md">detailed report</a></td></tr>
+            <tr><td>2</td><td><a href="https://github.com/Alibaba-NLP/DeepResearch">Alibaba-NLP/DeepResearch</a></td><td class="stars">19,347<div class="bar"><span style="width: 70%"></span></div></td><td>2026-02-27</td><td>Python</td><td>Agentic model + ReAct inference</td><td>deep research agent 모델/벤치마크 연구</td><td><a href="https://www.modelscope.cn/studios/jialongwu/Tongyi-DeepResearch">ModelScope demo</a>, <a href="https://huggingface.co/spaces/Alibaba-NLP/Tongyi-DeepResearch">HF demo</a></td></tr>
+            <tr><td>3</td><td><a href="https://github.com/dzhng/deep-research">dzhng/deep-research</a></td><td class="stars">19,093<div class="bar"><span style="width: 69%"></span></div></td><td>2026-04-11</td><td>TypeScript</td><td>Minimal recursive web research</td><td>핵심 알고리즘 학습, 간단한 구현 이식</td><td><a href="https://github.com/dzhng/deep-research/blob/main/report.md">sample report</a></td></tr>
+            <tr><td>4</td><td><a href="https://github.com/langchain-ai/open_deep_research">langchain-ai/open_deep_research</a></td><td class="stars">11,656<div class="bar"><span style="width: 42%"></span></div></td><td>2026-06-07</td><td>Python</td><td>LangGraph supervisor-worker graph</td><td>서비스형 deep research agent 구현 참고</td><td><a href="https://github.com/langchain-ai/open_deep_research/tree/main/examples">examples</a>, <a href="https://oap.langchain.com">OAP demo</a></td></tr>
+            <tr><td>5</td><td><a href="https://github.com/MiroMindAI/MiroThinker">MiroMindAI/MiroThinker</a></td><td class="stars">8,257<div class="bar"><span style="width: 30%"></span></div></td><td>2026-04-25</td><td>Python</td><td>Model + MiroFlow tool agent</td><td>research-agent 모델, MCP/tool pipeline, 평가 재현</td><td><a href="https://dr.miromind.ai/">online demo</a>, <a href="https://github.com/MiroMindAI/MiroThinker/tree/main/apps/gradio-demo">Gradio app</a></td></tr>
+            <tr><td>6</td><td><a href="https://github.com/SkyworkAI/DeepResearchAgent">SkyworkAI/DeepResearchAgent</a></td><td class="stars">3,449<div class="bar"><span style="width: 12%"></span></div></td><td>2026-05-04</td><td>Python</td><td>Self-evolving agent runtime</td><td>agent resource/version/memory/optimizer 아키텍처 참고</td><td><a href="https://github.com/SkyworkAI/DeepResearchAgent/tree/main/examples">examples</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>기준 밖 예외</h2>
+      <div class="takeaway">
+        <p><b>맞다. TIGER-AI-Lab/OpenResearcher는 “뭐가 제일 잘하냐”를 모델·데이터·평가 로그 기준으로 보면 강한 후보로 봤다.</b></p>
+        <ul>
+          <li>제외 이유: 마지막 push는 2026-04-16으로 유지보수 기준은 통과하지만, stars가 775라 이번 `> 1,000 stars` cutoff에서 빠졌다.</li>
+          <li>좋은 기준: open model, training data, browser tool loop, evaluation logs까지 포함한 research-agent 재현성과 성능 검토.</li>
+          <li>확인 링크: <a href="https://github.com/TIGER-AI-Lab/OpenResearcher">repository</a>, <a href="https://huggingface.co/spaces/OpenResearcher/OpenResearcher">HF demo</a>, <a href="https://huggingface.co/datasets/OpenResearcher/OpenResearcher-Eval-Logs/tree/main">eval logs</a>, <a href="https://github.com/TIGER-AI-Lab/OpenResearcher/blob/main/deploy_agent.py">deploy_agent.py</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>구현 패턴 지도</h2>
+      <div class="pattern-grid">
+        <div class="pattern"><b>Supervisor → Researchers → Compression</b><p>LangChain `open_deep_research`가 가장 선명하다. lead researcher가 `ConductResearch` 도구로 researcher subgraph를 병렬 실행하고, 각 결과를 압축한 뒤 최종 보고서를 쓴다.</p></div>
+        <div class="pattern"><b>Breadth/Depth Recursive Search</b><p>`dzhng/deep-research`와 GPT Researcher deep mode가 이 계열이다. 여러 SERP query를 병렬 실행하고, learnings/follow-up questions로 depth를 줄이며 재귀 탐색한다.</p></div>
+        <div class="pattern"><b>Example-first Report Output</b><p>실사용 후보는 데모, sample report, eval log, synthesis 같은 산출물 링크가 있어야 빠르게 판단할 수 있다. 링크가 없는 repo는 구현만 좋아도 도입 검증 비용이 커진다.</p></div>
+        <div class="pattern"><b>Tool Runtime Architecture</b><p>Skywork는 prompts, agents, tools, environments, memory, optimizer, tracer를 분리해 리서치 agent를 운영 가능한 runtime으로 모델링한다.</p></div>
+        <div class="pattern"><b>Context Retention Strategy</b><p>MiroThinker는 tool result retention과 context compression 설정이 선명하다. 긴 리서치에서 무엇을 남기고 줄일지 보는 데 좋다.</p></div>
+        <div class="pattern"><b>Model + Benchmark Stack</b><p>Tongyi와 MiroThinker는 tool loop뿐 아니라 모델, 데이터, 학습, 평가 재현을 포함한다.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>프로젝트별 구현 분석</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media" data-label="assafelovic/gpt-researcher"><img src="https://opengraph.githubassets.com/1/assafelovic/gpt-researcher" alt="assafelovic/gpt-researcher GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#1 · 27,611 stars</div><h3><a class="repo-link" href="https://github.com/assafelovic/gpt-researcher">assafelovic/gpt-researcher</a></h3></div><span class="tag">Apache-2.0</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">web/local/MCP</span><span class="tag">frontend</span><span class="tag">deep mode</span></div>
+            <p><b>구현:</b> `GPTResearcher` 클래스가 retrievers, Memory, BrowserManager, SourceCurator, ResearchConductor, ReportGenerator를 조립한다. deep mode는 `DeepResearchSkill`에서 query generation → nested `GPTResearcher` per query → learnings/citations/context merge → recursive depth 감소 방식이다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>성숙한 제품 구조. MCP, local docs, frontend, export, image generation까지 붙어 있어 실사용 tooling 참고 가치가 높다.</dd>
+              <dt>한계</dt><dd>핵심 deep mode는 subagent 팀보다는 재귀 research loop에 가깝다. multi-agent 예제는 별도 `multi_agents/`에 있다.</dd>
+              <dt>Last push</dt><dd>2026-05-28</dd>
+              <dt>예시 결과물</dt><dd><a href="https://github.com/assafelovic/gpt-researcher/tree/master/docs/docs/examples">examples</a>, <a href="https://github.com/assafelovic/gpt-researcher/blob/master/docs/docs/examples/detailed_report.md">detailed report</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/assafelovic/gpt-researcher/blob/master/gpt_researcher/agent.py">gpt_researcher/agent.py</a>, <a href="https://github.com/assafelovic/gpt-researcher/blob/master/gpt_researcher/skills/deep_research.py">skills/deep_research.py</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media" data-label="Alibaba-NLP/DeepResearch"><img src="https://opengraph.githubassets.com/1/Alibaba-NLP/DeepResearch" alt="Alibaba-NLP/DeepResearch GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#2 · 19,347 stars</div><h3><a class="repo-link" href="https://github.com/Alibaba-NLP/DeepResearch">Alibaba-NLP/DeepResearch</a></h3></div><span class="tag">Apache-2.0</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">30B-A3B model</span><span class="tag">ReAct</span><span class="tag">benchmarks</span></div>
+            <p><b>구현:</b> Tongyi DeepResearch는 모델 릴리스와 WebAgent family가 중심이다. `inference/react_agent.py`의 `MultiTurnReactAgent`는 FileParser, Scholar, Visit, Search, PythonInterpreter 도구를 ReAct/function-call 루프에서 사용하며 answer tag, token cap, time cap으로 종료한다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>research agent 성능을 모델 학습·도구·벤치마크까지 연결해 보는 데 좋다.</dd>
+              <dt>한계</dt><dd>바로 가져다 쓰는 lightweight skill이라기보다 모델/평가/추론 stack이다. 설정과 실행 비용이 있다.</dd>
+              <dt>Last push</dt><dd>2026-02-27</dd>
+              <dt>예시 결과물</dt><dd><a href="https://www.modelscope.cn/studios/jialongwu/Tongyi-DeepResearch">ModelScope demo</a>, <a href="https://huggingface.co/spaces/Alibaba-NLP/Tongyi-DeepResearch">HF demo</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/Alibaba-NLP/DeepResearch/blob/main/inference/react_agent.py">inference/react_agent.py</a>, <a href="https://github.com/Alibaba-NLP/DeepResearch/tree/main/WebAgent">WebAgent/</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media" data-label="dzhng/deep-research"><img src="https://opengraph.githubassets.com/1/dzhng/deep-research" alt="dzhng/deep-research GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#3 · 19,093 stars</div><h3><a class="repo-link" href="https://github.com/dzhng/deep-research">dzhng/deep-research</a></h3></div><span class="tag">MIT</span></div>
+            <div class="tag-row"><span class="tag">TypeScript</span><span class="tag">Firecrawl</span><span class="tag">p-limit</span><span class="tag">Zod output</span></div>
+            <p><b>구현:</b> `generateSerpQueries`, `processSerpResult`, `deepResearch`, `writeFinalReport`가 거의 전부다. breadth만큼 SERP query 생성, Firecrawl markdown scrape, LLM으로 learnings/follow-up 추출, depth가 남으면 breadth를 절반으로 줄여 재귀 호출한다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>deep research의 최소 구현을 이해하기 좋다. Codex skill로 이식하기 쉬운 알고리즘 골격이다.</dd>
+              <dt>한계</dt><dd>citation audit, adversarial review, source-quality scoring, persistent run state는 약하다.</dd>
+              <dt>Last push</dt><dd>2026-04-11</dd>
+              <dt>예시 결과물</dt><dd><a href="https://github.com/dzhng/deep-research/blob/main/report.md">sample report</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/dzhng/deep-research/blob/main/src/deep-research.ts">src/deep-research.ts</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media" data-label="langchain-ai/open_deep_research"><img src="https://opengraph.githubassets.com/1/langchain-ai/open_deep_research" alt="langchain-ai/open_deep_research GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#4 · 11,656 stars</div><h3><a class="repo-link" href="https://github.com/langchain-ai/open_deep_research">langchain-ai/open_deep_research</a></h3></div><span class="tag">MIT</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Deep Research Bench</span></div>
+            <p><b>구현:</b> main graph는 clarification → research brief → supervisor subgraph → final report. Supervisor는 `ConductResearch`, `ResearchComplete`, `think_tool`을 bind하고, `asyncio.gather`로 researcher subgraph를 병렬 실행한다. 각 researcher는 tool loop 후 `compress_research`로 압축된다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>멀티 LLM 리서치 시스템을 서비스로 만들 때 가장 직접적인 참고 자료다. 모델 역할 분리와 token-limit retry도 좋다.</dd>
+              <dt>한계</dt><dd>LangGraph/LangSmith/search API 의존성이 있어 간단한 로컬 스킬보다 무겁다.</dd>
+              <dt>Last push</dt><dd>2026-06-07</dd>
+              <dt>예시 결과물</dt><dd><a href="https://github.com/langchain-ai/open_deep_research/tree/main/examples">examples</a>, <a href="https://oap.langchain.com">OAP demo</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/langchain-ai/open_deep_research/blob/main/src/open_deep_research/deep_researcher.py">src/open_deep_research/deep_researcher.py</a>, <a href="https://github.com/langchain-ai/open_deep_research/blob/main/langgraph.json">langgraph.json</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media" data-label="MiroMindAI/MiroThinker"><img src="https://opengraph.githubassets.com/1/MiroMindAI/MiroThinker" alt="MiroMindAI/MiroThinker GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#5 · 8,257 stars</div><h3><a class="repo-link" href="https://github.com/MiroMindAI/MiroThinker">MiroMindAI/MiroThinker</a></h3></div><span class="tag">Apache-2.0</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">Hydra</span><span class="tag">MCP tools</span><span class="tag">context management</span></div>
+            <p><b>구현:</b> `apps/miroflow-agent`가 핵심이다. Hydra config로 main agent와 sub-agent별 tool manager를 만들고 `Orchestrator`가 multi-turn task pipeline을 실행한다. 권장 1.7 config는 single-agent + `keep_tool_result: 5`; legacy multi-agent config도 제공한다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>tool result retention, context compression, benchmark-oriented agent config를 배울 수 있다.</dd>
+              <dt>한계</dt><dd>멀티 에이전트 스킬이라기보다 모델/프레임워크/평가 묶음이다. 세팅이 무겁다.</dd>
+              <dt>Last push</dt><dd>2026-04-25</dd>
+              <dt>예시 결과물</dt><dd><a href="https://dr.miromind.ai/">online demo</a>, <a href="https://github.com/MiroMindAI/MiroThinker/tree/main/apps/gradio-demo">Gradio app</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/MiroMindAI/MiroThinker/blob/main/apps/miroflow-agent/src/core/pipeline.py">pipeline.py</a>, <a href="https://github.com/MiroMindAI/MiroThinker/blob/main/apps/miroflow-agent/conf/agent/mirothinker_1.7_keep5_max200.yaml">1.7 config</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media" data-label="SkyworkAI/DeepResearchAgent"><img src="https://opengraph.githubassets.com/1/SkyworkAI/DeepResearchAgent" alt="SkyworkAI/DeepResearchAgent GitHub preview"></div>
+          <div class="card-body">
+            <div class="card-top"><div><div class="rank">#6 · 3,449 stars</div><h3><a class="repo-link" href="https://github.com/SkyworkAI/DeepResearchAgent">SkyworkAI/DeepResearchAgent</a></h3></div><span class="tag">MIT</span></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">RSPL</span><span class="tag">memory</span><span class="tag">optimizers</span></div>
+            <p><b>구현:</b> prompts, agents, tools, environments, memory를 resource substrate로 모델링한다. `src/agent`, `src/tool`, `src/environment`, `src/memory`, `src/optimizer`, `src/tracer`, `src/version`이 분리되어 있고 config로 composition한다.</p>
+            <dl>
+              <dt>배울 점</dt><dd>리서치 에이전트를 장기 실행·자기개선·버전 관리 대상으로 보는 아키텍처가 강하다.</dd>
+              <dt>한계</dt><dd>웹 리서치 보고서를 당장 만드는 도구라기보다 general agent runtime에 가깝다.</dd>
+              <dt>Last push</dt><dd>2026-05-04</dd>
+              <dt>예시 결과물</dt><dd><a href="https://github.com/SkyworkAI/DeepResearchAgent/tree/main/examples">examples</a></dd>
+              <dt>확인 파일</dt><dd><a href="https://github.com/SkyworkAI/DeepResearchAgent/blob/main/README.md">README.md</a>, <a href="https://github.com/SkyworkAI/DeepResearchAgent/tree/main/src">src/</a>, <a href="https://github.com/SkyworkAI/DeepResearchAgent/tree/main/configs">configs/</a></dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>5회 검토 로그</h2>
+      <div class="review-list">
+        <div class="review"><span>1</span><b>유지보수 필터</b><p>GitHub API로 14개 repo의 star와 pushed_at을 재조회했다. 2025-12-10 이후 push된 후보만 1차로 남겼다.</p></div>
+        <div class="review"><span>2</span><b>Star floor</b><p>1,000 stars 이하 후보를 메인 리포트에서 제외했다. 최종 표와 카드는 6개 repo만 남겼다.</p></div>
+        <div class="review"><span>3</span><b>구현 검토</b><p>핵심 파일을 직접 읽었다. 예: GPTResearcher agent/deep mode, open_deep_research graph, dzhng recursive TS, Skywork runtime structure.</p></div>
+        <div class="review"><span>4</span><b>과장 보정</b><p>저별점이지만 흥미로운 skill 후보는 이번 strict shortlist에서 제외했다. 메인 표는 adoption signal을 우선한다.</p></div>
+        <div class="review"><span>5</span><b>예시 링크 검토</b><p>남긴 6개 repo에는 examples, demo, sample report 등 직접 확인 가능한 결과물 링크를 붙였다.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>실전 추천</h2>
+      <div class="takeaway">
+        <p><b>1,000 stars 초과 후보만 보면, 직접 멀티 LLM 리서치 스킬을 만들 때는 네 가지 패턴을 합치는 게 가장 좋다.</b></p>
+        <ul>
+          <li>`open_deep_research`: supervisor가 researcher subgraph를 병렬 실행하고 결과를 압축하는 구조.</li>
+          <li>`GPT Researcher`: 웹/로컬/MCP/프론트엔드까지 갖춘 제품형 agent 포장 방식.</li>
+          <li>`dzhng/deep-research`: breadth/depth 재귀 탐색의 최소 알고리즘.</li>
+          <li>`MiroThinker`와 `Skywork`: tool result retention, memory, optimizer, tracing 같은 runtime 설계.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>확인한 주요 소스</h2>
+      <ul class="source-list">
+        <li><a href="https://github.com/assafelovic/gpt-researcher/blob/master/gpt_researcher/agent.py">GPT Researcher core agent</a></li>
+        <li><a href="https://github.com/assafelovic/gpt-researcher/blob/master/gpt_researcher/skills/deep_research.py">GPT Researcher deep mode</a></li>
+        <li><a href="https://github.com/assafelovic/gpt-researcher/blob/master/docs/docs/examples/detailed_report.md">GPT Researcher detailed report example</a></li>
+        <li><a href="https://github.com/Alibaba-NLP/DeepResearch/blob/main/inference/react_agent.py">Tongyi ReAct inference agent</a></li>
+        <li><a href="https://huggingface.co/spaces/Alibaba-NLP/Tongyi-DeepResearch">Tongyi DeepResearch HF demo</a></li>
+        <li><a href="https://github.com/dzhng/deep-research/blob/main/src/deep-research.ts">dzhng recursive implementation</a></li>
+        <li><a href="https://github.com/dzhng/deep-research/blob/main/report.md">dzhng sample report</a></li>
+        <li><a href="https://github.com/langchain-ai/open_deep_research/blob/main/src/open_deep_research/deep_researcher.py">LangChain Open Deep Research graph</a></li>
+        <li><a href="https://github.com/langchain-ai/open_deep_research/tree/main/examples">LangChain Open Deep Research examples</a></li>
+        <li><a href="https://github.com/MiroMindAI/MiroThinker/blob/main/apps/miroflow-agent/src/core/pipeline.py">MiroFlow pipeline</a></li>
+        <li><a href="https://dr.miromind.ai/">MiroThinker online demo</a></li>
+        <li><a href="https://github.com/SkyworkAI/DeepResearchAgent/tree/main/src">Skywork DeepResearchAgent src</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Generated in /Users/heka/Documents/research-ai-skills. Star counts and pushed_at dates were retrieved from GitHub API on 2026-06-10 KST and may drift over time. Repos with last push before 2025-12-10 or stars at or below 1,000 were excluded from the maintained shortlist.
+  </footer>
+  <script>
+    document.querySelectorAll(".card-media img").forEach((img) => {
+      const markBroken = () => {
+        if (img.complete && img.naturalWidth === 0) {
+          img.classList.add("is-broken");
+        }
+      };
+
+      img.addEventListener("error", markBroken);
+      img.addEventListener("load", markBroken);
+      markBroken();
+    });
+  </script>
+</body>
+</html>

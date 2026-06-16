@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블룸에너지(BE) — 투자 관점 심층 리서치</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1a1d23; --muted: #5b6270; --faint: #8a909c; --line: #e2e5ea;
+    --bg: #fbfbfc; --panel: #ffffff; --panel-2: #f3f5f8;
+    --accent: #0b6e63; --accent-soft: #e3f1ef;
+    --risk: #9a3412; --risk-soft: #fdf0e7; --opp: #14532d; --opp-soft: #e9f4ec;
+    --warn-soft: #fef6e0; --warn-line: #d9a514;
+    --shadow: 0 10px 30px rgba(26, 29, 35, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header.masthead { background: linear-gradient(180deg, #10231f 0%, #173a34 100%); color: #f3f6f5; padding: 72px 24px 56px; }
+  .masthead-inner { max-width: 880px; margin: 0 auto; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fc5be; margin-bottom: 18px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18; letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800; }
+  .subtitle { font-size: 18px; color: #c9d8d4; max-width: 720px; margin: 0 0 28px; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13.5px; color: #a8bcb7; border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; }
+  .meta-grid b { color: #e8efed; font-weight: 600; margin-right: 6px; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 960px) { .page { grid-template-columns: 1fr; gap: 32px; } }
+  nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  @media (max-width: 960px) { nav.toc { position: static; } }
+  nav.toc .toc-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: block; padding: 6px 12px; color: var(--muted); border-left: 2px solid var(--line); border-radius: 0 6px 6px 0; }
+  nav.toc a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  nav.toc li.toc-sub a { padding-left: 26px; font-size: 13px; }
+  main { min-width: 0; max-width: 820px; }
+  main section { margin-bottom: 64px; }
+  h2 { font-size: 27px; letter-spacing: -.01em; margin: 0 0 8px; font-weight: 800; padding-top: 8px; }
+  .section-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h3 { font-size: 20px; margin: 36px 0 12px; letter-spacing: -.005em; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .lede { font-size: 17.5px; color: var(--muted); margin-bottom: 24px; }
+  #summary .summary-box { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow); font-size: 17px; }
+  #summary .summary-box p:last-child { margin-bottom: 0; }
+  .insight-list { display: grid; gap: 14px; }
+  .insight { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; box-shadow: var(--shadow); }
+  .insight .insight-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+  .insight .num { flex: none; font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+  .insight b.takeaway { font-size: 16.5px; }
+  .insight p { margin: 0; color: var(--muted); font-size: 15px; }
+  sup.cite { line-height: 0; font-size: 11.5px; font-weight: 700; }
+  sup.cite a { color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; margin-left: 2px; }
+  sup.cite a:hover { text-decoration: none; filter: brightness(.92); }
+  .callout { border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 15px; border: 1px solid var(--line); background: var(--panel-2); }
+  .callout.uncertain { background: var(--warn-soft); border-color: #ecd9a0; }
+  .callout.uncertain > strong { color: #8a6306; }
+  .callout.conflict { background: #f4eef8; border-color: #d8c6e6; }
+  .callout.conflict > strong { color: #6b21a8; }
+  .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  caption { text-align: left; font-weight: 700; padding: 14px 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 13px; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .pos { color: var(--opp); font-weight: 600; }
+  td .neg { color: var(--risk); font-weight: 600; }
+  .ro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .ro-grid { grid-template-columns: 1fr; } }
+  .ro-col { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--line); }
+  .ro-col.risks-col { background: var(--risk-soft); }
+  .ro-col.opps-col { background: var(--opp-soft); }
+  .ro-col h3 { margin: 0 0 14px; font-size: 17px; }
+  .ro-col.risks-col h3 { color: var(--risk); }
+  .ro-col.opps-col h3 { color: var(--opp); }
+  .ro-col ul { padding-left: 20px; margin: 0; }
+  .ro-col li { margin-bottom: 12px; font-size: 15px; }
+  .ro-col li b { display: block; }
+  #references ol { padding-left: 0; counter-reset: src; list-style: none; }
+  #references li { counter-increment: src; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; display: flex; gap: 12px; align-items: baseline; }
+  #references li::before { content: "S" counter(src); flex: none; font-weight: 800; font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
+  #references li .src-meta { color: var(--faint); font-size: 13px; display: block; }
+  .tier { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 5px; padding: 1px 7px; margin-left: 8px; vertical-align: 1px; }
+  .tier-a { background: #dcefe3; color: #14532d; }
+  .tier-b { background: #e0ebf7; color: #1e4e8c; }
+  .tier-c { background: #fdf0d8; color: #92600a; }
+  .tier-d { background: #f6e0e0; color: #9b1c1c; }
+  footer.methodology { border-top: 1px solid var(--line); background: var(--panel-2); padding: 36px 24px 56px; color: var(--muted); font-size: 14px; }
+  footer.methodology .inner { max-width: 820px; margin: 0 auto; }
+  footer.methodology h2 { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+  @media print { nav.toc { display: none; } .page { display: block; } header.masthead { background: #173a34; -webkit-print-color-adjust: exact; } main section { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Deep Research Report · 2026-06-14</div>
+    <h1>블룸에너지(BE) — 투자 관점 심층 리서치</h1>
+    <p class="subtitle">AI 데이터센터 전력난으로 12개월 ~10배 오른 연료전지주. 실적은 막 흑자로 돌아섰고, 가격은 완벽을 가정한다 — 둘 다 사실일 때 어떻게 볼 것인가.</p>
+    <div class="meta-grid">
+      <span><b>작성일</b> 2026-06-14</span>
+      <span><b>대상</b> 투자자·애널리스트</span>
+      <span><b>심도</b> Deep (8 관점 + 회의 + 검증)</span>
+      <span><b>소스</b> 28건 consolidated</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" id="toc" aria-label="목차">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#summary">요약</a></li>
+      <li><a href="#insights">핵심 인사이트</a></li>
+      <li><a href="#analysis">상세 분석</a></li>
+      <li class="toc-sub"><a href="#analysis-1">무엇을 파는 회사인가</a></li>
+      <li class="toc-sub"><a href="#analysis-2">변곡점은 진짜다</a></li>
+      <li class="toc-sub"><a href="#analysis-3">AI 전력 논제와 딜의 실체</a></li>
+      <li class="toc-sub"><a href="#analysis-4">경쟁과 시간제한 해자</a></li>
+      <li class="toc-sub"><a href="#analysis-5">정책의 반전</a></li>
+      <li class="toc-sub"><a href="#analysis-6">밸류에이션과 베어 케이스</a></li>
+      <li class="toc-sub"><a href="#analysis-7">한국 각도</a></li>
+      <li><a href="#comparison">비교 분석</a></li>
+      <li><a href="#risks">리스크와 기회</a></li>
+      <li><a href="#conclusion">결론과 전망</a></li>
+      <li><a href="#references">참고자료</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="section-kicker">01</div>
+      <h2>요약</h2>
+      <div class="summary-box">
+        <p>블룸에너지는 고체산화물 연료전지(SOFC)로 현장 24/7 전기를 파는 회사다. AI 데이터센터가 전력망 연결을 수년씩 기다리는 사이, "6~9개월 만에 현장에 깔아 바로 전기를 뽑는" speed-to-power가 핵심 매력이 됐고, 주가는 12개월 만에 약 10배 올랐다(2026-06-12 종가 $260, 시총 ~$74B).<sup class="cite"><a href="#src-S4">[S4]</a></sup></p>
+        <p>펀더멘털은 실제로 변곡점을 통과했다. 2026년 1분기 매출이 전년 대비 130% 늘며 <b>창사 첫 GAAP 흑자 분기</b>(순이익 +$70.7M)를 냈고, 잉여현금흐름도 흑자로 돌아섰다.<sup class="cite"><a href="#src-S2">[S2]</a></sup> 다만 FY2025 연간으로는 여전히 GAAP 순손실($(88.4)M)이었고, 그 1분기 매출의 절반($373M, 49.7%)이 Brookfield 계열 금융 JV 등 특수관계자 향이었다는 점은 흑자의 質로서 짚어야 한다.<sup class="cite"><a href="#src-S3">[S3]</a></sup><sup class="cite"><a href="#src-S29">[S29]</a></sup> 수주는 백로그 ~$20B에 Oracle(최대 2.8GW)·AEP(~$2.65B)·Brookfield($5B)·Nebius 등으로 화려하다.<sup class="cite"><a href="#src-S5">[S5]</a></sup></p>
+        <p>그러나 가격은 완벽을 가정한다 — 선행 P/E ~113배, P/S 30배. 기존 정량 모델들은 공정가치를 현재가의 10분의 1 수준으로 보지만, 이 모델들은 2024년 이전 적자·저매출에 맞춰진 평균회귀식이라 AI 변곡점을 아직 반영하지 못한 결과일 수 있다(성장 가정이 틀렸다는 증거는 아니다).<sup class="cite"><a href="#src-S12">[S12]</a></sup> 그리고 가장 "구체적"이라던 AEP 오프테이크가 걸린 와이오밍 샤이엔 데이터센터에서 개발사 Crusoe가 2026년 6월 9일 배제되며 주가가 하루 −10% 빠졌다(Black Hills는 "프로젝트는 중단 아님, 2028년 초 예정대로"라고 반박).<sup class="cite"><a href="#src-S10">[S10]</a></sup> 결론은 단순하다: <b>실적은 좋아졌다와 가격이 비싸다가 동시에 참</b>이다. 종목 선택보다 진입 시점·포지션 크기의 문제이며, 단일 딜 슬립이나 AI capex 둔화에 −40~80% 하방이 열려 있다. 한국 투자자에게는, 최대주주였던 SK에코플랜트가 급등 직전 ~$27.60에 대량 매도해 "조 단위를 놓쳤다"는 서사가 따라붙는다.<sup class="cite"><a href="#src-S26">[S26]</a></sup></p>
+      </div>
+    </section>
+
+    <section id="insights">
+      <div class="section-kicker">02</div>
+      <h2>핵심 인사이트</h2>
+      <div class="insight-list">
+        <div class="insight">
+          <div class="insight-head"><span class="num">1</span><b class="takeaway">"흑자 전환했다"와 "아직 적자다"가 동시에 맞다 — 분기는 흑자, 연간은 아직.</b></div>
+          <p>2026년 1분기 첫 GAAP 흑자(+$70.7M)는 진짜지만, FY2025 연간은 여전히 GAAP 순손실 $(88.4)M이었다. 게다가 그 분기 매출의 49.7%($373M)가 Brookfield 계열 금융 JV 등 특수관계자 향이었다 — 변곡점을 막 통과한 것이지 흑자 체력이 검증된 게 아니다. 어느 하나만 인용하면 그림이 왜곡된다.<sup class="cite"><a href="#src-S2">[S2]</a></sup><sup class="cite"><a href="#src-S3">[S3]</a></sup><sup class="cite"><a href="#src-S29">[S29]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">2</span><b class="takeaway">화려한 수주 헤드라인의 상당 부분은 "상한"과 "캠퍼스 capex"이지 블룸의 확정 매출이 아니다.</b></div>
+          <p>Oracle "2.8GW"는 상한이고 펌 계약은 1.2GW다. Jupiter의 "$165B"는 Oracle 캠퍼스 총 capex이지 블룸 매출이 아니다. 백로그 $20B의 ~70%($14B)는 수십 년 분산 서비스다. 헤드라인 GW·달러를 그대로 매출로 읽으면 안 된다.<sup class="cite"><a href="#src-S5">[S5]</a></sup><sup class="cite"><a href="#src-S7">[S7]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">3</span><b class="takeaway">가장 "구체적"이라던 AEP 딜의 기반 데이터센터가 방금 흔들렸다.</b></div>
+          옵션에서 정식 계약으로 전환됐다던 AEP ~$2.65B 20년 오프테이크는 와이오밍 샤이엔 사이트에 걸려 있는데, 그 사이트에서 개발사 Crusoe가 2026년 6월 9일 배제되며 주가가 −10% 빠졌다. Black Hills·Tallgrass는 "프로젝트는 중단되지 않았고 2028년 초 예정대로"라고 반박했다 — 즉 전력 측 계약은 유지될 수 있으나, 시장은 AEP 오프테이크 실현 가능성을 의심했다(오프테이크 조건 자체도 Q2 2026 확정 예정).<sup class="cite"><a href="#src-S10">[S10]</a></sup><sup class="cite"><a href="#src-S6">[S6]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">4</span><b class="takeaway">블룸의 해자는 진짜지만 시간제한적이다 — 가스터빈 부족이 빌려준 창(window).</b></div>
+          주 경쟁자는 다른 연료전지가 아니라 가스터빈과 그리드다. 터빈 OEM이 2028년까지 매진이라 블룸의 속도가 빛나지만, ~2029년 공급 정상화 시 창이 좁아질 수 있다 — 다만 고객이 블룸과 터빈을 병행 주문하는 행태를 보면 behind-the-meter·고가용성 수요에서 속도·밀도 우위는 그 후에도 지속될 여지가 있다(Doosan 연 50MW급은 블룸 GW 목표 대비 위협 규모가 작다). FuelCell Energy의 SOFC 발전 철수는 진입장벽이 높다는 방증이기도 하다.<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S18">[S18]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">5</span><b class="takeaway">2025년 정책 대수술(OBBBA)은 태양광·풍력엔 악재였지만 연료전지엔 오히려 호재였다.</b></div>
+          <p>OBBBA가 태양광·풍력 크레딧은 조기 폐지하면서도, 연료전지에는 평탄 30% ITC를 확정하고 배출·임금 적격성 테스트까지 면제했다(과거 "연소기술"로 배제 위험이 있었다). 반직관적이지만 블룸 핵심 사업엔 순호재였고, JP모건 상향의 근거가 됐다.<sup class="cite"><a href="#src-S23">[S23]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">6</span><b class="takeaway">"영구 현금소각기" 베어 논리는 깨졌지만, "완벽이 가격에 반영됐다"는 베어 논리는 살아 있다.</b></div>
+          FCF가 2024·2025년 흑자로 돌아서며 파산론은 무력화됐다. 그러나 선행 P/E ~113배(TTM P/S ~30배)에 내부자는 3개월간 $71~83M 순매도했다. 정량모델 공정가치는 1/10 수준이나, 이는 AI 변곡점을 아직 반영 못 한 모델 지연일 수 있어 단독 근거로 쓰면 안 된다. 베어 케이스는 "망한다"에서 "좋은 회사, 미친 가격"으로 이동했다.<sup class="cite"><a href="#src-S15">[S15]</a></sup><sup class="cite"><a href="#src-S12">[S12]</a></sup><sup class="cite"><a href="#src-S21">[S21]</a></sup></p>
+        </div>
+        <div class="insight">
+          <div class="insight-head"><span class="num">7</span><b class="takeaway">한국 투자자에게 BE는 "SK에코플랜트가 조 단위를 놓친" 종목으로 기억된다.</b></div>
+          한때 최대주주(~10%)였던 SK에코플랜트가 재무구조 개선을 위해 ~$27.60에 대량 매도했는데, 매각 시점(2025년 7월)엔 회사가 아직 연간 적자였고 Oracle·AEP·첫 흑자가 확인되기 전이었다. 그 지분의 후일 시가는 ~₩2.1조 — 후회 서사인 동시에, 매각 당시 정보 집합을 감안하면 "정보적 신호"로 과대해석할 일은 아니다(공식 사유는 재무구조 개선).<sup class="cite"><a href="#src-S26">[S26]</a></sup></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="section-kicker">03</div>
+      <h2>상세 분석</h2>
+      <p class="lede">사업의 실체부터 시작해 재무 변곡점, AI 수요 논제와 딜의 진위, 경쟁·정책·밸류에이션, 그리고 한국 투자자 각도를 차례로 본다. 핵심 질문은 "오를까"가 아니라 "이 가격이 무엇을 가정하고 있으며, 무엇이 그것을 깨뜨리는가"이다.</p>
+
+      <section class="sub" id="analysis-1">
+        <h3>무엇을 파는 회사인가 — SOFC와 매출구조</h3>
+        <p>블룸에너지의 핵심 제품은 모듈형 고체산화물 연료전지인 Bloom Energy Server다. 천연가스·바이오가스·수소를 연소 없이 전기화학적으로 변환해(~800°C) 현장에서 24시간 베이스로드 전력을 만든다. 유닛당 200~300kW에서 MW급으로 확장된다.<sup class="cite"><a href="#src-S1">[S1]</a></sup> FY2025 매출 $2.02B의 구성은 제품 76%, 서비스 11%, 설치 10%, 전력 3%로, 사실상 <b>장비 판매 회사이며 서비스가 반복 매출(annuity) 역할</b>을 한다. 판매는 직접 구매, PPA(그리드 대비 5~15% 저렴한 전력 판매), Managed Services(금융 결합)의 세 경로로 이뤄진다.<sup class="cite"><a href="#src-S1">[S1]</a></sup></p>
+        <p>기술적 차별성은 연료 유연성, 무연소에 따른 낮은 배출, 모듈성과 배치 속도, 그리고 그리드 독립성이다. 같은 플랫폼을 거꾸로 돌리는 SOEC 전해조는 미국 DOE 산하 아이다호 국립연구소(INL)가 2022년 "세계 최고효율 상용 전해조"로 검증할 만큼 기술 자체는 앞서지만, 아직 데모 단계(SK에코플랜트 제주, Shell 협력)로 매출 기여는 미미하다.<sup class="cite"><a href="#src-S1">[S1]</a></sup> 제조능력은 Fremont ~1GW에서 2026년 말 2GW로 확대가 목표다. 요컨대 투자 논제의 무게중심은 전해조·수소가 아니라 <b>데이터센터용 연료전지</b>에 있다.</p>
+      </section>
+
+      <section class="sub" id="analysis-2">
+        <h3>변곡점은 진짜다 — 그러나 분기 흑자이지 연간 흑자는 아니다</h3>
+        <p>2026년 1분기는 블룸 역사에서 손꼽히는 분기였다. 매출 $751.1M(+130.4% YoY, 공개 사상 첫 100%+ 분기), GAAP 매출총이익률 30.0%, 그리고 <b>창사 첫 GAAP 흑자 분기</b>(보통주 순이익 +$70.65M, 희석 EPS $0.23)를 기록했다. 비GAAP 영업이익 $129.7M, 조정 EBITDA $143.0M, 영업현금흐름도 처음으로 1분기 플러스(+$73.6M)였다.<sup class="cite"><a href="#src-S2">[S2]</a></sup> 회사는 FY2026 가이던스를 매출 $3.4~3.8B(중간 ~+80% YoY)로 상향했다.</p>
+        <p>다만 균형을 위해 반드시 덧붙여야 할 사실이 있다. <b>FY2025 연간으로는 여전히 GAAP 순손실 $(88.4)M(EPS $(0.37))</b>이었다 — Q4와 영업이익이 흑자였음에도 그렇다.<sup class="cite"><a href="#src-S3">[S3]</a></sup> 즉 분기 단위로 막 흑자 구간에 진입했을 뿐, 연간 GAAP 흑자 체력이 검증된 단계는 아니다. 재무 건전성은 개선됐다 — 현금 $2.49B이 리코스부채 $2.60B와 거의 상계되고, 잉여현금흐름은 2024년과 2025년 연속 흑자로 돌아섰다(FY2025 ~$229.6M).<sup class="cite"><a href="#src-S15">[S15]</a></sup></p>
+        <div class="callout uncertain">
+          <strong>주의 — 흑자의 質: 매출 절반이 특수관계자.</strong> Q1 2026 총매출 $751M 중 <b>특수관계자(related-party) 매출이 $373.3M(49.7%)</b>로, 전년 동기 $2.8M에서 폭증했다. 주된 상대는 SK에코플랜트 같은 한국 파트너가 아니라 <b>Brookfield 계열 금융 JV</b>(2025-08 프레임워크로 BE가 지분법 투자한 Bolt/ORC 등)와 PPA VIE다. FY2025 특수관계자 매출은 $892M으로 구조적·증가 추세다. 회계상 적법하고 수요 실재를 부정하진 않지만, "첫 GAAP 흑자·+130% 성장"의 절반 가까이가 자가 금융 JV 향이라는 점은 성장의 質을 해석할 때 반드시 할인해야 한다.<sup class="cite"><a href="#src-S29">[S29]</a></sup></div>
+        <div class="callout uncertain">
+          <strong>주의 — 희석.</strong> 현금 곳간을 채운 동력은 2025년 10월 ~$2.2B 규모(추가 옵션 포함 시 최대 ~$2.5B) <b>0% 쿠폰</b> 전환사채(2030년 만기, 전환가 ~$195)였고, 여기에 2028·2029년 전환사채가 더해진다. 주식수는 2018년 1.09억 주에서 2026년 3월 2.84억 주로 두 배 넘게 늘었고, 분기 주식보상비도 $57M에 달한다. CEO는 "추가 희석 배제"를 공언했으나 이력은 반대 방향이다 — 현재가($260)가 전환가($195)를 넘어 전환사채가 희석성으로 전환됐다.<sup class="cite"><a href="#src-S16">[S16]</a></sup>
+        </div>
+      </section>
+
+      <section class="sub" id="analysis-3">
+        <h3>AI 전력 논제와 딜의 실체 — 펌 vs 상한, 그리고 샤이엔의 균열</h3>
+        <p>강세 논제의 뼈대는 명확하다. AI 데이터센터가 그리드 상호연결에 평균 7년 이상을 기다리는 반면, 블룸은 behind-the-meter로 6~9개월 만에 전력을 공급한다 — "bring-your-own-power"다.<sup class="cite"><a href="#src-S22">[S22]</a></sup> 그리고 이 논제는 실제로 숫자에 나타나고 있다(FY2025 +37%, Q1 2026 +130%). 수주도 화려하다: Oracle 최대 2.8GW 마스터 계약과 2.45GW Project Jupiter(뉴멕시코), AEP ~$2.65B 20년 오프테이크, Brookfield $5B 금융 파트너십, Nebius 최대 $2.6B 등이다.<sup class="cite"><a href="#src-S5">[S5]</a></sup><sup class="cite"><a href="#src-S8">[S8]</a></sup><sup class="cite"><a href="#src-S9">[S9]</a></sup></p>
+        <p>그러나 헤드라인 숫자는 신중히 해부해야 한다. Oracle "2.8GW"는 상한이고 <b>펌 계약은 1.2GW</b>뿐이며 나머지는 비구속 의향이다. Jupiter의 "최대 $165B"는 <b>Oracle 캠퍼스 총 capex이지 블룸 매출이 아니다</b>. Nebius "$2.6B"는 장비 매출이 아니라 3개 10년 단계의 서비스료다. 백로그 $20B도 ~$6B 제품 + ~$14B 장기 서비스로, <b>70%가 수십 년에 걸친 서비스 계약</b>이다.<sup class="cite"><a href="#src-S5">[S5]</a></sup><sup class="cite"><a href="#src-S7">[S7]</a></sup><sup class="cite"><a href="#src-S9">[S9]</a></sup></p>
+        <div class="callout conflict">
+          <strong>상충 — "가장 구체적인 딜"이 가장 불확실한 경로 위에 있다.</strong> 옵션에서 정식 계약으로 전환됐다며 강세론이 가장 강조한 AEP ~$2.65B 20년 오프테이크는 와이오밍 샤이엔 인근 연료전지 발전설비(900MW)에 걸려 있다. 그런데 바로 그 사이트 = Crusoe "Project Jade"가 2026년 6월 9일 고객 요청으로 중단됐고(Google이 Crusoe를 비용·일정 우려로 배제), 블룸 주가는 −10% 빠졌다. Black Hills는 "중단이 아니라 대형 고객과 직접 작업 중, 2028년 초 예정대로 시작"이라고 반박해 프로젝트 자체는 지속될 수 있으나, 개발자 교체가 "확정 계약"의 견고함에 의문을 던졌다. 게다가 AEP 오프테이크 조건 자체가 "2026년 2분기 확정 예정"으로 무조건적이지 않다.<sup class="cite"><a href="#src-S10">[S10]</a></sup><sup class="cite"><a href="#src-S6">[S6]</a></sup>
+        </div>
+      </section>
+
+      <section class="sub" id="analysis-4">
+        <h3>경쟁과 시간제한 해자 — 가스터빈 부족이 빌려준 창</h3>
+        <p>블룸의 진짜 경쟁자는 다른 연료전지 회사가 아니라 <b>가스터빈과 그리드 그 자체</b>다. 골드만삭스 분석에 따르면 블룸의 capex는 소형 가스터빈 대비 nameplate 기준 ~10~15% 비싸다 — 즉 원가 우위가 아니다. 대신 배출 ~30%↓, 밀도 ~2배(100MW/acre), 99.9% 가동에 ~10% overbuild만 필요한 점(터빈 20~50%), 그리고 무엇보다 배치 속도가 차별점이다.<sup class="cite"><a href="#src-S17">[S17]</a></sup> 골드만은 증분 데이터센터 전력의 6~15%를 연료전지가 담당할 수 있다고 본다.</p>
+        <p>블룸 해자의 핵심 동력은 역설적으로 경쟁자의 품귀다. GE Vernova 등 터빈 OEM이 2028년까지 매진(2029년 슬롯 <10% 잔여), 리드타임 5~8년이라 "지금 당장 전력이 필요한" 고객이 블룸으로 몰린다.<sup class="cite"><a href="#src-S17">[S17]</a></sup> 그러나 이 해자는 <b>시간제한적</b>이다. 같은 고객들이 동시에 터빈도 대량 주문하고 있고(Crusoe는 GE 터빈 19기를 주문했다), ~2029년 터빈 공급이 정상화되면 창이 좁아진다. 동시에 Doosan이 Ceres 라이선스로 SOFC 양산(연 50MW)을 시작해 데이터센터를 겨냥하는 등 SOFC 내 경쟁도 부상한다.<sup class="cite"><a href="#src-S18">[S18]</a></sup> 다만 반대 신호도 있다 — FuelCell Energy가 2025년 SOFC 발전용 R&D를 접은 것은 진입장벽이 그만큼 높다는 방증이다.<sup class="cite"><a href="#src-S18">[S18]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-5">
+        <h3>정책의 반전 — OBBBA가 왜 호재였나</h3>
+        <p>2025년 정책 변화는 직관과 반대로 작동했다. "One Big Beautiful Bill Act"(OBBBA)는 태양광·풍력의 IRA 크레딧을 조기 폐지했지만, <b>연료전지에는 평탄 30% 투자세액공제(§48E)를 확정</b>했다(2025년 12월 31일 이후 착공분). 결정적으로 과거 연료전지를 "연소·가스화 기술"로 분류해 배제할 뻔했던 GHG 배출 적격성 테스트와 임금·견습 요건을 <b>면제</b>했다. 풀 크레딧은 ~2033년까지 유지된 뒤 75/50/0%로 단계 축소된다.<sup class="cite"><a href="#src-S23">[S23]</a></sup> JP모건이 이를 근거로 BE를 중립→비중확대로 올린(목표가 $18→$33) 것이 시장의 읽기였다.</p>
+        <p>트레이드오프도 있다. 연료전지 ITC는 domestic-content·energy-community 보너스 대상이 아니어서 ~30%로 캡이 걸리고, FEOC 규정(2026년 1월 1일)이 중국산 부품을 크레딧에서 배제한다 — 다만 이는 블룸의 미국 리쇼어링 생산이 오히려 헤지가 되고 트럼프 행정부의 온쇼어링 기조와도 맞는다. §45V 수소 크레딧은 2028년 착공 sunset으로 축소돼 전해조 쪽엔 부정적이다.<sup class="cite"><a href="#src-S23">[S23]</a></sup> 더 큰 그림은 보조금 의존의 성격이다 — 캘리포니아 SGIP 같은 주 보조금은 "오염 과다"를 이유로 2020년 이후 사실상 끊겼고, 블룸의 의존은 이제 연방 §48E 하나로 집중됐다. 여전히 보조금 의존적이지만, 그 의존이 내구적이고 정치적으로 역주기적이라는 점이 핵심이다.<sup class="cite"><a href="#src-S24">[S24]</a></sup></p>
+      </section>
+
+      <section class="sub" id="analysis-6">
+        <h3>밸류에이션과 베어 케이스 — 완벽이 가격에</h3>
+        <p>베어 케이스는 지난 몇 년 사이 성격이 바뀌었다. 2019~2023년에는 진짜 공매도 논제였다 — Hindenburg(<b>2019년</b> 9월, 흔히 오인되는 2021년이 아니다)가 ~$2.2B 숨은 서비스 부채와 수명·배출 과장을 제기했고, 이는 2020년 2월 매출인식(MSA) 재작성과 $3M IPO 집단소송 합의로 부분 검증됐다.<sup class="cite"><a href="#src-S13">[S13]</a></sup><sup class="cite"><a href="#src-S14">[S14]</a></sup> 그러나 Hindenburg가 예언한 파산은 오지 않았다(오히려 주가 +550%+), FCF는 흑자로 돌아섰고, 한때 시한폭탄으로 지목된 서비스 마진도 흑자로 전환됐다(Q1 2026 GAAP 13.3%).<sup class="cite"><a href="#src-S20">[S20]</a></sup> "망한다"는 논제는 무력화됐다.</p>
+        <p>대신 살아남은 베어 논제는 <b>밸류에이션</b>이다. 현재 BE는 선행 P/E ~113배, TTM P/S ~30배, P/B 80배에 거래된다.<sup class="cite"><a href="#src-S4">[S4]</a></sup> 정량 모델(GuruFocus GF Value)은 공정가치를 ~$24~26으로 현재가의 10분의 1 수준으로 보지만, 이런 평균회귀형 모델은 2024년 이전 적자·저매출에 캘리브레이션돼 AI 변곡점·$3.6B 가이던스·서비스 마진 개선을 아직 반영하지 못한다 — "현재가의 1/10"은 성장이 틀렸다는 증거가 아니라 모델 업데이트 지연일 수 있어 단독 근거로 삼으면 안 된다. 더 보수적인 독립 분석의 베어 시나리오는 −42%(~$150), 베이스 −20%(~$208) 수준이다.<sup class="cite"><a href="#src-S12">[S12]</a></sup> 모델 간 분산 자체가 스토리주의 징후이고, CNBC는 BE를 아예 "AI 데이터센터 버블 시험대"로 프레이밍했다 — 리테일 센티먼트는 Oracle·실적 같은 촉매에 "극도 강세"로 튀었다가 식는 FOMO·모멘텀 패턴을 보인다.<sup class="cite"><a href="#src-S28">[S28]</a></sup> 여기에 내부자 행태가 더해진다 — CEO를 포함한 경영진이 2026년 2~5월 $71~83M을 순매도했고 순매수는 0이다.<sup class="cite"><a href="#src-S21">[S21]</a></sup> 고객 집중도 구조적 약점이다(FY2024 상위 3개 고객이 매출의 ~53%).<sup class="cite"><a href="#src-S19">[S19]</a></sup> 그리고 매출의 ~90%가 천연가스 구동이라 "친환경" 프리미엄과 장기 배출 규제에 취약하다.<sup class="cite"><a href="#src-S20">[S20]</a></sup></p>
+        <div class="callout uncertain">
+          <strong>불확실 — 컨센서스 목표가가 출처마다 다르다.</strong> 평균 목표가는 MarketBeat 기준 ~$217(현재가 대비 −16%)에서 stockanalysis 기준 ~$263(현재가 근처)까지 갈린다. 게다가 RBC $335·MS $310 등 상향 목표가들은 대체로 주가가 오른 뒤를 뒤쫓아 올라온 추격성이라, "목표가 대비 상승여력"으로 읽기 어렵다.<sup class="cite"><a href="#src-S11">[S11]</a></sup>
+        </div>
+      </section>
+
+      <section class="sub" id="analysis-7">
+        <h3>한국 각도 — SK에코플랜트의 "조 단위 놓침"과 접근성</h3>
+        <p>한국 투자자에게 BE는 단순한 미국 종목이 아니다. SK에코플랜트는 2021년부터 누적 ~$566M을 투자해 한때 ~10%(피크 ~11.6%) 지분의 최대주주였고, 아시아·한국 유통 파트너이자 구미 SOFC 합작사 "Bloom SK Fuel Cell"(블룸 51%/SK 49%)의 공동 소유주였다.<sup class="cite"><a href="#src-S25">[S25]</a></sup> 그런데 SK에코플랜트는 재무구조 개선을 위해 2025년 7월 10일 1,000만 주를 주당 <b>$27.60</b>(~₩380B)에 블록딜로 매각했고, 이후로도 매도를 이어갔다. 매각한 ~1,260만 주의 후일 시가는 약 ₩2.1조에 달해, 한국 언론은 "팔고 나니 7배 급등", "냉가슴 앓는" 후회 서사로 다룬다.<sup class="cite"><a href="#src-S26">[S26]</a></sup></p>
+        <p>이 사건은 양면으로 읽어야 한다. 다만 매각 시점(2025년 7월)엔 회사가 아직 연간 GAAP 적자였고 Oracle 2.8GW(2026-04)·AEP 정식 오프테이크·Q1 첫 흑자·OBBBA 효과가 모두 확인되기 전이었다 — 따라서 "정보적 신호"로 과대해석하기보다, 공식 사유(재무구조 개선)와 후회 서사를 함께 읽는 편이 정확하다(같은 시기 미국 경영진의 순매도는 별개의 약세 신호다). 한편 접근성 측면에서, BE는 NYSE 상장이라 서학개미가 국내 증권사 해외주식 계좌로 직접 매수할 수 있고 2026년 YTD +249%로 미국 대형주 상위 성과주에 든다. 국내 비교군은 Doosan Fuel Cell(336260)로, CHPS·수소발전 정책 수혜이고 "스펙은 블룸을 앞선다"는 평도 있으나 최근 매출 −32.4%·영업이익 −72.3%로 수익성은 미입증이다.<sup class="cite"><a href="#src-S27">[S27]</a></sup></p>
+      </section>
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">04</div>
+      <h2>비교 분석</h2>
+      <p>아래 두 표는 (1) 강세 vs 약세 논리를 같은 축에서 대조하고, (2) 화려한 딜 헤드라인을 "펌/상한/캠퍼스 capex"로 분해한다. 핵심은 <b>같은 사실이 강세에도 약세에도 인용된다</b>는 점 — 차이는 그것을 어떻게 가중하느냐다.</p>
+      <div class="table-wrap"><table>
+        <caption>표 1. 강세 vs 약세 — 같은 축, 다른 해석</caption>
+        <thead><tr><th>축</th><th>강세 (Bull)</th><th>약세 (Bear)</th></tr></thead>
+        <tbody>
+          <tr><td>수익성</td><td class="pos">Q1 2026 첫 GAAP 흑자, FCF 흑자 전환</td><td class="neg">FY2025 연간은 GAAP 순손실, TTM 마진 ~0.2%</td></tr>
+          <tr><td>성장</td><td class="pos">매출 +130%, FY26 가이드 ~+80%</td><td class="neg">저베이스 효과·단일 사이클; 2026 이후 가시성 약함</td></tr>
+          <tr><td>수주</td><td class="pos">Oracle 2.8GW·AEP $2.65B·백로그 $20B</td><td class="neg">상한/캠퍼스 capex 혼재, 백로그 70%가 장기 서비스</td></tr>
+          <tr><td>해자</td><td class="pos">속도·밀도·배출 우위, 터빈 매진 수혜</td><td class="neg">capex 10–15%↑, ~2029 터빈 정상화·Doosan 진입</td></tr>
+          <tr><td>정책</td><td class="pos">OBBBA 30% ITC 확정·배출테스트 면제</td><td class="neg">보조금 의존, §45V 수소 축소, 관세 ~100bp</td></tr>
+          <tr><td>밸류에이션</td><td>선행 P/E 113x를 성장이 정당화</td><td class="neg">P/S 30x·정량모델 공정가 ~1/10·내부자 순매도</td></tr>
+          <tr><td>친환경성</td><td>무연소·H2-ready 로드맵</td><td class="neg">~90% 천연가스 구동, "not green" 규제 리스크</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <caption>표 2. 딜 헤드라인 해부 — 무엇이 "펌"이고 무엇이 아닌가</caption>
+        <thead><tr><th>딜</th><th>헤드라인</th><th>실제 (펌/조건/주체)</th></tr></thead>
+        <tbody>
+          <tr><td>Oracle</td><td>"최대 2.8 GW"</td><td>펌 계약 <span class="pos">1.2 GW</span>; 나머지 ~1.6GW 비구속 의향</td></tr>
+          <tr><td>Oracle Jupiter</td><td>"$165B"</td><td>Oracle 캠퍼스 총 capex, <span class="neg">블룸 매출 아님</span> (블룸 = 하드웨어+서비스분)</td></tr>
+          <tr><td>AEP</td><td>"$2.65B 정식 오프테이크"</td><td>AEP 프로젝트 가치(블룸 매출 아님); 조건 Q2'26 확정; <span class="neg">샤이엔 사이트 중단 노출</span></td></tr>
+          <tr><td>Brookfield</td><td>"$5B 파트너십"</td><td>"최대 $5B" 금융 capacity 상한, 확정 지출 아님</td></tr>
+          <tr><td>Nebius</td><td>"최대 $2.6B"</td><td>3×10년 <span>서비스료</span>(장비 매출 아님); 초기 328MW</td></tr>
+          <tr><td>백로그</td><td>"~$20B"</td><td>제품 <span class="pos">~$6B</span> + 서비스 ~$14B(수십 년 분산)</td></tr>
+        </tbody>
+      </table></div>
+      <p>표 2가 핵심이다. 블룸의 펀더멘털 모멘텀(매출 +130%, 첫 흑자)은 진짜지만, <b>시장이 흥분한 GW·달러 헤드라인의 다수는 상한·의향·캠퍼스 capex·장기 서비스</b>여서 근시일 하드웨어 매출로 직결되지 않는다. 강세론이 이 구분을 흐릴수록, 그리고 그 헤드라인이 샤이엔처럼 단일 사이트에 집중될수록, 가격의 취약성은 커진다.</p>
+    </section>
+
+    <section id="risks">
+      <div class="section-kicker">05</div>
+      <h2>리스크와 기회</h2>
+      <div class="ro-grid">
+        <div class="ro-col risks-col">
+          <h3>리스크</h3>
+          <ul>
+            <li><b>밸류에이션 (높음)</b> 선행 P/E ~113x, P/S 30x; 정량모델 공정가 ~1/10, 베어 시나리오 −42~−80%. 완벽한 실행을 가격이 가정.<sup class="cite"><a href="#src-S12">[S12]</a></sup><sup class="cite"><a href="#src-S4">[S4]</a></sup></li>
+            <li><b>단일 딜·사이트 집중 (높음 / 실현)</b> AEP $2.65B가 걸린 샤이엔 Crusoe Project Jade 중단으로 −10%. 백로그가 소수 메가 고객(Oracle/AEP/Brookfield)에 집중.<sup class="cite"><a href="#src-S10">[S10]</a></sup><sup class="cite"><a href="#src-S19">[S19]</a></sup></li>
+            <li><b>희석 (중간)</b> 주식수 2배, 전환사채 $2.2B(전환가 $195, in-the-money)+$500M+$518M, SBC $57M/분기. CEO "무희석" 공언과 모순.<sup class="cite"><a href="#src-S16">[S16]</a></sup></li>
+            <li><b>경쟁 정상화 (중간 / 구조적)</b> ~2029 터빈 공급 정상화 시 속도 해자 축소; Doosan·Ceres SOFC 진입. capex는 터빈 대비 10–15% 비쌈.<sup class="cite"><a href="#src-S17">[S17]</a></sup><sup class="cite"><a href="#src-S18">[S18]</a></sup></li>
+            <li><b>not-green·인허가 (중간)</b> ~90% 천연가스 구동; GW급 on-site NG 발전이 데이터센터 부지에 들어설 때 지역 공기질(NOx) 허가·커뮤니티 반발·CAA NSR 병목 노출(Oracle·AEP 파이프라인 해당). 장기 배출 규제·EPA 벤젠 벌금 이력.<sup class="cite"><a href="#src-S20">[S20]</a></sup><sup class="cite"><a href="#src-S24">[S24]</a></sup></li>
+            <li><b>내부자 매도·AI capex 둔화 (중간)</b> 경영진 $71~83M 순매도, 순매수 0. AI 데이터센터 capex가 흔들리면 수주 파이프 직격.<sup class="cite"><a href="#src-S21">[S21]</a></sup><sup class="cite"><a href="#src-S10">[S10]</a></sup></li>
+          </ul>
+        </div>
+        <div class="ro-col opps-col">
+          <h3>기회</h3>
+          <ul>
+            <li><b>재무 변곡점 (실현)</b> Q1 2026 첫 GAAP 흑자, FCF 흑자 전환, 서비스 마진 흑자화 — 파산론 무력화. FY26 가이드 ~+80%.<sup class="cite"><a href="#src-S2">[S2]</a></sup><sup class="cite"><a href="#src-S15">[S15]</a></sup></li>
+            <li><b>speed-to-power 구조적 수요 (강함)</b> 그리드 7년+ vs 블룸 6–9개월. behind-the-meter "bring-your-own-power"가 AI 빌드아웃 병목 해소.<sup class="cite"><a href="#src-S22">[S22]</a></sup></li>
+            <li><b>터빈 품귀 테일윈드 (시간제한)</b> 터빈 OEM 2028까지 매진 → 지금 당장 전력 필요한 고객이 블룸으로. ~2029까지 유효한 창.<sup class="cite"><a href="#src-S17">[S17]</a></sup></li>
+            <li><b>정책 호재 (확정)</b> OBBBA 30% ITC 확정·배출테스트 면제; FEOC가 중국 부품 배제 → 미국 생산이 헤지. JPM 상향 근거.<sup class="cite"><a href="#src-S23">[S23]</a></sup></li>
+            <li><b>해자 방증 (구조적)</b> FuelCell Energy의 SOFC 발전 철수 = 진입장벽 높음. 펌 1.2GW Oracle·실적 반영이 수요 실재 입증.<sup class="cite"><a href="#src-S18">[S18]</a></sup><sup class="cite"><a href="#src-S5">[S5]</a></sup></li>
+            <li><b>외부 자본 레버리지 (완화)</b> Brookfield $5B 등 외부 금융이 배치 자본을 대 자체 대차대조표 부담을 줄임.<sup class="cite"><a href="#src-S8">[S8]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="section-kicker">06</div>
+      <h2>결론과 전망</h2>
+      <p>핵심 질문들에 직접 답한다.</p>
+      <ul>
+        <li><b>무엇을 파나?</b> SOFC로 현장 24/7 전기를 파는 장비+서비스 회사. 투자 무게중심은 데이터센터용 연료전지(전해조·수소 아님).<sup class="cite"><a href="#src-S1">[S1]</a></sup></li>
+        <li><b>돈을 버나?</b> 분기 단위로 막 GAAP 흑자에 진입(Q1 2026 +$70.7M), FCF도 흑자. 단 연간 GAAP 흑자는 아직 — "변곡점 통과"이지 "검증된 흑자 체력"은 아님.<sup class="cite"><a href="#src-S2">[S2]</a></sup><sup class="cite"><a href="#src-S3">[S3]</a></sup></li>
+        <li><b>성장은 진짜인가?</b> 수요는 실재하고 실적에 반영 중. 단 헤드라인 GW·달러의 다수는 상한·캠퍼스 capex·장기 서비스이고, 백로그는 소수 사이트(샤이엔)에 집중돼 취약.<sup class="cite"><a href="#src-S7">[S7]</a></sup><sup class="cite"><a href="#src-S10">[S10]</a></sup></li>
+        <li><b>가격은?</b> 완벽을 가정. 선행 113배에 정량모델은 1/10, 내부자는 순매도. 베어는 "망한다"에서 "좋은 회사, 미친 가격"으로 이동.<sup class="cite"><a href="#src-S12">[S12]</a></sup><sup class="cite"><a href="#src-S21">[S21]</a></sup></li>
+      </ul>
+      <p><b>투자자 유형별 — 매수 추천이 아니라 위험 조정 관점의 정리다.</b> 출발점은 종목 판단이 아니라 포지션 크기다. 선행 113배·정량모델 1/10·내부자 순매도·단일 사이트 노출이 겹치는 구간에서는, <em>강세론자라도</em> 포지션을 작게 잡고 분할·헤지를 전제해야 한다. <em>모멘텀·성장 투자자</em>에게 BE는 구조적 AI-전력 수요의 가장 순수한 노출 중 하나지만, 진입 시점이 정점 부근일 위험을 안고 들어간다. <em>가치·방어 투자자</em>에게는 현재 멀티플이 부적합하며, 의미 있는 조정(예: 베어 시나리오 −40%대) 후에야 위험-보상이 균형에 가까워진다. <em>한국 투자자</em>는 서학개미로 직접 접근 가능하되, SK에코플랜트·미국 경영진의 매도가 보내는 신호와 환율·세금을 함께 고려해야 한다.<sup class="cite"><a href="#src-S26">[S26]</a></sup></p>
+      <p><b>무엇을 지켜볼 것인가.</b> ① 연간 GAAP 흑자 달성과 FY2026 가이던스 이행 — 분기 흑자가 추세인지의 시험.<sup class="cite"><a href="#src-S2">[S2]</a></sup> ② 샤이엔/Crusoe 프로젝트의 실제 재개 여부와 AEP 오프테이크 조건의 Q2 2026 확정.<sup class="cite"><a href="#src-S10">[S10]</a></sup> ③ Oracle 잔여 1.6GW의 펌 전환과 백로그의 제품(매출 직결) 비중 변화.<sup class="cite"><a href="#src-S5">[S5]</a></sup> ④ ~2029년 터빈 공급 정상화 시점과 Doosan·Ceres SOFC의 데이터센터 침투.<sup class="cite"><a href="#src-S18">[S18]</a></sup> ⑤ 추가 희석(전환사채·증자)과 내부자 매도 지속 여부.<sup class="cite"><a href="#src-S16">[S16]</a></sup> <b>결론을 뒤집을 증거</b>는 명확하다 — 연간 GAAP 흑자가 자리 잡고 백로그의 제품 비중이 펌 계약 중심으로 두터워지면 "완벽 가정" 우려는 "실적이 멀티플을 따라잡는" 국면으로 바뀐다. 반대로 단일 대형 딜의 취소나 AI capex 둔화가 확인되면 하방이 빠르게 현실화된다.</p>
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">07</div>
+      <h2>참고자료</h2>
+      <ol>
+        <li id="src-S1"><span><a href="https://www.bloomenergy.com/technology/" rel="noopener">BE 사업·기술 — Energy Server(SOFC)·전해조·매출구조</a><span class="tier tier-b">B</span><span class="src-meta">vendor docs + tertiary · accessed 2026-06-14</span></span></li>
+        <li id="src-S2"><span><a href="https://www.sec.gov/Archives/edgar/data/0001664703/000162828026027913/ex991_q126financialresults.htm" rel="noopener">BE Q1 2026 실적 — 첫 GAAP 흑자, 가이던스 상향 (SEC 8-K)</a><span class="tier tier-a">A</span><span class="src-meta">filing · 2026-04-28 · accessed 2026-06-14</span></span></li>
+        <li id="src-S3"><span><a href="https://www.bloomenergy.com/news/bloom-energy-reports-fourth-quarter-and-full-year-2025-financial-results-with-record-full-year-revenues/" rel="noopener">BE FY2025 실적 — 연간은 여전히 GAAP 순손실</a><span class="tier tier-a">A</span><span class="src-meta">회사 PR/8-K · 2026-02-05 · accessed 2026-06-14</span></span></li>
+        <li id="src-S4"><span><a href="https://stockanalysis.com/stocks/be/statistics/" rel="noopener">BE 밸류에이션·주가 (2026-06-12)</a><span class="tier tier-a">A</span><span class="src-meta">data aggregator (거래소 피드) · 시세 2026-06-12 · accessed 2026-06-14</span></span></li>
+        <li id="src-S5"><span><a href="https://www.datacenterdynamics.com/en/news/oracle-to-deploy-up-to-245gw-of-bloom-fuel-cells-at-new-mexico-data-center/" rel="noopener">Oracle 딜 — 최대 2.8GW(상한)·펌 1.2GW·Project Jupiter</a><span class="tier tier-b">B</span><span class="src-meta">회사 PR + trade press · 2026-04-13~27 · accessed 2026-06-14</span></span></li>
+        <li id="src-S6"><span><a href="https://www.investing.com/news/stock-market-news/american-electric-power-signs-265-billion-deal-for-fuel-cells-4436932" rel="noopener">AEP 딜 — 옵션→20년 오프테이크 ~$2.65B (Reuters)</a><span class="tier tier-a">A</span><span class="src-meta">wire (AEP filing 인용) · 2026-01-08 · accessed 2026-06-14</span></span></li>
+        <li id="src-S7"><span><a href="https://www.sec.gov/Archives/edgar/data/0001664703/000162828026005798/q4-2025xsupplementalxdec.htm" rel="noopener">백로그 구성 — $20B = 제품 ~$6B + 서비스 ~$14B (8-K)</a><span class="tier tier-a">A</span><span class="src-meta">filing supplemental · 2026-02 · accessed 2026-06-14</span></span></li>
+        <li id="src-S8"><span><a href="https://www.bloomenergy.com/news/brookfield-and-bloom-energy-announce-5-billion-strategic-ai-infrastructure-partnership/" rel="noopener">Brookfield $5B AI 인프라 파트너십</a><span class="tier tier-a">A</span><span class="src-meta">회사 PR + CNBC · 2025-10-13 · accessed 2026-06-14</span></span></li>
+        <li id="src-S9"><span><a href="https://www.sec.gov/Archives/edgar/data/0001664703/000162828026038451/be-20260521.htm" rel="noopener">Nebius 딜 — 최대 $2.6B (서비스료)</a><span class="tier tier-a">A</span><span class="src-meta">8-K + trade press · 서명 2026-05-14 · accessed 2026-06-14</span></span></li>
+        <li id="src-S10"><span><a href="https://www.fool.com/investing/2026/06/10/why-bloom-energy-stock-plunged-over-10-today/" rel="noopener">Crusoe "Project Jade"(샤이엔) 중단 — 핵심 약세 촉매 & AEP 연결</a><span class="tier tier-b">B</span><span class="src-meta">Bloomberg(1차) + trade press · 사건 2026-06-09 · accessed 2026-06-14</span></span></li>
+        <li id="src-S11"><span><a href="https://www.marketbeat.com/stocks/NYSE/BE/price-target/" rel="noopener">애널리스트 컨센서스·목표가·등급 변동</a><span class="tier tier-c">C</span><span class="src-meta">컨센서스 애그리게이터 · accessed 2026-06-14</span></span></li>
+        <li id="src-S12"><span><a href="https://247wallst.com/investing/2026/05/21/bloom-energys-rally-may-have-pushed-the-stock-too-far/" rel="noopener">정량 밸류에이션 회의 — GF Value 등</a><span class="tier tier-c">C</span><span class="src-meta">정량모델 + 분석 · 2026-05~06 · accessed 2026-06-14</span></span></li>
+        <li id="src-S13"><span><a href="https://hindenburgresearch.com/bloom-energy-a-clean-energy-darling-wilting-to-its-demise/" rel="noopener">Hindenburg 공매도 리포트 (2019) + 구조적 베어 thesis</a><span class="tier tier-c">C</span><span class="src-meta">공매도 리포트 + SEC 8-K · 2019-09-17 · accessed 2026-06-14</span></span></li>
+        <li id="src-S14"><span><a href="https://news.bloomberglaw.com/litigation/bloom-energy-gets-3-million-class-settlement-over-ipo-finalized" rel="noopener">2020 MSA 재작성 + IPO 집단소송 합의 — 신뢰성 이력</a><span class="tier tier-a">A</span><span class="src-meta">SEC 8-K + 법률 뉴스 · 2020-02 / 2024-05 · accessed 2026-06-14</span></span></li>
+        <li id="src-S15"><span><a href="https://stockanalysis.com/stocks/be/financials/cash-flow-statement/" rel="noopener">현금소진 이력 → 2024부터 FCF 흑자 전환</a><span class="tier tier-b">B</span><span class="src-meta">애그리게이터(filing 기반) · accessed 2026-06-14</span></span></li>
+        <li id="src-S16"><span><a href="https://www.bloomenergy.com/news/bloom-energy-corporation-prices-upsized-2-2-billion-convertible-senior-notes-offering/" rel="noopener">희석·전환사채 스택 ($2.2B 0% 쿠폰 등)</a><span class="tier tier-a">A</span><span class="src-meta">회사 PR · 2025-10-30 · accessed 2026-06-14</span></span></li>
+        <li id="src-S17"><span><a href="https://www.goldmansachs.com/insights/articles/fuel-cells-could-help-meet-the-power-demand-from-data-centers" rel="noopener">경쟁 — 가스터빈·그리드, 속도·밀도·배출 차별화</a><span class="tier tier-b">B</span><span class="src-meta">애널 리서치 + trade press · 2024–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S18"><span><a href="https://www.ceres.tech/media/1ppfrodd/external_ceres-power-doosan-sop-announcement-20250728-final.pdf" rel="noopener">SOFC 경쟁구도 — FuelCell Energy 후퇴, Doosan/Ceres 진입</a><span class="tier tier-a">A</span><span class="src-meta">경쟁사 8-K/PR · 2025-06/07 · accessed 2026-06-14</span></span></li>
+        <li id="src-S19"><span><a href="https://www.sec.gov/Archives/edgar/data/0001664703/000162828025008747/be-20241231.htm" rel="noopener">고객 집중 (FY2024 상위3=53%) — 10-K</a><span class="tier tier-a">A</span><span class="src-meta">SEC 10-K · 2025-04 · accessed 2026-06-14</span></span></li>
+        <li id="src-S20"><span><a href="https://thundersaidenergy.com/downloads/bloom-energy-solid-oxide-fuel-cell-technology/" rel="noopener">not-green·열화·서비스경제 (단, 서비스마진 개선)</a><span class="tier tier-b">B</span><span class="src-meta">독립 리서치 + SEC 8-K · 2024–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S21"><span><a href="https://finance.yahoo.com/markets/stocks/articles/bloom-energy-insiders-sold-us-120007429.html" rel="noopener">내부자 매도 ($71~83M 순매도)</a><span class="tier tier-b">B</span><span class="src-meta">대형 매체 · 2026-02~05 · accessed 2026-06-14</span></span></li>
+        <li id="src-S22"><span><a href="https://www.fool.com/earnings/call-transcripts/2026/04/28/bloom-energy-be-q1-2026-earnings-transcript/" rel="noopener">성장 동력 — speed-to-power·behind-the-meter·TAM</a><span class="tier tier-b">B</span><span class="src-meta">실적 콜 + 회사 리포트 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S23"><span><a href="https://www.kirkland.com/publications/kirkland-alert/2025/08/one-big-beautiful-bill-act-brings-big-changes-to-green-energy-tax-credits" rel="noopener">정책 — OBBBA가 연료전지 ITC에 오히려 호재</a><span class="tier tier-b">B</span><span class="src-meta">로펌/세무 alert · 2025-08~11 · accessed 2026-06-14</span></span></li>
+        <li id="src-S24"><span><a href="https://www.everycrsreport.com/reports/R48762.html" rel="noopener">정책 — 보조금 의존·SGIP 쇠퇴·인허가·관세</a><span class="tier tier-a">A</span><span class="src-meta">CRS(1차) + 학술/filing · 2025–2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S25"><span><a href="https://www.bloomenergy.com/news/bloom-energy-and-sk-ecoplant-expand-highly-successful-power-generation-partnership-and-invest-to-establish-market-leadership-in-the-hydrogen-economy/" rel="noopener">한국 — SK에코플랜트 투자·JV(Bloom SK Fuel Cell)</a><span class="tier tier-a">A</span><span class="src-meta">회사 PR + 한국 언론 · 2019–2023 · accessed 2026-06-14</span></span></li>
+        <li id="src-S26"><span><a href="https://www.koreatimes.co.kr/business/companies/20250711/sk-ecoplant-sells-part-of-stake-in-us-fuel-cell-company" rel="noopener">한국 — SK에코플랜트 급등 직전 대량 매각 "조 단위 놓침"</a><span class="tier tier-b">B</span><span class="src-meta">한국/영문 언론 · 2025-07~2026-01 · accessed 2026-06-14</span></span></li>
+        <li id="src-S27"><span><a href="https://www.choicestock.co.kr/stock/news_view/143066" rel="noopener">한국 — retail 접근성 & Doosan Fuel Cell 비교</a><span class="tier tier-c">C</span><span class="src-meta">한국 언론/블로그 · 2026 · accessed 2026-06-14</span></span></li>
+        <li id="src-S28"><span><a href="https://www.cnbc.com/2026/01/11/bloom-energy-ai-data-center-power-stock-bubble.html" rel="noopener">센티먼트 — AI 전력 플레이 vs 버블, 분열·촉매반응형</a><span class="tier tier-b">B</span><span class="src-meta">대형 매체 + 포럼 · 2026-01~06 · accessed 2026-06-14</span></span></li>
+        <li id="src-S29"><span><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001664703" rel="noopener">특수관계자 매출 비중 — Q1 2026 $373.3M(49.7%), Brookfield JV (10-Q)</a><span class="tier tier-a">A</span><span class="src-meta">SEC 10-Q/8-K · 2026-04 · accessed 2026-06-14</span></span></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="methodology" id="methodology">
+  <div class="inner">
+    <h2>방법론</h2>
+    <p>작성일 2026-06-14. 8개 관점(사업·기술 / 재무·밸류에이션 / 성장·AI 수요 / 경쟁·산업 / 리스크·회의 / 정책·규제 / 주가·컨센서스 / 센티먼트+한국)으로 병렬 리서치 후, 회의(skeptic) 패스와 3건의 청구검증(Q1 2026 재무·핵심 딜·SK에코플랜트/Hindenburg)을 추가 수행했다. 총 90여 개 1차/2차 소스를 검토해 29개로 통합(deduplicated). 그중 tier-A(SEC 8-K/10-K·회사 PR·CRS·Reuters wire·거래소 시세 피드)가 다수다. 최신성(recency) 적용: 최근 12~18개월 우선, 모든 수치·시세에 날짜 명기(시세 2026-06-12 종가).</p>
+    <p>한계: (1) 시세·멀티플은 금융 애그리게이터에 의존하며 평균 목표가가 출처별로 $217~$263로 갈려 불확실로 표기했다(주가×주식수=시총 내부정합은 확인). (2) 회사·벤더의 딜·백로그·가이던스 주장은 "존재"는 B, "실현가치"는 재무 인식 전까지 D로 등급했고, 헤드라인 GW·달러에서 펌/상한/캠퍼스 capex/서비스를 분리했다. (3) Hindenburg 시점(2019), FY2025 FCF 연도 오기 등 흔한 오류를 검증으로 교정했다. (4) AEP $2.65B와 Crusoe 샤이엔 중단의 연결은 다출처로 corroborate했으나 프로젝트 지속 여부는 진행형(Black Hills 반박)이라 conflict로 명시했다. (5) 수익성 지속·밸류에이션 정당성은 결국 미래에 달린 문제라 미해결로 남겼다. <b>council: grok (외부 모델 적대적 검토 1회; 10개 지적을 근거 대조 후 반영 — 특히 Q1 매출의 ~50% 특수관계자 비중 누락을 추가 검증으로 확인·반영, AEP/Crusoe·SK 매각 해석 균형, GF Value 모델 한계 명시).</b> <b>humanize: applied</b>(한국어 자연화 패스).</p>
+    <p>본 보고서는 정보 제공 목적의 리서치 산출물이며 투자 권유나 매매 추천이 아니다. 블룸에너지는 고변동(베타 3.75) 종목으로 원금 손실 위험이 크다. 모든 판단과 책임은 본인에게 있다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

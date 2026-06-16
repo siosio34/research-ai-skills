@@ -11,11 +11,86 @@ Checks (FAIL = must fix, WARN = judgment call):
 - no leftover placeholders ({{...}}, <!-- FILL, TODO, lorem)
 - body word count above an anti-truncation floor (no upper cap; length is an output of breadth)
 - readability floors: TOC entries, analysis subsections, a table, uncertainty markup
+- source-coverage reconciliation: how many sources read in evidence/*.md actually made
+  it into the report (WARN if a deep run cites <70% of what its subagents read —
+  the reference list must mirror the breadth read, not a trimmed token subset)
 Exit 0 if no FAILs.
 """
+import os
+import glob
 import re
 import sys
 from html.parser import HTMLParser
+
+
+def _norm_url(u):
+    """Normalize a URL for set-comparison: drop fragment, trailing punctuation/slash."""
+    u = u.strip().split("#", 1)[0]
+    u = u.rstrip(".,;)>\"'　 ")
+    u = re.sub(r"/+$", "", u)
+    return u
+
+
+def evidence_coverage(report_path, report_urls):
+    """Reconcile sources actually READ (evidence/*.md) against sources CITED (report).
+
+    Catches the 'trimmed token subset' failure: subagents read 100+ sources but the
+    ledger/report only surfaces a fraction. Returns (read_count, cited_from_read,
+    coverage_ratio, sample_dropped) or None if no evidence dir is found.
+    """
+    run_dir = os.path.dirname(os.path.abspath(report_path))
+    ev_dir = os.path.join(run_dir, "evidence")
+    files = glob.glob(os.path.join(ev_dir, "*.md"))
+    # exclude the consolidated ledger itself — it mirrors the report, not the raw read set
+    files = [f for f in files if os.path.basename(f).lower() not in ("ledger.md",)]
+    if not files:
+        return None
+    read = set()
+    for f in files:
+        try:
+            txt = open(f, encoding="utf-8").read()
+        except Exception:
+            continue
+        for m in re.findall(r"https?://[^\s)<>\"'\]]+", txt):
+            read.add(_norm_url(m))
+    if not read:
+        return None
+    rep = {_norm_url(u) for u in report_urls}
+    used = read & rep
+    coverage = len(used) / len(read) if read else 1.0
+    dropped = sorted(read - rep)[:8]
+    return len(read), len(used), coverage, dropped
+
+
+def entity_coverage(report_path, report_src):
+    """Catalog topics only: did the report's master table surface the entities the
+    entity-sweep actually screened? Entities are keyed by Korean ticker codes in
+    parens, e.g. (042700) — the format both the report and the sweep notes use.
+    Catches 'screened 100 tickers, showed 30' (the catalog analog of the trim trap).
+    Returns (shown, screened, coverage, sample_dropped) or None if not catalog / no notes.
+    """
+    # Entity = 종목명(6-digit code), the format both report and sweep notes use.
+    ent_re = re.compile(r"([가-힣A-Za-z][가-힣A-Za-z0-9·&]{1,14})\((\d{6})\)")
+    code_re = re.compile(r"\((\d{6})\)")
+    if len(set(code_re.findall(report_src))) < 15:   # not catalog-shaped
+        return None
+    run_dir = os.path.dirname(os.path.abspath(report_path))
+    screened = {}                # code -> name, harvested from entity-sweep notes
+    for f in glob.glob(os.path.join(run_dir, "notes", "*.md")):
+        try:
+            for name, code in ent_re.findall(open(f, encoding="utf-8").read()):
+                screened.setdefault(code, name)
+        except Exception:
+            pass
+    if len(screened) < 30:       # sweep notes thin / absent — nothing to reconcile
+        return None
+    # An entity counts as SHOWN if either its code OR its name appears in the report
+    # (the report often groups 2nd-tier names without repeating the code).
+    shown_codes = {c for c, n in screened.items()
+                   if c in report_src or (len(n) >= 2 and n in report_src)}
+    coverage = len(shown_codes) / len(screened)
+    dropped = sorted(f"{screened[c]}({c})" for c in screened if c not in shown_codes)[:10]
+    return len(shown_codes), len(screened), coverage, dropped
 
 REQUIRED_IDS = ["summary", "toc", "insights", "analysis", "comparison",
                 "risks", "conclusion", "references", "methodology"]
@@ -178,12 +253,51 @@ def main():
     if len(refs) < 40:
         warns.append(f"only {len(refs)} references — thin for a deep run (target >= 60; run another fan-out)")
 
+    # Source-coverage reconciliation: did the report use the breadth actually READ?
+    # Subagents write every source to evidence/*.md; the reference list should mirror
+    # that breadth, not a trimmed token subset. This catches "read 100+, cited 62".
+    cov = evidence_coverage(path, s.external_links)
+    cov_line = None
+    if cov:
+        read_n, used_n, ratio, dropped = cov
+        cov_line = (f"source coverage: {used_n}/{read_n} read sources cited "
+                    f"({ratio*100:.0f}%) · references list = {len(refs)} "
+                    f"(read = unique URLs across evidence/*.md; aggregators/dupes "
+                    f"legitimately lower this — judge whether the dropped set is noise)")
+        if read_n >= 60 and ratio < 0.40:
+            warns.append(
+                f"only {ratio*100:.0f}% of read sources are in the report "
+                f"({used_n}/{read_n}) — too low even after excluding aggregator/dup noise. "
+                f"The reference list must mirror the breadth actually read, not a trimmed "
+                f"token subset. Add the strong dropped sources (append-only S{len(refs)+1}+) "
+                f"and cite each, or log why each was cut. e.g. dropped: {', '.join(dropped[:4])}")
+
+    # Entity-coverage reconciliation (catalog topics): did the master table surface
+    # the entities actually screened? Same failure family as the source trim.
+    ent = entity_coverage(path, src)
+    ent_line = None
+    if ent:
+        shown_n, screened_n, eratio, edropped = ent
+        ent_line = (f"entity coverage: {shown_n} shown / {screened_n} screened tickers "
+                    f"({eratio*100:.0f}%) — catalog master table vs entity-sweep notes")
+        if eratio < 0.55:
+            warns.append(
+                f"master table shows only {eratio*100:.0f}% of screened tickers "
+                f"({shown_n}/{screened_n}) — a catalog ('X 수혜주') report should list every "
+                f"meaningful entity the sweep found, not a subset. Add the dropped names "
+                f"(grade theme-only ones as caution, don't omit them) or log why cut. "
+                f"e.g. dropped codes: {', '.join(edropped[:5])}")
+
     print(f"report: {path}")
     print(f"chars: ~{chars_nospace} visible (한글 {hangul}자) · ~{words} words(어절)")
     print(f"stats: ~{words} words · {len(refs)} references · "
           f"{len(s.cite_targets)} inline citations · {s.tables} table(s) · "
           f"{s.charts} chart(s) · "
           f"{s.analysis_subs} analysis subsections · {s.toc_links} TOC links")
+    if cov_line:
+        print(cov_line)
+    if ent_line:
+        print(ent_line)
     for f in fails:
         print(f"FAIL: {f}")
     for w in warns:

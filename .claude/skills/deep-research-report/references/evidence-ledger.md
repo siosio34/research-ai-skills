@@ -9,7 +9,7 @@ Subagents write per-perspective files; the orchestrator merges them into
 ```markdown
 ## [P2-3] LangChain Open Deep Research — supervisor architecture
 - url: https://github.com/langchain-ai/open_deep_research
-- type: code | docs | paper | news | blog | forum | vendor | data
+- type: code | docs | paper | news | blog | forum | vendor | data | video
 - published: 2026-06-07 (or "undated")
 - accessed: 2026-06-11
 - reliability: B
@@ -101,17 +101,72 @@ punditry. Grade by:
 - The bettor pool can be selected/biased (a crypto market's traders are the crypto
   crowd) — note it.
 
-Curation (when trimming sources):
+## Video-transcript evidence (`type: video`)
+
+YouTube/conference/earnings video is often the **only first-party record of a
+spoken claim** — keynotes, earnings calls, interviews, demos that text articles
+merely paraphrase. Pull it with `scripts/youtube_transcript.py` (yt-dlp captions,
+no API key; manual subs preferred, auto-subs as fallback; no audio/whisper path —
+a captionless video is a recorded SKIP, not a transcription job).
+
+The cardinal rule mirrors sentiment: **a transcript proves what was *said*, not
+that it is *true*.** A keynote saying "we will ship X in Q3" is a primary record of
+the *statement* — never write it as "X ships in Q3." Grade the **two layers
+separately**:
+
+- **The record (existence/quote)** — graded by caption fidelity:
+  | Caption kind | Tier | Why |
+  |---|---|---|
+  | **manual / official** | **B** | faithful wording; quote verbatim with confidence |
+  | **auto-generated** | **C** | wording garbled (no punctuation, misheard proper nouns) — quote as *paraphrase*, flag `auto-caption` |
+- **The speaker's claim itself** — re-grade by the normal A–D fact rubric and the
+  speaker's incentive: a vendor keynote is the *vendor-doc* case (B about the claim
+  existing, D about its truth until independently confirmed). A `[fact]` resting only
+  on a video should be cross-checked against a text/primary source before it ships
+  un-hedged.
+
+Practice:
+- Always record channel, upload date, and view count (the script does) — date for
+  recency, channel for who is incentivized to say it.
+- Mark auto-caption quotes explicitly so a later phase doesn't treat an approximate
+  transcription as an exact quote.
+- A video can carry `[fact]` (what was stated) *and* `[sentiment]` (a creator's/
+  audience's mood) claims — grade each by its own rubric, same as any source.
+
+## Curation (when trimming sources)
+
 - Keep biased sources if they provide a *unique perspective* — note the bias
   instead of dropping them.
 - Prefer sources with concrete numbers, dates, and named entities over vibes.
 - On contradiction: higher tier wins for the report's main line; same tier →
   surface the disagreement explicitly (conflict callout), don't pick silently.
 
+## JSONL ledger option (recommended for large/append-heavy runs)
+
+Markdown entries read well but are awkward to merge, dedupe, and measure at scale
+(hand-parsing `## [P2-3]` headers with regex is brittle). For deep runs — and
+*always* when a later phase may append sources to an already-written report — keep
+the same fields as **one JSON object per line** in `evidence/evidence.jsonl`:
+
+```json
+{"id":"P2-3","url":"https://...","tier":"B","type":"vendor","published":"2026-01-28","accessed":"2026-06-15","claims":[{"t":"fact","c":"..."}],"contradicts":["P1-4#C2"],"used_by":[]}
+```
+
+Why it pays off:
+- **Dedup + global numbering** become a 10-line script (group by normalized URL,
+  assign `S1..Sn` in citation-frequency order, keep `was:` local ids).
+- **Append-only is trivial**: new sources get `S<n+1>…`; existing ids never move,
+  so prior `[S#]` citations in an already-written report stay valid.
+- **Coverage is measurable**: fill `used_by` while writing, so the uncited rate
+  (Phase 3 coverage gate) is a one-liner, not a guess.
+
+Markdown and JSONL can coexist (write JSONL as the machine ledger, render
+`ledger.md` from it for humans). Field names map 1:1 to the markdown entry above.
+
 ## Consolidation (Phase 3)
 
-1. Concatenate all `evidence/*.md`; dedupe by URL (keep richest entry, merge
-   claims and the union of perspectives that used it).
+1. Concatenate all `evidence/*.md` (or read `evidence.jsonl`); dedupe by URL (keep
+   richest entry, merge claims and the union of perspectives that used it).
 2. Renumber globally `S1..Sn` in citation-frequency order (most-used first);
    keep a `was: P2-3` line so notes files remain traceable.
 3. Build the conflict table at the top of `ledger.md`:

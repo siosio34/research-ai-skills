@@ -1,0 +1,23 @@
+# P6 — Policy & Regulation NOTES — Bloom Energy (BE)
+Date: 2026-06-14. Recency ON (weight 2025–2026).
+
+## LEARNINGS (top of file)
+- **HEADLINE / counterintuitive:** The 2025 "One Big Beautiful Bill Act" (OBBBA), which gutted solar/wind credits, was on net a POSITIVE for Bloom's core fuel-cell business. It (a) cemented a flat 30% §48E ITC for fuel cells beginning construction after Dec 31, 2025, (b) EXEMPTED fuel cells from the prevailing-wage/apprenticeship and the GHG-emissions (GGE) eligibility test that had threatened to exclude them as "combustion/gasification," and (c) preserved the long phase-out runway (full credit through 2033, then 75%/50%/0% in 2034/35/36) — unlike solar/wind which face near-term repeal. [P6-2, P6-3, P6-4]
+- Market validated this: JPM upgraded BE Neutral→Overweight, PT $18→$33 (2025-07-10), lifting FY26 EBITDA est to $420M and citing data-center "pricing power." [P6-1]
+- TRADE-OFFS in the fuel-cell ITC: no domestic-content/energy-community BONUS adders (so max realistic credit ~30%, not 40–50%); and FEOC restrictions (eff. taxable years after Jul 4, 2025; component rules eff. Jan 1, 2026) bar Chinese-sourced content. Bloom's reshored US supply chain is a structural hedge here. [P6-4, P6-5, P6-12]
+- 45V (clean hydrogen, electrolyzers) is SECONDARY for BE and was HURT: OBBBA compressed the §45V sunset to begin-construction before ~Jan 1, 2028 (from 2033). BE's electrolyzer line + H2-fuel pathway lose runway, but this is a small part of the story vs §48E. [P6-3, P6-10]
+- State subsidies (CA SGIP) — legacy dependence was large (>$400M since 2007; 29–53% of SGIP rebate value 2001–2015) but has ALREADY eroded; CPUC pushed gas fuel cells out of SGIP post-2020 as "too polluting." So the state-incentive tailwind is mostly spent; the federal §48E is now the load-bearing subsidy. [P6-6]
+- Emissions/permitting: on-site gas generation faces Clean Air Act NSR/PSD/Title V; primary generation (vs backup diesel) is case-by-case and can be a bottleneck at scale. BE's electrochemical (non-combustion) process is a relative permitting advantage, and EPA's Sept-2025 NSR "begin actual construction" reform eases timelines. [P6-7, P6-8]
+- Working-capital/policy-timing risk: ITC monetization creates a gap between BE's upfront payment need and when the customer's credit is realized; §48E transferability mitigates. [P6-9, P6-11]
+
+## TAGGED ANSWERS TO KEY QUESTIONS
+- **Q1 (incentives underpinning BE economics & exposure):** Federal §48E 30% fuel-cell ITC = now the primary lever (~1/3 of capex discounted, transferable). §45V = secondary/indirect (electrolyzers + H2 fuel). State SGIP = historically major but largely phased out. BE is materially subsidy-DEPENDENT for demand acceleration and customer pricing, but the dependence has CONCENTRATED into one durable federal credit (§48E to 2033) rather than fragile state programs. Risk: ITC monetization timing + FEOC compliance. [P6-1,2,3,4,6,9,11]
+- **Q2 (2025–26 policy changes — helped or hurt):** NET HELPED on core business. §48E ITC made permanent-ish + GHG/PW exemption (big positive); FEOC/onshoring favors BE's US manufacturing; EPA NSR reform eases permitting. HURT at the margin: 45V compression, no bonus adders, steel/aluminum tariffs (~100 bps margin risk), FEOC compliance burden. Politically counter-cyclical — survived an IRA-rollback bill that crushed peers. [P6-2,3,4,5,8,9,12]
+- **Q3 (emissions/permitting risk at data-center scale):** Real but moderate. Clean Air Act NSR/PSD applies to primary on-site gas gen; case-by-case, can bottleneck at scale; gas (vs biogas/H2) caps the "clean" framing and exposes BE to local air-quality politics. Mitigants: non-combustion electrochemical process → lower NOx/PM than turbines/gensets; 2025 EPA NSR reform + data-center permitting push. [P6-7,8]
+
+## OPEN FOLLOW-UPS
+- Exact NSR/PSD major-source thresholds (e.g., 100/250 tpy) and whether large BE deployments cross them — CRS didn't give numbers (R48762). Check state-level (VA, TX, CA) air permits on specific BE data-center sites.
+- Quantify % of BE bookings/backlog that rely on ITC-eligible projects vs ITC-agnostic — would size true subsidy dependence. Pull from FY2025 10-K MD&A / earnings call.
+- FEOC compliance detail: does BE's bill of materials fully clear "material assistance" cost-ratio FEOC tests? Risk if any cells/inverters trace to FEOC suppliers.
+- Confirm whether BE's electrolyzer revenue is material enough that 45V sunset moves the model (likely immaterial).
+- IRS/Treasury implementing guidance for OBBBA §48E fuel-cell provisions — watch for 2026 regs that could narrow the GHG exemption.

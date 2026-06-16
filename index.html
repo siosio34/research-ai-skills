@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deep-research-report — 스킬 구조</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1a1d23;
+    --muted: #5b6270;
+    --faint: #8a909c;
+    --line: #e2e5ea;
+    --bg: #fbfbfc;
+    --panel: #ffffff;
+    --panel-2: #f3f5f8;
+    --accent: #0b6e63;
+    --accent-soft: #e3f1ef;
+    --violet: #6b21a8;
+    --violet-soft: #f4eef8;
+    --amber: #8a6306;
+    --amber-soft: #fef6e0;
+    --shadow: 0 10px 30px rgba(26, 29, 35, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Inter", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code { background: var(--panel-2); border-radius: 5px; padding: 1px 6px; font-size: .88em; }
+
+  header.masthead {
+    background: linear-gradient(180deg, #10231f 0%, #173a34 100%);
+    color: #f3f6f5; padding: 64px 24px 48px;
+  }
+  .masthead-inner { max-width: 960px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #9fc5be; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.18; letter-spacing: -.015em; margin: 0 0 14px; font-weight: 800; }
+  .subtitle { font-size: 17.5px; color: #c9d8d4; max-width: 760px; margin: 0 0 24px; }
+  .masthead .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .masthead .links a {
+    color: #e8efed; border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+    padding: 6px 16px; font-size: 13.5px; font-weight: 600;
+  }
+  .masthead .links a:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+  section { margin-bottom: 72px; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 10px; font-weight: 800; }
+  h3 { font-size: 18px; margin: 28px 0 10px; }
+  p { margin: 0 0 16px; }
+  .lede { font-size: 17px; color: var(--muted); margin-bottom: 26px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  .verdict {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 12px;
+    padding: 22px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+  }
+  .verdict p:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 12.5px; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .pos { color: #14532d; font-weight: 600; }
+  td .neg { color: #9a3412; font-weight: 600; }
+
+  /* pipeline */
+  .pipeline { display: grid; gap: 12px; counter-reset: ph; margin: 24px 0; }
+  .phase {
+    display: grid; grid-template-columns: 56px 1fr; gap: 18px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 22px; box-shadow: var(--shadow); position: relative;
+  }
+  .phase::before {
+    counter-increment: ph; content: counter(ph);
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .phase.alt::before { background: var(--violet-soft); color: var(--violet); }
+  .phase b.ph-title { display: block; font-size: 16px; margin-bottom: 2px; }
+  .phase .who {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; border-radius: 5px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px;
+  }
+  .who.inline { background: var(--accent-soft); color: var(--accent); }
+  .who.agents { background: var(--violet-soft); color: var(--violet); }
+  .who.script { background: var(--amber-soft); color: var(--amber); }
+  .phase p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+  .phase .artifact { font-size: 13px; color: var(--faint); margin-top: 6px; }
+  .phase .artifact code { font-size: 12px; }
+
+  /* file tree */
+  pre.tree {
+    background: #14201d; color: #d7e6e2; border-radius: 12px;
+    padding: 24px 26px; font-size: 13.5px; line-height: 1.75;
+    overflow-x: auto; box-shadow: var(--shadow); margin: 20px 0;
+  }
+  pre.tree .c { color: #7da99f; }
+  pre.tree .f { color: #ffd479; }
+
+  .principle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 20px 0; }
+  .principle {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 22px; box-shadow: var(--shadow);
+  }
+  .principle b { display: block; margin-bottom: 4px; font-size: 15.5px; }
+  .principle p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 20px; box-shadow: var(--shadow); min-width: 130px;
+  }
+  .stat b { display: block; font-size: 22px; letter-spacing: -.01em; }
+  .stat span { font-size: 12.5px; color: var(--faint); }
+
+  .invoke {
+    background: #14201d; color: #d7e6e2; border-radius: 12px;
+    padding: 20px 24px; font-size: 14px; overflow-x: auto; box-shadow: var(--shadow);
+  }
+  .invoke .prompt { color: #9fc5be; }
+
+  .note { font-size: 13.5px; color: var(--faint); }
+
+  footer { border-top: 1px solid var(--line); background: var(--panel-2); padding: 28px 24px 48px; color: var(--muted); font-size: 13.5px; }
+  footer .inner { max-width: 960px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">research-ai-skills · 2026-06-13</div>
+    <h1>deep-research-report<br>스킬 구조 &amp; 작동원리</h1>
+    <p class="subtitle">키워드 하나로 다관점 딥 리서치를 수행하고, 근거가 인용된 장문 HTML 보고서를 생성하는 Claude Code 스킬. 핵심 설계는 "파일이 상태다" — 토큰 한계를 컨텍스트가 아니라 파일 시스템으로 우회한다.</p>
+    <div class="links">
+      <a href="#pipeline">파이프라인</a>
+      <a href="#inputs">입력 · depth</a>
+      <a href="#files">파일 구조</a>
+      <a href="#principles">작동원리</a>
+      <a href="#sample">샘플 실행</a>
+      <a href="#usage">호출 방법</a>
+      <a href="#comparison">설계 배경</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="overview">
+    <div class="kicker">한눈에</div>
+    <h2>무엇을 하는 스킬인가</h2>
+    <p class="lede">주제 키워드 하나를 받아 <b>관점별 병렬 리서치 → 회의론자 검증 → 근거 원장 통합 → 섹션 단위 HTML 작성 → 기계 검증</b>까지 한 파이프라인으로 처리하고, 인용·신뢰도 등급·비교표를 갖춘 자체완결 <code>report.html</code> 하나를 내놓는다. 단일 컨텍스트 리서치 도구와의 결정적 차이는 <b>모든 중간 산출물을 파일에 남긴다</b>는 점 — 어떤 단계도 원문 소스를 컨텍스트에 들고 있지 않으므로 보고서 길이가 토큰 한계에 묶이지 않고, 세션이 끊겨도 파일에서 재개된다.</p>
+    <div class="stat-row">
+      <div class="stat"><b>6+2</b><span>핵심 + 조건부 단계</span></div>
+      <div class="stat"><b>3종</b><span>실행 주체</span></div>
+      <div class="stat"><b>×N</b><span>병렬 서브에이전트</span></div>
+      <div class="stat"><b>1</b><span>자체완결 HTML</span></div>
+    </div>
+    <p class="note">실행 주체 3종 — <span class="who inline" style="margin:0">orchestrator</span> 메인 컨텍스트(inline) · <span class="who agents" style="margin:0">subagents</span> 격리된 병렬 리서처·외부 LLM CLI · <span class="who script" style="margin:0">script</span> 결정적 파이썬 검증·통합. 색으로 단계마다 누가 실행하는지 구분한다.</p>
+  </section>
+
+  <section id="pipeline">
+    <div class="kicker">Architecture</div>
+    <h2>파이프라인 — 6단계 + 조건부 2단계(Council · 자연스러움)</h2>
+    <p class="lede">각 단계는 파일을 남기고, 다음 단계는 대화 기록이 아니라 그 파일을 읽는다. 세션이 끊겨도 파일에서 재개된다 — 실제로 샘플 실행 중 세션 한도로 한 번 끊겼고 손실 없이 이어졌다.</p>
+    <div class="pipeline">
+      <div class="phase">
+        <div><b class="ph-title">Phase 0 · 브리프 <span class="who inline">orchestrator</span></b>
+        <p>키워드 확장(동의어·인접어·en/ko 변형·경쟁 제품) → 핵심 질문 5–8개 도출 → 관점(angle) 분해. 관점은 하위주제가 아니라 <em>이해관계자(빌더·구매자·규제자·피해자·경쟁자)의 시선</em>이며, <b>반대·이견 전담 관점은 필수</b>. 시장·소비자·정치처럼 분위기가 대상 자체를 움직이는 주제엔 <b>sentiment 관점</b>(군중이 실제로 느끼는 바를 1급 객체로)도 둔다. 추론한 기본값을 명시해 이후 모든 단계의 계약서로 삼는다.</p>
+        <div class="artifact">산출 → <code>00-brief.md</code></div></div>
+      </div>
+      <div class="phase alt">
+        <div><b class="ph-title">Phase 1 · 팬아웃 리서치 <span class="who agents">subagents ×N 병렬</span></b>
+        <p>관점당 서브에이전트 1개를 <b>한 메시지에서 동시 기동</b>. 각자 웹/GitHub/문서를 여러 쿼리 각도로 검색해 강한 5–10개 소스를 정독한다. 모든 출처를 신뢰도 등급(A–D)과 verbatim 인용을 담아 원장에 기록하고, <b>250단어 요약만 반환</b> — 원문은 절대 경계를 넘지 않는다(압축 경계).</p>
+        <div class="artifact">산출 → <code>evidence/P*.md</code> · <code>notes/P*.md</code></div></div>
+      </div>
+      <div class="phase alt">
+        <div><b class="ph-title">Phase 2 · 회의론자 패스 <span class="who agents">subagent</span></b>
+        <p>형성된 그림을 공격: 반대 주장 수집, 출처 이해관계(COI) 감사, 가장 하중이 큰 주장 2–3개 스트레스 테스트(확인/약화/반박 판정). <code>deep</code>에선 핵심 주장별 반박 전담 검증자 2–3개를 추가로 팬아웃. (<code>quick</code>에선 생략) 샘플 실행에서 실제로 채택률 수치를 약화시키고 누락 사고를 발굴했다.</p>
+        <div class="artifact">산출 → <code>evidence/SKEPTIC.md</code> · <code>notes/SKEPTIC.md</code></div></div>
+      </div>
+      <div class="phase">
+        <div><b class="ph-title">Phase 3 · 원장 통합 <span class="who inline">orchestrator</span> <span class="who script">script</span></b>
+        <p>관점별 원장을 병합 — URL 중복 제거, 전역 ID(S1..Sn) 부여, 추적성 보존(<code>was:</code>). 그 위에서 질문별 합의/이견/신뢰도를 정리한다. <b>미사용 근거 점검</b>: 어떤 발견도 인용하지 않은 원장 엔트리는 보통 누락된 질문의 신호 → 종합에 반영하거나 미해결로 분류. 소스 하한 미달이면 작성 전 추가 팬아웃 1회. <b>아웃라인은 이 시점에 작성</b>(계획이 아니라 발견에서 목차가 나온다 — STORM).</p>
+        <div class="artifact">산출 → <code>evidence/ledger.md</code> · <code>05-synthesis.md</code></div></div>
+      </div>
+      <div class="phase">
+        <div><b class="ph-title">Phase 4 · HTML 작성 <span class="who inline">orchestrator</span> <span class="who script">script</span></b>
+        <p>스타일 완비 템플릿을 섹션별로 채운다 — 섹션마다 원장을 다시 읽으므로 보고서 길이는 컨텍스트가 아니라 출력 예산에만 묶인다. 참고자료는 원장에서 스크립트로 생성(오타·누락 원천 차단). 모든 비자명한 주장에 <code>[S#]</code> 인용, 불확실·상충은 전용 콜아웃. 요약은 모든 본문 완성 후 <b>맨 마지막에 작성</b>하고 폴리시 패스(중복 제거·표제 답변형화).</p>
+        <div class="artifact">산출 → <code>report.html</code></div></div>
+      </div>
+      <div class="phase alt">
+        <div><b class="ph-title">Phase 4.5 · Council 리뷰 — 옵션 <span class="who agents">외부 LLM CLI</span></b>
+        <p>로컬에 설치·인증된 다른 모델 CLI(codex=GPT, grok, gemini)에 보고서 초안을 보내 교차 공격을 받는다 — <b>API 키 불필요</b>(각 CLI가 자기 계정 인증 사용). 외부 리뷰어는 근거 원장을 못 봤으므로 사실관계 지적은 판결이 아닌 단서로 취급: 원장 대조 후 살아남은 지적만 반영. <code>depth: deep</code> 또는 "council 리뷰" 요청 시 실행, 가용 CLI 없으면 조용히 건너뜀.</p>
+        <div class="artifact">산출 → <code>notes/COUNCIL-*.md</code> (원본) · <code>notes/COUNCIL.md</code> (판정 로그)</div></div>
+      </div>
+      <div class="phase">
+        <div><b class="ph-title">Phase 4.6 · 자연스러움 패스 — 한국어 <span class="who inline">orchestrator</span></b>
+        <p>보고서 산문의 "AI 티"를 제거한다 — 번역투("~을 통해/~에 있어서"), 결산 관용구("결론적으로/시사하는 바가 크다"), 접속사 남발, 리듬 균일성. 별도 설치한 <code>humanize-korean</code> 스킬의 검증된 룰셋(10대 카테고리 40+ 패턴)을 <b>섹션별 in-place로, 산문에만</b> 적용. <b>태그·<code>[S#]</code> 인용·앵커·수치·고유명사·인용문·템플릿 구조(볼드·리스트·표)는 절대 불변</b> — 보고서를 통째로 던지지 않고 깨질 위험을 차단한다. 한국어 보고서에서만 실행, Phase 5 검증으로 인용 무결성 재확인.</p>
+        <div class="artifact">룰셋 → <code>.claude/skills/humanize-korean/references/quick-rules.md</code> · 어댑터 → <code>references/humanize-pass.md</code></div></div>
+      </div>
+      <div class="phase">
+        <div><b class="ph-title">Phase 5 · 검증 루프 <span class="who script">validate_report.py</span></b>
+        <p>결정적 검사: 필수 섹션, 깨진 앵커, 인용↔참고자료 양방향 무결성, 고아 소스, 플레이스홀더 잔존, 분량. FAIL이 없을 때까지 수정 반복 후 브라우저 렌더링 가독성 확인. 마지막에 파일 경로·단어/소스 수·핵심 발견 3–5개·검증 결과를 사용자에게 보고.</p>
+        <div class="artifact">기준 → PASS + 렌더링 검수</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inputs">
+    <div class="kicker">Inputs</div>
+    <h2>입력과 depth — 주제만 필수, 나머지는 추론</h2>
+    <p class="lede">사용자 요청에서 입력을 파싱한다. <b>topic</b>이 없거나 극도로 모호할 때만 되묻고, 나머지는 아래 기본값으로 추론한 뒤 브리프에 선택을 명시한다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>입력</th><th>기본값 / 동작</th></tr></thead>
+      <tbody>
+        <tr><td><code>topic</code></td><td>필수</td></tr>
+        <tr><td><code>language</code></td><td>요청 언어를 그대로 따름</td></tr>
+        <tr><td><code>depth</code></td><td><code>standard</code> — 아래 표 참조</td></tr>
+        <tr><td><code>audience</code></td><td>실무자/전문가 독자</td></tr>
+        <tr><td><code>recency</code></td><td>자동: 기술·시장·뉴스 주제엔 ON(최근 12–18개월 우선, 주장마다 날짜 스탬프), 시간불변 주제엔 OFF</td></tr>
+        <tr><td><code>length</code></td><td>장문(본문 ≈ 3,000–6,000단어; <code>quick</code> ≈ 1,500–2,500)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>depth</th><th>관점 수</th><th>회의론자</th><th>추가</th></tr></thead>
+      <tbody>
+        <tr><td><code>quick</code></td><td>3</td><td><span class="neg">생략</span></td><td>—</td></tr>
+        <tr><td><code>standard</code></td><td>4–5</td><td><span class="pos">포함</span></td><td>—</td></tr>
+        <tr><td><code>deep</code></td><td>6+</td><td><span class="pos">포함</span></td><td>핵심 주장별 반박 검증 라운드 + Council 리뷰</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="files">
+    <div class="kicker">Layout</div>
+    <h2>파일 구조</h2>
+    <pre class="tree">.claude/skills/deep-research-report/
+├── <span class="f">SKILL.md</span>                        <span class="c"># 오케스트레이션 본체 — 입력 표, Phase 0–5(+4.5/4.6), 토큰 경제 규칙</span>
+├── references/                     <span class="c"># 단계 도달 시에만 로드 (progressive disclosure)</span>
+│   ├── <span class="f">evidence-ledger.md</span>          <span class="c"># 원장 엔트리 포맷, 신뢰도 루브릭 A–D, 큐레이션·충돌 규칙</span>
+│   ├── <span class="f">html-report.md</span>              <span class="c"># 섹션별 콘텐츠 규칙, 인용/불확실성 마크업, 작문 기준</span>
+│   ├── <span class="f">council-review.md</span>           <span class="c"># 교차 모델 리뷰: CLI 탐지, 프롬프트, 판정 규칙</span>
+│   └── <span class="f">humanize-pass.md</span>            <span class="c"># 한국어 자연스러움 패스 — HTML 안전 in-place, 인용 보존 규칙</span>
+├── assets/
+│   └── <span class="f">report-template.html</span>        <span class="c"># 고정 목차·인사이트 카드·신뢰도 배지·인쇄 CSS 포함 골격</span>
+└── scripts/
+    └── <span class="f">validate_report.py</span>          <span class="c"># stdlib-only 구조/인용 무결성 검증기</span>
+
+.claude/skills/humanize-korean/      <span class="c"># 별도 설치한 윤문 스킬 (MIT, im-not-ai) — Phase 4.6이 룰셋 참조</span>
+.claude/agents/*.md                  <span class="c"># humanize 에이전트 12종 (독립 실행 /humanize-korean 용)</span>
+
+research/&lt;YYYYMMDD&gt;-&lt;topic&gt;/        <span class="c"># 실행마다 생성되는 워크스페이스 = 재개 가능한 상태</span>
+├── <span class="f">00-brief.md</span>                     <span class="c"># 계약서: 입력, 키워드, 핵심 질문, 관점별 미션</span>
+├── evidence/  P*.md → <span class="f">ledger.md</span>   <span class="c"># 관점별 근거 → 전역 S-ID 통합 원장</span>
+├── notes/     P*.md, SKEPTIC.md    <span class="c"># 관점별 발견 (주장마다 근거 ID 태그)</span>
+├── <span class="f">05-synthesis.md</span>                 <span class="c"># 질문별 합의/이견/신뢰도 + 보고서 아웃라인</span>
+└── <span class="f">report.html</span>                     <span class="c"># 최종 산출물 (자체완결 단일 파일)</span></pre>
+  </section>
+
+  <section id="principles">
+    <div class="kicker">Why it works</div>
+    <h2>토큰 한계를 우회하는 4가지 장치</h2>
+    <div class="principle-grid">
+      <div class="principle"><b>압축 경계</b><p>원문 소스는 서브에이전트 컨텍스트 안에서만 존재. 경계를 넘는 것은 원장 엔트리(verbatim 인용 포함)와 250단어 요약뿐 — open_deep_research의 compress 패턴.</p></div>
+      <div class="principle"><b>파일 = 상태</b><p>모든 중간 산출물이 파일. 대화가 압축·중단돼도 워크스페이스에서 그대로 재개. wshuyi의 fact-card 원장 패턴.</p></div>
+      <div class="principle"><b>섹션 단위 작성</b><p>보고서를 쓸 때 전체 근거를 들고 있지 않고 섹션마다 원장을 다시 읽는다. 보고서 길이의 상한이 컨텍스트에서 분리됨.</p></div>
+      <div class="principle"><b>기계 검증</b><p>인용 무결성·섹션 구조·플레이스홀더를 모델 자기평가가 아닌 스크립트로 검사. 긴 산출물에서 모델이 놓치는 깨진 링크를 결정적으로 잡는다.</p></div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="kicker">Validated run</div>
+    <h2>샘플 실행 — MCP 생태계 보고서</h2>
+    <p>주제 "MCP 생태계: 표준화 현황, 보안 리스크, 도입 전략"(한국어 · standard · 개발팀 리드 대상 · 최신성 ON)으로 전 파이프라인을 실행했다. 회의론자 패스가 실제로 일했다: 유통되는 채택률 수치(41–45%)를 단일 벤더 서베이로 약화 판정했고, 4개 관점이 놓친 Smithery 공급망 침해 사고를 발굴해 보고서에 반영됐다.</p>
+    <div class="stat-row">
+      <div class="stat"><b>69</b><span>고유 출처 (A급 11)</span></div>
+      <div class="stat"><b>202</b><span>인라인 인용</span></div>
+      <div class="stat"><b>~4,565</b><span>본문 단어</span></div>
+      <div class="stat"><b>5</b><span>병렬 서브에이전트</span></div>
+      <div class="stat"><b>PASS</b><span>validator 결과</span></div>
+    </div>
+    <p>→ <a href="research/20260611-mcp-ecosystem/report.html"><b>보고서 열기</b></a> · 근거 원장: <code>research/20260611-mcp-ecosystem/evidence/ledger.md</code></p>
+  </section>
+
+  <section id="sample-2">
+    <div class="kicker">Validated run · Council 리뷰 포함</div>
+    <h2>샘플 실행 — AI 에이전트 코인 자동매매 보고서</h2>
+    <p>주제 "AI 에이전트 기반 암호화폐 자동화 거래"(한국어 · standard · 자동매매 도입 검토 개발자 대상 · 최신성 ON)으로 전 파이프라인 + <b>Council 교차 리뷰</b>까지 실행했다. 로컬 codex·grok CLI가 보고서를 공격해 18건을 지적했고, 원장 대조 판정으로 12건을 수용(절대 단정 한정, 자기모순 정밀화, 카테고리 오류 교정 등)·2건을 사유 기록 후 기각했다. 수정 후 validator 재검증 PASS.</p>
+    <div class="stat-row">
+      <div class="stat"><b>75</b><span>고유 출처 (A급 19)</span></div>
+      <div class="stat"><b>196</b><span>인라인 인용</span></div>
+      <div class="stat"><b>~5,282</b><span>본문 단어</span></div>
+      <div class="stat"><b>18→12</b><span>Council 지적→수용</span></div>
+      <div class="stat"><b>PASS</b><span>validator 결과</span></div>
+    </div>
+    <p>→ <a href="research/20260611-ai-agent-crypto-trading/report.html"><b>보고서 열기</b></a> · 근거 원장: <code>research/20260611-ai-agent-crypto-trading/evidence/ledger.md</code> · 판정 로그: <code>notes/COUNCIL.md</code></p>
+  </section>
+
+  <section id="usage">
+    <div class="kicker">Usage</div>
+    <h2>호출 방법</h2>
+    <div class="invoke"><span class="prompt">&gt;</span> /deep-research-report &lt;주제&gt; [언어] [depth: quick|standard|deep] [독자] [분량]<br><br><span class="prompt">&gt;</span> "양자내성암호 전환 현황 깊게 리서치해서 보고서 만들어줘"   <span style="color:#7da99f"># 자연어 트리거</span></div>
+    <p style="margin-top:16px">주제만 필수. 나머지는 기본값(요청 언어 · standard · 실무 전문가 · 최신성 자동 · 장문)으로 추론해 브리프에 명시한다. 산출물·이전 분석은 아래 링크에서 확인.</p>
+    <div class="links" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+      <a href="research/20260611-mcp-ecosystem/report.html" style="border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600">샘플: MCP 생태계</a>
+      <a href="research/20260611-ai-agent-crypto-trading/report.html" style="border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600">샘플: 코인 자동매매</a>
+      <a href="report-app/dist/index.html" style="border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600">인터랙티브 에디션</a>
+      <a href="README.md" style="border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:600">README</a>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <div class="kicker">설계 배경 · Q. 전용 리서치 모델보다 나은가</div>
+    <h2>왜 모델이 아니라 스킬인가 — MiroThinker와의 대비</h2>
+    <p class="lede">이 스킬의 설계 선택(인프라 0 · 파일이 상태 · 근거 원장 · 회의론자 패스)이 어디서 오는지는, 전용 리서치 <em>모델</em> 접근과 대비하면 분명해진다.</p>
+    <div class="verdict">
+      <p><strong>결론:</strong> "키워드를 주면 읽기 좋은 장문 보고서가 나오는 도구"가 목적이라면 <b>현재 스킬이 더 유용하다</b>. MiroThinker(MiroMindAI)는 리서치 <em>에이전트 모델 + MiroFlow 툴 파이프라인</em>이라서, 모델 서빙·툴 환경 구축이 선행돼야 하고 산출물도 벤치마크(GAIA류 Q&A) 지향이지 장문 보고서 작성이 강점이 아니다. 반면 이 스킬은 인프라 0, 더 강한 범용 모델(Claude) 위에서 돌고, 근거 원장·회의론자 패스·인용 검증까지 보고서 품질에 직결되는 단계가 내장돼 있다.</p>
+      <p>MiroThinker가 더 맞는 경우는 따로 있다: <b>셀프호스팅이 필수</b>(사내 데이터 외부 반출 불가), <b>대량 호출의 고정비 절감</b>, <b>재현 가능한 벤치마크 평가</b>가 목적일 때다. 그 경우에도 MiroThinker의 강점인 tool result retention·컨텍스트 압축 설정은 이 스킬이 이미 다른 방식(압축 경계·파일 원장)으로 흡수했다.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>축</th><th>deep-research-report 스킬 (현재)</th><th>MiroThinker + MiroFlow</th></tr></thead>
+      <tbody>
+        <tr><td>형태</td><td>Claude Code 스킬 (프롬프트 + 템플릿 + 검증 스크립트)</td><td>오픈소스 모델(8B/30B/72B) + Hydra 기반 에이전트 프레임워크</td></tr>
+        <tr><td>도입 비용</td><td><span class="pos">0 — 레포에 이미 설치됨</span></td><td><span class="neg">GPU 서빙 또는 API, 툴/MCP 환경, config 세팅</span></td></tr>
+        <tr><td>추론 품질</td><td><span class="pos">Claude 최신 모델의 종합·작문 능력</span></td><td>리서치 태스크 특화 fine-tune — Q&A 벤치마크 강점, 장문 작문은 비주력</td></tr>
+        <tr><td>산출물</td><td><span class="pos">인용·신뢰도 등급·비교표를 갖춘 장문 HTML 보고서</span></td><td>벤치마크형 답변/리서치 로그 (보고서 레이어는 직접 구축 필요)</td></tr>
+        <tr><td>근거 관리</td><td><span class="pos">evidence ledger(A–D 등급) + 회의론자 패스 + 기계 검증</span></td><td>tool result retention·컨텍스트 압축 설정 (인용 감사 없음)</td></tr>
+        <tr><td>비용 구조</td><td>실행당 API 토큰 (이번 샘플: 서브에이전트 5개 규모)</td><td><span class="pos">셀프호스팅 시 한계비용 낮음</span> / 초기·운영 인프라 비용</td></tr>
+        <tr><td>프라이버시</td><td>API 경유 (Anthropic 정책 적용)</td><td><span class="pos">완전 로컬 가능 — 민감 데이터에 유리</span></td></tr>
+        <tr><td>유지보수</td><td>마크다운 수정으로 즉시 개선</td><td>모델 업데이트·프레임워크 버전 추적 필요</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">MiroThinker 평가는 2026-06-10 분석(<a href="multi-llm-research-analysis.html">멀티 LLM 리서치 프로젝트 비교</a>)의 조사 내용 기준이다. 직접 벤치마크 비교는 수행하지 않았으므로, 두 접근의 동일 주제 출력 품질 비교가 필요하면 별도 실험을 권한다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">research-ai-skills · 설계 참조: STORM(관점 도출·리서치 후 아웃라인), langchain open_deep_research(압축 경계), GPT Researcher(소스 큐레이션), dzhng/deep-research(breadth/depth 재귀), wshuyi(파일 기반 원장) — 상세 비교는 <a href="multi-llm-research-analysis.html">이전 분석 보고서</a> 참고. 2026-06-11 생성.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비교 — No-Skill 한 방 답변 vs deep-research-report 풀 가동</title>
+<style>
+  :root{
+    --ink:#15171a; --muted:#6b7280; --line:#e6e8eb; --bg:#fbfbfa;
+    --a:#b91c1c; --a-bg:#fef2f2; --a-line:#fecaca;
+    --b:#15803d; --b-bg:#f0fdf4; --b-line:#bbf7d0;
+    --nv:#76b900;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       color:var(--ink); line-height:1.7; margin:0; background:var(--bg);}
+  .wrap{max-width:1080px; margin:0 auto; padding:48px 24px 80px;}
+  .eyebrow{font-size:.76rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--nv);}
+  h1{font-size:2rem; line-height:1.25; margin:.3rem 0 .5rem;}
+  .sub{color:var(--muted); font-size:1rem; margin:0 0 2rem; max-width:720px;}
+  h2{font-size:1.35rem; margin:2.8rem 0 1rem; padding-bottom:.4rem; border-bottom:2px solid var(--line);}
+  h3{font-size:1.05rem; margin:1.6rem 0 .4rem;}
+  a{color:#1d4ed8;}
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:1.4rem 0;}
+  .card{border:1px solid var(--line); border-radius:12px; padding:20px 22px; background:#fff;}
+  .card.a{border-color:var(--a-line); background:var(--a-bg);}
+  .card.b{border-color:var(--b-line); background:var(--b-bg);}
+  .card .tag{display:inline-block; font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:5px; letter-spacing:.03em; margin-bottom:.6rem;}
+  .card.a .tag{background:var(--a); color:#fff;}
+  .card.b .tag{background:var(--b); color:#fff;}
+  .card h3{margin:.2rem 0 .6rem; font-size:1.15rem;}
+  .stat{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:.92rem;}
+  .stat:last-child{border-bottom:0;}
+  .stat b{font-variant-numeric:tabular-nums;}
+  table{border-collapse:collapse; width:100%; margin:1.1rem 0; font-size:.9rem;}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
+  th{background:#f3f4f6; font-weight:700;}
+  th.col-a{background:var(--a-bg); color:#7f1d1d;}
+  th.col-b{background:var(--b-bg); color:#14532d;}
+  td.a{background:#fffafa;} td.b{background:#fafffb;}
+  .diff{background:#fff; border:1px solid var(--line); border-left:4px solid var(--nv); border-radius:0 10px 10px 0; padding:14px 18px; margin:14px 0;}
+  .diff h3{margin:0 0 .35rem; font-size:1rem;}
+  .diff .ns{color:var(--a); font-weight:600;}
+  .diff .dr{color:var(--b); font-weight:600;}
+  .verdict{background:#111418; color:#f3f4f6; border-radius:14px; padding:26px 28px; margin:2.4rem 0;}
+  .verdict h2{color:#fff; border:0; margin:0 0 .6rem;}
+  .verdict p{margin:.5rem 0;}
+  .verdict b{color:var(--nv);}
+  .links{display:flex; gap:14px; flex-wrap:wrap; margin:1.2rem 0;}
+  .links a{display:inline-block; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:600; font-size:.92rem;}
+  .links a.a{background:var(--a); color:#fff;} .links a.b{background:var(--b); color:#fff;}
+  .note{font-size:.84rem; color:var(--muted); margin-top:2.4rem; border-top:1px solid var(--line); padding-top:1rem;}
+  ul{padding-left:1.2rem;} li{margin:.3rem 0;}
+  .pill{font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:20px;}
+  .pill.win{background:var(--b-bg); color:var(--b); border:1px solid var(--b-line);}
+  @media(max-width:720px){ .cards{grid-template-columns:1fr;} h1{font-size:1.6rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">방법론 비교 실험 · 2026-06-15</div>
+  <h1>같은 질문, 두 가지 방식</h1>
+  <p class="sub">질문은 하나였다 — "엔비디아 내한 수혜 한국 주식". 한 번은 스킬·도구 없이 기억만으로 한 방에 답했고(<b>대조군</b>), 한 번은 deep-research-report 스킬을 풀 가동했다(<b>실험군</b>). 이 페이지는 둘이 무엇이 어떻게 달랐는지를 같은 자리에 놓고 본다.</p>
+
+  <div class="links">
+    <a class="a" href="./no-skill-answer.html">① No-Skill 답변 열기 →</a>
+    <a class="b" href="./report.html">② Deep Research 보고서 열기 →</a>
+  </div>
+
+  <h2>한눈에 보는 스펙</h2>
+  <div class="cards">
+    <div class="card a">
+      <span class="tag">대조군 · No-Skill</span>
+      <h3>기억만으로 한 방에</h3>
+      <div class="stat"><span>방식</span><b>웹·도구·스킬 미사용</b></div>
+      <div class="stat"><span>출처</span><b>0개 (모델 내부 지식)</b></div>
+      <div class="stat"><span>인용</span><b>없음</b></div>
+      <div class="stat"><span>검증</span><b>없음 (자기 진술)</b></div>
+      <div class="stat"><span>차트·표</span><b>분류 표 4개, 차트 0</b></div>
+      <div class="stat"><span>소요</span><b>즉시 · 1패스</b></div>
+      <div class="stat"><span>지식 기준</span><b>2026-01 컷오프</b></div>
+    </div>
+    <div class="card b">
+      <span class="tag">실험군 · Deep Research</span>
+      <h3>14관점 · 꼬리물기 수렴</h3>
+      <div class="stat"><span>방식</span><b>다단계 파이프라인</b></div>
+      <div class="stat"><span>출처</span><b>287개 (1차 172 + 확장 115)</b></div>
+      <div class="stat"><span>인용</span><b>본문 240개 [S#]</b></div>
+      <div class="stat"><span>종목 정리</span><b>마스터 테이블 60선(90+ 스크리닝)</b></div>
+      <div class="stat"><span>검증</span><b>반증 3 + 외부 LLM 2(codex·grok)</b></div>
+      <div class="stat"><span>차트·표</span><b>SVG 차트 5, 표 2, 12,132어절</b></div>
+      <div class="stat"><span>소요</span><b>서브에이전트 ~23개</b></div>
+      <div class="stat"><span>지식 기준</span><b>웹 실시간(~2026-06)</b></div>
+    </div>
+  </div>
+
+  <h2>결정적으로 갈린 지점들</h2>
+  <p>스펙 차이보다 중요한 건 <b>답의 내용이 어디서 어긋났는가</b>다. 아래는 대조군이 틀렸거나 놓쳤고, 실험군이 바로잡은 항목이다.</p>
+
+  <div class="diff">
+    <h3>1. "방한은 몇 번이었나" — 사건의 골격부터 달랐다</h3>
+    <p><span class="ns">No-Skill:</span> 2025년 10월 경주 APEC 방문 <b>한 번</b>만 인지. "치맥 회동"과 GPU 공급 발표를 중심으로 서술.</p>
+    <p><span class="dr">Deep Research:</span> 방한은 <b>두 번</b>이었음을 확정 — 테마를 점화한 2025-10 APEC, 그리고 수혜주 급락이 터진 <b>2026-06 재방한</b>. 대조군은 후자(가장 최근 사건)를 통째로 놓쳤다. 컷오프 이후이기 때문이다.</p>
+  </div>
+
+  <div class="diff">
+    <h3>2. 숫자의 정밀도 — "수만 장"인가 "26만 장, 배분까지"인가</h3>
+    <p><span class="ns">No-Skill:</span> "차세대 GPU 수만~수십만 장 규모", 배분은 "삼성·SK·현대차·네이버·정부 등이 거론" 수준. 수치는 "신뢰하지 말라"는 단서.</p>
+    <p><span class="dr">Deep Research:</span> 총 26만 장, 배분 정부5·삼성5·SK5·현대5·네이버6만까지 1차 출처로 확정. 게다가 <b>엔비디아 원문은 "최대(up to)" 상한이라 합산 27만</b>이고 26만은 한국 측 정리치라는 충돌까지 잡아냄. 금액 "14조/$10B"는 언론 추산임을 분리.</p>
+  </div>
+
+  <div class="diff">
+    <h3>3. HBM을 "1순위 수혜"로 둔 것 — 맞지만 이유가 틀렸다</h3>
+    <p><span class="ns">No-Skill:</span> SK하이닉스·삼성전자 HBM을 "내한·증설 내러티브의 1순위 수혜주"로 제시.</p>
+    <p><span class="dr">Deep Research:</span> SK하이닉스가 최강 연결인 건 동일하나, <b>HBM 수혜는 내한이 만든 게 아니라 엔비디아 글로벌 공급망 지위에서 나오는 별도 트랙</b>임을 명확히 함. "내한 효과"로 귀속하면 과장이라는, 대조군엔 없던 핵심 구분.</p>
+  </div>
+
+  <div class="diff">
+    <h3>4. 전력·냉각주 — "수혜주"인가 "글로벌 capex 파생"인가</h3>
+    <p><span class="ns">No-Skill:</span> HD현대일렉트릭·LS일렉트릭·두산에너빌리티 등을 "데이터센터 전력 수요 폭증의 대표 수혜군"으로 단순 나열.</p>
+    <p><span class="dr">Deep Research:</span> 실적(빅4 수주 33조·5년치)은 진짜지만 <b>원인은 엔비디아 내한이 아니라 미국 데이터센터 발주</b>임을 확인. 냉각·DC빌드는 한국 상장 순수 플레이어가 사실상 없다고 판정. "라벨이 아니라 현금 흐름의 출처를 보라"는 결론.</p>
+  </div>
+
+  <div class="diff">
+    <h3>5. 선반영·밸류에이션 — 정성 경고 vs 정량 근거</h3>
+    <p><span class="ns">No-Skill:</span> "이미 선반영됐을 수 있다"는 일반적 주의만.</p>
+    <p><span class="dr">Deep Research:</span> 1년 수익률(한미 +423%, 이수 +348%…), 선행 PER(SK 6.8 vs 한미 129·두산에너빌 386), 외국인 5조 순매도, 6/8 검은 월요일과 6/9 반등까지 정량으로 제시하고 차트화. "선반영은 명백하나 추세적 고점 단정은 이르다"는 양면 판단.</p>
+  </div>
+
+  <div class="diff">
+    <h3>6. 자기 검증 — 없음 vs 반증·외부 교차검토가 실제로 오류를 잡음</h3>
+    <p><span class="ns">No-Skill:</span> 검증 단계 없음. "교차검증하라"는 책임을 독자에게 넘김.</p>
+    <p><span class="dr">Deep Research:</span> load-bearing 주장 3개에 반증 전담 에이전트를 붙였고(26만 배분·6월 급락·한미 공시 → 모두 "부분확증"으로 교정), 외부 LLM 2종(codex·grok)이 <b>"6월 급락을 매크로로 단정한 과잉 인과"와 "메모리 사이클의 낮은 PER 함정"을 잡아내</b> 본문을 실제로 수정함.</p>
+  </div>
+
+  <h2>같은 종목, 다르게 본다</h2>
+  <p>대표 종목 몇 개를 두 답변이 어떻게 다루는지 비교하면 차이가 분명하다.</p>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead><tr><th>종목/주제</th><th class="col-a">No-Skill</th><th class="col-b">Deep Research</th></tr></thead>
+    <tbody>
+      <tr><td><b>SK하이닉스</b></td><td class="a">핵심(직접) 수혜, HBM 1순위</td><td class="b">Tier 1, 점유 58%·2025 영업익 47.2조·HBM4 60~70% — 단 내한 무관 글로벌 트랙</td></tr>
+      <tr><td><b>한미반도체</b></td><td class="a">핵심, "HBM 증설 대표 장비주"</td><td class="b">Tier 1, 442억 TC본더 공시(2026-06-08)·점유 71.2% — 단 '엔비디아 연결'은 언론 해석</td></tr>
+      <tr><td><b>전력 빅4</b></td><td class="a">"전력 수요 폭증 대표 수혜군"</td><td class="b">Tier 2, 실적 진짜지만 동인은 미국 발주(내한 직접 인과 없음)</td></tr>
+      <tr><td><b>냉각/액침</b></td><td class="a">"GPU 랙 냉각 수요" 후보로 언급</td><td class="b">Tier 4, 한국 상장 순수 플레이어 사실상 없음 — 테마로 판정</td></tr>
+      <tr><td><b>레인보우로보틱스</b></td><td class="a">"피지컬 AI 테마 연동"</td><td class="b">Tier 4, 엔비디아 직접 거래 없음·선반영 강함</td></tr>
+      <tr><td><b>2026-06 급락</b></td><td class="a">언급 없음 (사건 자체를 모름)</td><td class="b">날짜별 분해 + 복합 동인(매크로 우위, sell-the-news 보조) 검증</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="diff" style="border-left-color:var(--b);">
+    <h3>피드백 반영 — "종목 정리는 No-Skill이 더 낫다"는 지적 보강</h3>
+    <p>초판에서는 맞는 지적이었다. No-Skill은 ~30개 종목을 카테고리별로 깔끔히 나열한 반면, Deep 보고서는 "뭐가 진짜냐"에 집중하느라 종목 카탈로그가 빈약했다. 그래서 <b>확장 리서치 5건(소부장·네트워킹·전력·SW/로봇·1차출처)</b>을 추가로 돌려 90여 개를 스크리닝하고, <span class="dr">증거 등급(직접공시/실적연동/간접/테마)을 매긴 60종목 마스터 테이블</span>을 보고서에 새로 넣었다. 이제 보고서는 No-Skill보다 <b>더 많은 종목 + 종목마다 출처·연결강도</b>를 함께 제공한다. 새로 끌어올린 종목(디아이·유니테스트·티엘비·티엠씨·일진전기·산일전기·지엔씨에너지·폴라리스오피스)은 대부분 테마가 아니라 공시·실적이 있는 실속 종목이었다.</p>
+  </div>
+
+  <h2>그럼 No-Skill은 쓸모없었나</h2>
+  <p>아니다. 대조군은 <b>방향성</b>은 대체로 맞혔다 — HBM·후공정·전력·로보틱스라는 큰 카테고리, SK하이닉스·한미반도체라는 핵심 종목을 정확히 짚었고, 무엇보다 <b>자기 한계를 정직하게 밝혔다</b>(출처 없음, 컷오프, 투자자문 아님). 빠르고 싸다. 차이는 이렇게 갈린다.</p>
+  <ul>
+    <li><b>No-Skill이 충분한 때</b> — 큰 그림·후보군을 빠르게 잡거나, 이미 아는 주제를 정리할 때. 단 최신 사건·정확한 수치·검증이 필요한 순간 무너진다.</li>
+    <li><b>Deep Research가 값을 하는 때</b> — 돈·판단이 걸려 정확한 수치·최신 사건·반대 근거·출처가 필요할 때. 비용(토큰·시간)을 정밀도·검증으로 바꾸는 거래다.</li>
+  </ul>
+
+  <div class="verdict">
+    <h2>한 줄 결론</h2>
+    <p>No-Skill은 <b>"무엇을 봐야 하는지"</b>를 빠르게 알려주고, Deep Research는 <b>"그게 실제로 사실인지, 얼마이고, 왜 그런지, 무엇이 틀릴 수 있는지"</b>를 출처와 함께 답한다.</p>
+    <p>이번 사례에서 그 격차는 추상적이지 않았다 — 대조군은 <b>가장 최근의 핵심 사건(2026년 6월 재방한과 급락)을 통째로 놓쳤고</b>, "HBM은 내한 수혜가 아니다"·"전력주는 미국 발주 파생"·"6월 급락은 매크로가 주범" 같은, 결론을 바꾸는 구분들을 만들지 못했다. 그 구분들은 14개 관점의 충돌과 외부 모델 2종의 반박을 거쳐서야 나왔다.</p>
+    <p style="margin-top:1rem; font-size:.9rem; color:#9ca3af;">두 산출물 모두 투자 자문이 아니다.</p>
+  </div>
+
+  <p class="note">
+    방법론 메모 — 실험군 파이프라인: 키워드 확장 → 14개 관점 병렬 리서치(이벤트 팩트체크·HBM·후공정·PCB·전력·냉각·소버린AI·로보틱스·밸류에이션·회의론·아날로그·시간지평·센티먼트·글로벌맥락) → 반증 전담 검증 3건 → 밸류 갭 보강 1건(꼬리물기 수렴, dry 종료) → 172개 소스 통합 → HTML 작성(인용·차트) → 외부 LLM 교차검토(codex+grok) → 한국어 자연화 → 구조·인용·일관성 검증. 한계: 동적 주가/시총/PER은 2차 집계 의존(±오차), 실제 GPU 인도 수량·HBM4 확정 가격은 공개 데이터 부재로 미확정.
+  </p>
+
+</div>
+</body>
+</html>

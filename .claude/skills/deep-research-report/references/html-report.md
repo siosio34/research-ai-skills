@@ -16,8 +16,22 @@ the validator and the styling depend on them.
 | `comparison` | 비교 분석 | ≥1 comparison table on the axes from `05-synthesis.md`. Explain in prose what the table *means* — winners, trade-offs, when each option wins. Cells stay short; reasoning goes in prose. |
 | `risks` | 리스크와 기회 | Two-column card layout (template provides). Each risk/opportunity: severity/likelihood phrasing + citation. Skeptic-pass findings land here and in `analysis`. |
 | `conclusion` | 결론과 전망 | Direct answers to the brief's key questions (can be a Q→A list), what to watch next, what evidence would change the conclusion. For the stated `audience`: what should they *do*? |
-| `references` | 참고자료 | `<li id="src-S1">` per ledger source: linked title, type, published date, accessed date, reliability badge `<span class="tier tier-a">A</span>` (a/b/c/d). Order = ledger order. |
-| `methodology` | 방법론 (footer) | Auto-summary: run date, perspective count, sources consulted/kept, recency window, depth setting, limitation note. **Also state the council-review outcome** (`council: codex+gemini` or `council: skipped — no reviewer CLI`) and whether a Korean humanize pass ran — so the reader can tell which quality passes actually executed on this machine. |
+| `references` | 참고자료 | `<li id="src-S1">` per ledger source: linked title, type, published date, accessed date, reliability badge `<span class="tier tier-a">A</span>` (a/b/c/d). Order = ledger order. For a `type: video` source, show the **channel** and **upload date**, and flag auto-captions (e.g. `(자동자막)`) so the reader knows a quote may be approximate; manual=B, auto=C per the ledger. |
+| `methodology` | 방법론 (footer) | Auto-summary: run date, perspective count, sources consulted/kept, recency window, depth setting, limitation note. **Also state the council-review outcome** (`council: codex+gemini` or `council: skipped — no reviewer CLI`), the **gather-lane outcome** (`gather-lanes: claude+codex` or `gather-lanes: single-model (claude only)`), and whether a Korean humanize pass ran — so the reader can tell which quality passes actually executed on this machine. For catalog topics, note the entity-sweep coverage (entities screened vs shown). If video transcripts were pulled, note it (`video: N transcripts` or `video: none`). |
+
+## Entity master table (catalog topics)
+
+If Phase 0 flagged the topic as **catalog-shaped** ("X 수혜주", "alternatives to
+Y", "vendors for Z"), the report must include a **master table** that lists *every*
+meaningful entity the entity-sweep found — not just the few the angle sections
+discuss. Add it as its own `<section>` (e.g. `id="stocklist"`) with a TOC entry,
+typically right after `comparison`. Columns: entity, tier/rank, **connection
+strength** (the Phase 0 ladder: `직접근거/공시 · 실적연동 · 간접 · 테마`), one-line
+basis, source `[S#]`. Group rows by category with header rows. Mark theme-only
+rows plainly as caution, not picks. The angle sections explain "why"; the master
+table answers "what (all of it)". Cite each row to the ledger like any claim. *A
+real run had to bolt this on after the fact when a no-tool answer listed more
+tickers than the report — build it from the start.*
 
 ## Citation markup
 
@@ -37,7 +51,9 @@ the validator and the styling depend on them.
 ```
 
 Use for: single-source claims, tier C/D-only support, unresolved conflicts
-(state both sides), stale sources when recency matters. There is also
+(state both sides), stale sources when recency matters, and **`[fact]` claims
+resting only on a video transcript** (the speaker *said* it — cross-check before
+stating as fact; auto-caption quotes are doubly approximate). There is also
 `.callout.conflict` for head-to-head disagreements — use it at least once if
 the conflict table in the ledger is non-empty.
 
