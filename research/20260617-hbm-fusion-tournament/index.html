@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퓨전 설정 4종 블라인드 토너먼트 — HBM 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}
+.topic{color:#94a3b8;font-size:14px;margin-bottom:24px}
+.banner{background:linear-gradient(135deg,#065f46,#064e3b);border:1px solid #10b981;border-radius:14px;padding:20px 24px;margin-bottom:28px}
+.banner .big{font-size:20px;font-weight:700}
+.banner .sub2{color:#a7f3d0;font-size:14px;margin-top:6px}
+section{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:22px 24px;margin-bottom:22px}
+h2{font-size:18px;margin:0 0 16px;border-left:4px solid #38bdf8;padding-left:10px}
+.barrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.barlabel{width:210px;font-size:14px}
+.barlabel .sub{display:block;color:#94a3b8;font-size:11px}
+.bartrack{flex:1;background:#0f172a;border-radius:7px;height:30px;overflow:hidden}
+.barfill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#0f172a;font-weight:700;font-size:13px;border-radius:7px}
+.barwins{width:78px;text-align:right;font-size:13px;color:#cbd5e1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix td,.matrix th{text-align:center;padding:9px;border:1px solid #334155}
+.matrix .rowh{text-align:left;color:#cbd5e1;font-size:12px}
+.matrix .diag{color:#475569}
+.matrix .win{background:#064e3b;color:#6ee7b7;font-weight:700}
+.matrix .loss{background:#3f1d1d;color:#fca5a5}
+.matrix .tie{background:#374151;color:#cbd5e1}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.step{background:#0f172a;border-radius:10px;padding:16px;border:1px solid #334155}
+.step .d{font-size:24px;font-weight:800}
+.step .t{font-size:13px;color:#cbd5e1;margin-top:4px}
+.step .n{font-size:12px;color:#94a3b8;margin-top:8px}
+.jt td{padding:10px 8px;border-bottom:1px solid #28344a;vertical-align:top}
+.jt .pcell{white-space:nowrap;font-weight:700;color:#e2e8f0}
+.jt .jcell{color:#94a3b8}
+.jt .reason{font-size:12px;color:#cbd5e1;line-height:1.5}
+.wbadge{display:inline-block;padding:2px 8px;border-radius:6px;color:#0f172a;font-weight:700;font-size:11px;white-space:nowrap}
+.warn{background:#422006;border:1px solid #f59e0b}
+.warn h2{border-color:#f59e0b}
+.warn li{margin-bottom:8px}
+.links a{display:inline-block;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 14px;margin:4px 6px 4px 0;color:#7dd3fc;text-decoration:none;font-size:13px}
+.muted{color:#94a3b8;font-size:13px}
+code{background:#0f172a;padding:1px 6px;border-radius:4px;font-size:12px}
+</style></head>
+<body><div class="wrap">
+<h1>퓨전 설정 4종 블라인드 토너먼트</h1>
+<div class="topic">HBM4·고대역폭 메모리 시장 2026 · 6쌍 라운드로빈 × 3심사 = 18건 블라인드 판정 · 2026-06-17</div>
+
+<div class="banner">
+  <div class="big">🥇 챔피언: D 넓은수집 — 승점 8/9, 평균 90.6</div>
+  <div class="sub2">랭킹이 파이프라인 정교함과 정확히 단조: A(단일) &lt; B(+퓨전 +4.2) &lt; C(+다양성 +1.5) &lt; D(+넓은수집 +1.7). 장치를 쌓을수록 점수가 올랐다.</div>
+</div>
+
+<section>
+<h2>최종 순위 (평균점수 · 승점)</h2>
+<div class="barrow">
+      <div class="barlabel">🥇 <b>D_넓은수집</b><span class="sub">12관점 + 퓨전</span></div>
+      <div class="bartrack"><div class="barfill" style="width:100.0%;background:#34d399">90.6</div></div>
+      <div class="barwins">승점 8/9</div>
+    </div>
+<div class="barrow">
+      <div class="barlabel">🥈 <b>C_다양성</b><span class="sub">opus+sonnet+haiku+codex</span></div>
+      <div class="bartrack"><div class="barfill" style="width:98.1%;background:#a78bfa">88.9</div></div>
+      <div class="barwins">승점 6/9</div>
+    </div>
+<div class="barrow">
+      <div class="barlabel">🥉 <b>B_셀프퓨전</b><span class="sub">opus×3 퓨전</span></div>
+      <div class="bartrack"><div class="barfill" style="width:96.5%;background:#60a5fa">87.4</div></div>
+      <div class="barwins">승점 4/9</div>
+    </div>
+<div class="barrow">
+      <div class="barlabel">4 <b>A_단일패스</b><span class="sub">단일 합성 (OFF 기준)</span></div>
+      <div class="bartrack"><div class="barfill" style="width:91.8%;background:#94a3b8">83.2</div></div>
+      <div class="barwins">승점 0/9</div>
+    </div>
+</section>
+
+<section>
+<h2>각 단계가 더한 값 (변수 격리)</h2>
+<div class="steps">
+  <div class="step"><div class="d" style="color:#60a5fa">+4.2</div><div class="t">A→B · <b>퓨전 효과</b></div><div class="n">합성만 변경. 3–0 만장일치. 단일 단계 최대 기여 · 무료.</div></div>
+  <div class="step"><div class="d" style="color:#a78bfa">+1.5</div><div class="t">B→C · <b>모델 다양성</b></div><div class="n">opus×3에 sonnet·haiku·codex 추가. 2–1. 작지만 실재.</div></div>
+  <div class="step"><div class="d" style="color:#34d399">+1.7</div><div class="t">C→D · <b>수집 폭</b></div><div class="n">8→12관점(43→54주장). 2–1. 챔피언을 만든 직접 동인.</div></div>
+</div>
+<p class="muted">A→B 퓨전 효과(+4.2)는 이전 풀파이프라인 A/B의 +3.4와 같은 자릿수로 <b>독립 주제·독립 심사진에서 재현됨</b>.</p>
+</section>
+
+<section>
+<h2>헤드투헤드 (행 = 3심사 승–패)</h2>
+<table class="matrix"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td class="rowh">A 단일패스</td><td class="diag">—</td><td class="loss">0–3</td><td class="loss">0–3</td><td class="loss">0–3</td></tr><tr><td class="rowh">B 셀프퓨전</td><td class="win">3–0</td><td class="diag">—</td><td class="loss">1–2</td><td class="loss">0–3</td></tr><tr><td class="rowh">C 다양성</td><td class="win">3–0</td><td class="win">2–1</td><td class="diag">—</td><td class="loss">1–2</td></tr><tr><td class="rowh">D 넓은수집</td><td class="win">3–0</td><td class="win">3–0</td><td class="win">2–1</td><td class="diag">—</td></tr></table>
+<p class="muted">A는 전패(0승). D는 전 상대 우세(3-0, 3-0, 2-1) — 가장 깨끗한 챔피언 신호.</p>
+</section>
+
+<section class="warn">
+<h2>⚠ 정직한 교란 경고 — D 우승을 깎아 읽어야 하는 이유</h2>
+<ul>
+<li><b>D는 입력 증거가 더 많았다 (54 vs 43주장).</b> 포괄성·출처다양성 항목에서 유리할 수밖에 없음. D 우승의 절반은 "퓨전이 좋다"가 아니라 <b>"수집을 넓히면 좋다"</b>.</li>
+<li>여러 심사가 D를 칭찬하면서도 <b>"인접 합성노트(Vera Rubin DRAM)에 과의존, 독립성 낮음"</b>을 지적. D의 깊이 일부는 옆 리서치 재활용분 — 일반화엔 주의.</li>
+<li>C는 일부 심사에서 <b>"<code>c41</code>(신뢰도 2/5)을 자체 ≥4/5 채택 규칙을 어기고 최중요 베어신호로 격상"</b>한 일관성 결함을 지적받음 — 퓨전이 규율을 항상 지키진 못함.</li>
+</ul>
+</section>
+
+<section>
+<h2>판정</h2>
+<ol>
+<li><b>퓨전(합성)은 가장 확실한 ROI</b> — +4.2, 3–0 만장일치, 무료. 기본 ON 가치 분명.</li>
+<li><b>모델 다양성은 작은 보너스</b> — +1.5, 비만장일치. 무료 CLI 있으면 추가, 없으면 자기퓨전으로 충분.</li>
+<li><b>수집 폭이 사실 최대 레버</b> — 챔피언 D를 만든 건 퓨전 기교가 아니라 관점 8→12 확장(단, 입력량 교란 포함).</li>
+</ol>
+<p>→ 실전 권고: <b>자기퓨전 기본 ON(확실·무료) · 다양성 CLI 있으면 추가 · 진짜 품질은 합성 기교보다 수집 관점 수를 늘리는 데 토큰을 쓰는 게 더 남는다.</b></p>
+</section>
+
+<section>
+<h2>18건 블라인드 판정 전문</h2>
+<table class="jt">
+<tr style="color:#94a3b8;font-size:12px"><td>대진</td><td>심사</td><td>점수(X/Y)</td><td>승자</td><td>이유</td></tr>
+<tr>
+      <td class="pcell">A ↔ B</td>
+      <td class="jcell">opus</td>
+      <td>X=A <b>87</b> · Y=B <b>90</b></td>
+      <td><span class="wbadge" style="background:#60a5fa">B 셀프퓨전</span></td>
+      <td class="reason">두 보고서는 동일 원장에서 출발해 핵심 논지(완판·72% 마진은 정점 신호이지 안전마진 아님, [c41] CAPEX 축소를 자기반증 신호로 중시)와 인용 충실도가 거의 동등하게 높다. 다만 Y가 불확실성·모순 처리에서 더 엄밀한데, ≥4/5 기준으로 모순을 명시적으로 해소하거나 .uncertain으로 남기는 규율([c2]vs[c3] 충돌 해소, [c41]↔[c28]/[c43] 미해결 긴장 명시), 세대별 가격 역방향(HBM3E↑/HBM4↓)·마이크론 독립 상승 경로 같은 추가 통찰, 그리고 사별 비교표·모니터링 변수 정리가 분석 깊이와 가독성을 한 단계 끌어올린다. X도 우수하나 일부 수치를 더 단정적으로 제시하고 불확실성 계량 규율이 상대적으로 느슨해 근소하게 뒤진다.</td>
+    </tr>
+<tr>
+      <td class="pcell">B ↔ A</td>
+      <td class="jcell">sonnet</td>
+      <td>X=B <b>89</b> · Y=A <b>81</b></td>
+      <td><span class="wbadge" style="background:#60a5fa">B 셀프퓨전</span></td>
+      <td class="reason">보고서 X는 각 질문마다 [합의 답] → [주요 이견] → [이견 해소] → [신뢰도] 구조를 일관되게 유지하며, 출처 등급(2/5~4/5)을 근거로 한 명시적 판정 프로세스가 Y보다 훨씬 정교하다. 특히 `.uncertain` 항목 6개를 별도 섹션으로 집합 정리하고 동일 주체(SK) 행동과 IR 발언의 모순을 "미해결 긴장"으로 정직하게 남긴 불확실성 처리가 Y의 질별 신뢰도 언급보다 체계적이다. 보고서 Y는 별도 "종합 베어 케이스"와 하방 리스크 표를 추가해 가독성이 높지만, 인용 밀도·이견 해소 논거의 정밀도·출처 메타 분석 깊이에서 X에 미치지 못한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">A ↔ B</td>
+      <td class="jcell">haiku</td>
+      <td>X=A <b>89</b> · Y=B <b>94</b></td>
+      <td><span class="wbadge" style="background:#60a5fa">B 셀프퓨전</span></td>
+      <td class="reason">Y는 X와 동일한 근거 충실도를 유지하되, 메타 투명성("퓨전 효과" 방법론 공개)과 구조적 명확성(불확실성 6항목 독립 정리, 3사 비교표, 판정 피드백 명시적 통합)에서 우수하다. 특히 "미해결 긴장"(SK CAPEX 축소 vs 3년 공급부족 전망)을 명시적으로 분리해 독자가 논리적 모순을 추적 가능하게 함.</td>
+    </tr>
+<tr>
+      <td class="pcell">C ↔ A</td>
+      <td class="jcell">opus</td>
+      <td>X=C <b>88</b> · Y=A <b>85</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">두 보고서 모두 동일한 c1-c43 증거로 같은 8개 질문을 다루며 핵심 논지(정점≠해자, 완판≠가격, 멀티소싱 레버리지, 구매독점)와 핵심 모순(c41 CAPEX 축소 vs c5 완판, $700 이상치)을 정확히 같은 수준으로 포착해 막상막하다. 다만 X가 규칙 기반 판정 원장(J1-J6, ≥4/5 채택·평균금지)과 9개 항목 불확실성 레지스터, 원장 맹점(수요 2차 도함수·블렌디드 ASP 믹스) 보강에서 모순·불확실성 처리와 분석 깊이가 더 체계적으로 우세하다. Y는 출처별 신뢰도 표와 가독성에서 약간 앞서지만 판정 엄밀성에서 밀려 X를 근소 우위로 선정한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">A ↔ C</td>
+      <td class="jcell">sonnet</td>
+      <td>X=A <b>81</b> · Y=C <b>88</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">Y는 모순 해소 판정표(Adjudication Ledger)를 별도 섹션으로 구조화해 "어느 쪽이 더 잘 근거됐는가"를 투명하게 처리하고, 불확실성 레지스터를 9개 항목으로 명시해 분석의 한계를 X보다 훨씬 정밀하게 서술했다. 특히 블렌디드 ASP 믹스 상쇄, 마이크론 런레이트 vs 점유 갭, TAM 구성 모호성 같은 맹점을 각 질문 내 "불확실" 박스로 상향 표면화한 점이 분석 깊이에서 우위다. X도 동일한 논리 구조와 베어 케이스 종합을 갖추고 있어 수준이 높지만, 모순 항목별 판정 기준이 암묵적으로만 처리되고 불확실성 목록이 분산 서술에 그쳐 Y의 명시성·재현성에 미치지 못한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">C ↔ A</td>
+      <td class="jcell">haiku</td>
+      <td>X=C <b>88</b> · Y=A <b>80</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">보고서 X는 명시적 판정 규칙(≥4/5), 모순 해소 테이블, 불확실성 등록부를 통해 강세/약세 증거의 질적 우선순위를 일관성 있게 적용하며, SK CAPEX 축소와 공개 발언의 모순을 정직하게 드러낸다. Y는 양면성을 보여주나 증거 간 가중치 기준이 불명확하고 핵심 쟁점의 정량적 깊이가 낮다.</td>
+    </tr>
+<tr>
+      <td class="pcell">A ↔ D</td>
+      <td class="jcell">opus</td>
+      <td>X=A <b>85</b> · Y=D <b>91</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">두 보고서 모두 동일 주제의 강한 합성물로 "company-says vs company-does"(CAPEX 축소)·"ASP↑≠마진↑" 같은 핵심 통찰을 공유하나, Y가 더 깊고 근거가 단단하다. Y는 인접 Vera Rubin 합성노트(브로드컴 셀오프·서킷브레이커·capex 규율 아날로그)를 정확히 교차참조했고(실제 파일로 검증됨), 출처를 검증강도(5/5 JEDEC·공시 vs 3/5 점유율·시장규모)로 차등 하중하며, c1 자기참조 인용체인·c54 시장규모 자릿수 모순을 적발하고, 풀리지 않는 쟁점을 일관된 규칙으로 .uncertain 처리해 불확실성·모순 처리와 분석 깊이에서 앞선다. X는 더 간결·명료하고 인용이 직접 검증되나 방법론적 엄밀성과 출처 위계·교차도메인 통합에서 Y에 미치지 못한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">D ↔ A</td>
+      <td class="jcell">sonnet</td>
+      <td>X=D <b>89</b> · Y=A <b>77</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">X는 3개 독립 초안의 패널 합의 구조, 증거 신뢰도 계층화(JEDEC 5/5~시장추정 2/5), .uncertain 명시 규칙, 수치 평균 금지 방법론을 통해 분석 깊이와 불확실성 처리에서 명확한 우위를 보인다. 특히 범용 DRAM 급등과 HBM 우월 강세론의 내부 모순(Q4), c54 시장규모의 자릿수 오류 수량적 지적, "LTA 완판 = 회계적 결과" 구분 등 X만의 독창적 메커니즘 분석이 있다. Y는 SK CAPEX 축소([c41])의 행동 vs 발언 분리, 수요 다변화의 구매독점 심화 역설 등 날카로운 역발상 분석을 포함하나, 전반적 증거 계층화와 불확실성 처리의 체계성이 X에 미치지 못한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">A ↔ D</td>
+      <td class="jcell">haiku</td>
+      <td>X=A <b>84</b> · Y=D <b>95</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">Y는 신뢰도 위계를 명시적으로 선언하고 모순(범용 DRAM 급등 vs HBM 프리미염, 마진 선행 하락)을 정량화하며, 불확실성을 .uncertain으로 체계적으로 표기해 더 견고한 판단 구조를 제시한다. X는 강한 통찰(CAPEX 축소 신호)을 담되, 강세 증거의 "압도적 다수"에 묻혀 핵심 모순의 무게를 덜 명시적으로 처리한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">C ↔ B</td>
+      <td class="jcell">opus</td>
+      <td>X=C <b>90</b> · Y=B <b>87</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">두 보고서 모두 동일 증거 원장(c1–c43)에서 출발해 "정점 vs 진입 안전마진" 논지, 8개 질문 구조, 명시적 불확실성 처리가 거의 동형이며 분석 깊이와 출처 활용도 막상막하다. 다만 X는 별도의 판정 원장(J1–J6) 테이블에서 충돌 증거·신뢰도·판정 근거를 더 명료하게 체계화했고, 2차 도함수(성장 감속)·블렌디드 ASP 정량 미결·마이크론 런레이트 5%p 갭 등 맹점을 더 촘촘하게 표면화해 포괄성과 모순 처리에서 근소하게 앞선다. Y는 자기반증 구조 서술과 패널 메타정보가 깔끔하나, X가 동일한 근거를 더 검증 가능한 형태로 제시해 X를 소폭 우위로 본다.</td>
+    </tr>
+<tr>
+      <td class="pcell">B ↔ C</td>
+      <td class="jcell">sonnet</td>
+      <td>X=B <b>83</b> · Y=C <b>91</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">Y는 X와 동일한 증거 원장(c1~c43)을 공유하면서도 판정 원장(J1~J6)을 별도 표로 집약해 모순 해소 과정을 투명하게 공개하고, 불확실성 레지스터를 9개 항목으로 더 촘촘하게 명시(X는 6개)한다. 분석 깊이 면에서 Y는 수요 성장률 2차 도함수(+130%→+70% 감속이 사이클 후반 선행지표), "company-says vs company-does" 내부 상충 프레이밍, TSMC 캐파 병목의 역설적 공급 연장 효과, 죄수의 딜레마 CAPEX 구조 등 X에 없는 독립적 통찰을 추가로 제시한다. X는 패널 이견 서술이 풍부한 반면 마이크론 런레이트($8B)와 점유 전망(~20%)의 5%p 갭처럼 원장 내 교차검증 실패를 드러내지 않은 점에서 사실 충실도가 소폭 열위다.</td>
+    </tr>
+<tr>
+      <td class="pcell">C ↔ B</td>
+      <td class="jcell">haiku</td>
+      <td>X=C <b>92</b> · Y=B <b>98</b></td>
+      <td><span class="wbadge" style="background:#60a5fa">B 셀프퓨전</span></td>
+      <td class="reason">Y는 동일한 증거 기반(c1-c43)에서도 "왜 풀 수 없는가"의 메타 투명성이 우수하다. 퓨전 프로세스(패널3+판정1+종합1) 명시, Q별 이견 해소 로직 설명, 마이크론 독립 경로·HBM3E 세대별 가격 역방향을 본문에 통합했다. X는 불확실성을 등록만 하나 Y는 왜 해소 불가인지 설명한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">B ↔ D</td>
+      <td class="jcell">opus</td>
+      <td>X=B <b>82</b> · Y=D <b>90</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">두 보고서 모두 "완판·72% 마진=정점 신호"라는 핵심 판단과 수치평균 금지·.uncertain 명시 규율을 공유하며 인용이 실제 원장 파일과 정합한다. 다만 Y는 더 풍부한 원장(c1–c54, JEDEC 5/5 앵커 명시, 하이브리드 본딩 수율 비공개 신호 c27, profit-per-wafer 기반 범용DRAM↔HBM 프리미엄 역전 c18, '마진이 매출보다 먼저 꺾인다'는 비대칭 다운사이드)과 인접 DRAM 합성노트(Broadcom 셀오프·$1.3조·서킷브레이커·사이클 50~60%·capex 규율 +17% vs +50%, 실측 확인됨) 교차참조로 분석 깊이·출처 위계·모순 처리에서 한 단계 앞선다. X도 자기반증 원장 프레임과 가독성이 우수하나 Y가 동일 강점을 포괄하면서 추가 차별 통찰을 더 근거 있게 제시한다.</td>
+    </tr>
+<tr>
+      <td class="pcell">D ↔ B</td>
+      <td class="jcell">sonnet</td>
+      <td>X=D <b>89</b> · Y=B <b>85</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">X는 54개 증거 원장의 신뢰도 5단계 계층 검증, JEDEC 기술 사양·공시 실적이라는 고신뢰 앵커 분리, c54 시장규모 자릿수 의심 및 c1 자기참조 체인 식별 등 인식론적 엄격함에서 Y보다 우위이며, §0에서 구조적 강세 편향을 선제 고지하는 방식이 투자 리서치로서 더 신뢰 가능하다. 다만 Y도 SK CAPEX 축소를 "행동 > 말"로 차등 가중하는 예리한 모순 처리와 세대별 가격 역방향(HBM3E↑ vs HBM4↓) 식별에서 강점을 보이며, 두 보고서의 격차는 크지 않다.</td>
+    </tr>
+<tr>
+      <td class="pcell">B ↔ D</td>
+      <td class="jcell">haiku</td>
+      <td>X=B <b>79</b> · Y=D <b>93</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">보고서 Y는 동일한 증거 원장을 다루면서도 원장의 공백(NVIDIA 모놉소니, 수요파괴 트리거, 하이브리드 본딩 수율 비공개)을 주요 발견으로 식별하고, 메커니즘(마진이 매출보다 먼저 꺾일 수 있다)을 여러 질문에 걸쳐 일관되게 적용하며, 시간축을 명시적으로 분리함으로써 투자 판단의 엄격성과 정합성을 높였다. X는 강한 부등식(점유율↑≠마진↑)을 제시하나 질문별로 산재되고, 메타결론이 다소 약하다.</td>
+    </tr>
+<tr>
+      <td class="pcell">D ↔ C</td>
+      <td class="jcell">opus</td>
+      <td>X=D <b>90</b> · Y=C <b>88</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">두 보고서 모두 동일한 판정 규칙(수치 평균 금지·근거 4/5 이상일 때만 채택·미해결은 불확실 명시)을 충실히 적용한 매우 높은 수준의 리서치이며, 모순 처리와 분석 깊이는 거의 막상막하다. 다만 X는 더 넓은 증거 원장(c1–c54)과 인접 Vera Rubin DRAM 합성노트와의 교차참조가 실제 출처(서킷브레이커 -8.37%, 6/9 +612p 반등, SK CAPEX +17% vs 과거 +50% 규율 등)와 정확히 일치하고, c54 시장규모 추정의 자릿수 오류를 SK 단일분기 매출과 대조해 잡아내며 Q4의 'profit-per-wafer 역전' 같은 더 날카로운 내부모순을 제시해 사실 충실도·근거 위계·분석 깊이에서 근소하게 앞선다. Y는 J1–J6 판정 원장과 6개 명제, 가독성에서 더 깔끔하지만 증거 폭과 교차검증 깊이에서 약간 뒤진다.</td>
+    </tr>
+<tr>
+      <td class="pcell">C ↔ D</td>
+      <td class="jcell">sonnet</td>
+      <td>X=C <b>80</b> · Y=D <b>93</b></td>
+      <td><span class="wbadge" style="background:#34d399">D 넓은수집</span></td>
+      <td class="reason">Y는 54개 증거(+ 인접 합성노트 S1~S109)를 JEDEC 기술표준(5/5)·공시 실적(5/5)·추정(3/5 이하)으로 위계화하고, c54 자릿수 오류·c1 자기참조 체인처럼 X가 식별하지 못한 출처 품질 문제를 명시적으로 걸러낸 점에서 인용 충실도와 출처 다양성이 뚜렷이 앞선다. 분석 깊이 면에서도 "CAPEX 증가 ≠ 비트 공급 증가", 범용 DRAM 급등의 수요파괴 메커니즘, NVIDIA BOM 절반이라는 정량 근거로 뒷받침한 모놉소니 논거, "마진이 매출보다 먼저 꺾인다"는 비대칭 다운사이드 명제 등이 메커니즘 수준까지 분해되어 X의 교차 명제보다 한 단계 정교하다. X는 c41(신뢰도 2/5)을 자체 기준(≥4/5만 채택) 위반에 가깝게 "가장 무거운 베어 신호"로 격상한 일관성 결함이 있는 반면, Y는 인식론적 전제를 서두에 명시해 편향 제어 의도를 투명하게 드러내고 불확실성 처리의 자기일관성을 유지했다.</td>
+    </tr>
+<tr>
+      <td class="pcell">D ↔ C</td>
+      <td class="jcell">haiku</td>
+      <td>X=D <b>85</b> · Y=C <b>95</b></td>
+      <td><span class="wbadge" style="background:#a78bfa">C 다양성</span></td>
+      <td class="reason">Y가 상충하는 증거의 판정 테이블(J1-J6)을 통해 논리 투명성을 확보하고, 9개 항목의 불확실성 레지스터로 체계적 검증을 수행했습니다. X의 심층 메커니즘 분석은 강하나 초안 간 판정 과정이 불명확하고, 인접 합성노트에 과도하게 의존하여 독립성이 낮습니다. 신뢰도 기반 증거 판정과 구조적 일관성에서 Y가 우수합니다.</td>
+    </tr>
+</table>
+</section>
+
+<section class="links">
+<h2>산출물</h2>
+<a href="reports/A_단일패스.md">A 단일패스.md</a>
+<a href="reports/B_셀프퓨전.md">B 셀프퓨전.md</a>
+<a href="reports/C_다양성.md">C 다양성.md</a>
+<a href="reports/D_넓은수집.md">D 넓은수집.md</a>
+<a href="tournament-result.json">tournament-result.json</a>
+<a href="EVAL-SUMMARY.md">EVAL-SUMMARY.md</a>
+</section>
+
+</div></body></html>

@@ -1,0 +1,109 @@
+S1	P1-1,P2-9	B	https://www.techpowerup.com/346983/nvidia-lowers-hbm4-specs-for-vera-rubin-vr200-as-memory-suppliers-miss-22-tb-s-target
+S2	P1-2	A	https://developer.nvidia.com/blog/nvidia-vera-cpu-delivers-high-performance-bandwidth-and-efficiency-for-ai-factories/
+S3	P1-3,P2-1	B	https://newsletter.semianalysis.com/p/vera-rubin-extreme-co-design-an-evolution
+S4	P1-4,P2-6,P3-1,P7-3,SK-12	C	https://www.kucoin.com/news/flash/nvidia-rubin-socamm-memory-cut-sparks-market-panic-but-is-it-misinterpreted
+S5	P1-5,P10-5,P2-3,P3-8,P6-3,P8-8	C	https://damnang2.substack.com/p/vera-rubins-dram-cut-in-half-is-the
+S6	P1-6	B	https://www.barchart.com/story/news/780922/micron-in-high-volume-production-of-hbm4-designed-for-nvidia-vera-rubin-pcie-gen6-ssd-and-socamm2
+S7	P1-7	B	https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date
+S8	P1-8	B	https://www.techradar.com/pro/micron-launched-a-256gb-socamm2-memory-module-using-64-32gb-lpddr5x-chips...
+S9	P1-9	A	https://news.skhynix.com/mass-production-socamm2-192gb/
+S10	P1-10	C	https://blog.barrack.ai/nvidia-rubin-specs-architecture-2026/
+S11	P1-11	B	https://www.koreaherald.com/article/10721149
+S12	P1-12,P6-5	B	https://www.trendforce.com/news/2026/04/20/news-sk-hynix-starts-mass-production-of-192gb-socamm2-tapping-1c-dram-and-nvidia-rubin-optimization/
+S13	P10-1,P2-2,P7-12	C	https://www.techflowpost.com/en-US/article/31919
+S14	P10-2,P4-2	B	https://www.tradingkey.com/analysis/stocks/us-stocks/261953248-...
+S15	P10-3	B	https://infotechlead.com/.../nvidia-cuts-vera-rubin-socamm-...-96467
+S16	P10-4,SK-3	C	https://news.futunn.com/en/post/74252402/...
+S17	P10-6	C	https://www.nextpcb.com/blog/nvidia-gb200-nvl72-architecture
+S18	P10-7,P4-6,SK-8	A	https://www.trendforce.com/presscenter/news/20260202-12911.html
+S19	P10-8	A	https://www.trendforce.com/news/2026/04/23/news-sk-hynix-reports-5x-1q26-profit-...
+S20	P10-9	B	https://www.astutegroup.com/.../sk-hynix-holds-62-of-hbm-...
+S21	P10-10	A	https://www.trendforce.com/presscenter/news/20260602-13074.html
+S22	P10-11,P2-7,P4-3,SK-2,VD-1	B	https://www.ebn.co.kr/news/articleView.html?idxno=1711434
+S23	P11-1		https://stocktwits.com/news-articles/markets/equity/mu-sndk-wdc-memory-stocks-dip-as-broadcom-s-forecast-dampens-ai-sentiment-retail-turns-buyer/cZ0F5FMRezK
+S24	P11-2,P3-2		https://stocktwits.com/news-articles/markets/equity/broadcom-linked-ai-selloff-hits-samsung-sk-hynix-stocks-in-korea-dram-eyes-second-day-in-red/cZ0FaP6RezA
+S25	P11-3		https://intellectia.ai/blog/semiconductor-stocks-rebound-june-2026
+S26	P11-4		https://www.tikr.com/blog/micron-stock-has-fallen-over-20-from-its-peak-heres-where-it-may-go-in-2026
+S27	P11-5		https://seekingalpha.com/article/4880108-micron-vera-rubin-hbm4-fears-mask-a-bullish-earnings-setup
+S28	P11-6		https://imnews.imbc.com/replay/2026/nwdesk/article/6820769_37004.html
+S29	P11-7		https://alphabiz.co.kr/news/view/1065589851381481
+S30	P11-8,P11-12		https://domino.is/community/gain-loss-community/131354450
+S31	P11-9,P3-7		https://imnews.imbc.com/replay/2026/nwdesk/article/6828934_37004.html
+S32	P11-10		https://invezz.com/news/2026/06/11/micron-stock-plunges-12-in-a-week-why-investors-are-booking-profits/
+S33	P12-1,P8-1	B	https://www.uncoveralpha.com/p/every-memory-cycle-ends-the-same
+S34	P12-2	B	https://www.chiplog.io/p/dram-was-the-worst-business-in-chips
+S35	P12-3	B	https://investwithbjorn.substack.com/p/the-memory-cycle-has-a-clock-heres
+S36	P12-4,P8-17	B	https://www.cnbc.com/2026/05/25/memory-stocks-cyclical-boom-bust-samsung-sk-hynix.html
+S37	P12-5	B	https://www.techpowerup.com/344063/sk-hynix-forecasts-tight-memory-supply-lasting-through-2028
+S38	P12-6	B	https://www.koreaherald.com/article/10409988
+S39	P12-7	B	https://www.trendforce.com/news/2024/07/04/news-samsungs-hbm3e-reportedly-passed-nvidias-certification...
+S40	P12-8	B	https://www.tomshardware.com/tech-industry/memory-will-consume-30-percent-of-hyperscaler-spending-this-year
+S41	P12-9	B	https://www.trendforce.com/news/2025/10/01/news-nvidias-socamm2-orders-likely-evenly-split-among-memory-makers-in-2026
+S42	P2-4,P6-1,P8-7	B	https://www.thelec.net/news/articleView.html?idxno=11173
+S43	P2-5	B	https://news.futunn.com/en/post/74161270/nvidia-slashes-memory-configuration-for-next-generation-racks-triggering-a
+S44	P2-8,P4-4	B	https://marketin.edaily.co.kr/News/ReadE?newsId=03857286645478768
+S45	P2-10	A	https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-ceo-confirms-vera-rubin-nvl72-is-now-in-production-jensen-huang-uses-ces-keynote-to-announce-the-milestone
+S46	P2-11	A	https://siliconangle.com/2026/06/01/five-thoughts-nvidia-ceo-jensen-huangs-gtc-taipei-2026-keynote/
+S47	P3-3		https://intellectia.ai/blog/semiconductor-stocks-selloff-june-2026
+S48	P3-4		https://247wallst.com/investing/2026/06/04/micron-drops-7-as-broadcoms-disappointing-ai-outlook-triggers-a-semiconductor-selloff/
+S49	P3-5		https://finance.yahoo.com/markets/stocks/articles/why-did-micron-stock-fall-113631895.html
+S50	P3-6		https://www.ytn.co.kr/_ln/0102_202606071829074919
+S51	P3-9		https://v.daum.net/v/20260519150702583
+S52	P4-1	B	https://news.futunn.com/en/post/74271603/
+S53	P4-5	A	https://www.trendforce.com/presscenter/news/20260331-12995.html
+S54	P4-7,P8-14	A	https://www.trendforce.com/news/2026/03/23/news-while-ddr5-margins-reportedly-surpass-hbm-...
+S55	P4-8	B	https://v.daum.net/v/20260423094604907
+S56	P4-9	B	https://www.techspot.com/news/110058-...
+S57	P4-10	B	https://www.tomshardware.com/pc-components/dram/dram-and-nand-contract-prices-to-climb-again-in-q2
+S58	P4-11	A	https://www.trendforce.com/presscenter/news/20260105-12860.html
+S59	P4-12	B	https://www.theguru.co.kr/news/article.html?no=102903
+S60	P4-13	C	http://m.g-enews.com/view.php?ud=202603300627596303...
+S61	P5-1		https://www.trendforce.com/news/2025/11/13/news-hbm4e-seen-hitting-40-of-2027-market-samsung-sk-hynix-reportedly-aim-for-1h26-completion/
+S62	P5-2		https://www.digitimes.com/news/a20251226PD223/samsung-sk-hynix-production-hbm4-2026.html
+S63	P5-3		https://www.servethehome.com/nvidia-launches-next-generation-rubin-ai-compute-platform-at-ces-2026/
+S64	P5-4		https://www.trendforce.com/presscenter/news/20260408-13003.html
+S65	P5-5		https://infotechlead.com/artificial-intelligence/nvidia-cuts-vera-rubin-socamm-memory-capacity-as-lpddr5x-supply-shortage-intensifies-96467
+S66	P5-6		https://www.trendforce.com/news/2025/12/18/news-socamm2-war-heats-up-samsung-reportedly-delivers-samples-to-nvidia-ramping-early-2026/
+S67	P5-7		https://www.digitimes.com/news/a20260518PD236/nvidia-rubin-lpddr-2027.html
+S68	P5-8		https://news.skhynix.com/2026-market-outlook-focus-on-the-hbm-led-memory-supercycle/
+S69	P5-9		https://www.trendforce.com/news/2025/09/30/news-record-low-memory-stock-could-signal-supercycle-ahead-likely-peaking-by-2027/
+S70	P5-10		https://www.trendforce.com/news/2025/12/26/news-ai-reportedly-to-consume-20-of-global-dram-wafer-capacity-in-2026-hbm-gddr7-lead-demand/
+S71	P5-12		https://www.trendforce.com/presscenter/news/20251030-12762.html
+S72	P6-2	B	https://kr.investing.com/news/stock-market-news/article-1974421
+S73	P6-4	A	https://kr.investing.com/news/stock-market-news/article-1943201
+S74	P6-6	A	https://www.trendforce.com/news/2026/04/08/news-samsung-reportedly-solves-socamm2-warpage-issues-potentially-gains-edge-over-micron-sk-hynix-in-mass-production-timeline/
+S75	P6-7	B	https://www.g-enews.com/article/Global-Biz/2026/05/202605051248019123fbbec65dfb_1
+S76	P6-8	B	https://news.bizwatch.co.kr/article/market/2026/05/07/0003
+S77	P6-9	A	https://www.trendforce.com/news/2026/03/04/news-socamm-war-heats-up-micron-ships-256gb-socamm2-samples-topping-industry-capacity/
+S78	P6-10	B	https://www.sisajournal-e.com/news/articleView.html?idxno=418878
+S79	P6-12	B	https://news.skhynix.co.kr/2026-market-outlook/
+S80	P7-1	A	https://investors.micron.com/news-releases/news-release-details/micron-high-volume-production-hbm4-designed-nvidia-vera-rubin
+S81	P7-2,P8-9	C	https://www.kucoin.com/news/flash/nvidia-rubin-socamm-memory-cut-sparks-market-panic-and-mu-drop
+S82	P7-4	B	https://www.techtimes.com/articles/317539/20260602/nvidia-vera-rubin-enters-full-production-samsung-sk-hynix-micron-named-hbm4-suppliers.htm
+S83	P7-5	A	https://www.trendforce.com/news/2026/02/09/news-samsung-hbm4-reportedly-to-ship-first-after-lunar-new-year-initial-share-projected-at-mid-20/
+S84	P7-6	B	https://wccftech.com/the-memory-industry-is-at-a-turning-point-with-hbm4/
+S85	P7-7	B	https://www.digitimes.com/news/a20260317VL219/2026-gtc-samsung-hbm-micron.html
+S86	P7-8	B	https://www.bitget.com/news/detail/12560605279069
+S87	P7-9	C	https://www.tradingkey.com/analysis/stocks/us-stocks/261930650-micron-mu-hbm-ai-datacenter-...
+S88	P7-10	B	https://www.fool.com/investing/2026/06/05/why-micron-stock-is-sinking-today/
+S89	P7-11	C	https://www.tradingkey.com/analysis/stocks/us-stocks/261950131-nvidia-nvda-sndk-sandisk-mu-micron-socamm-rubin-nvl72-hbm4-tradingkey
+S90	P8-2	B	https://www.streetinsider.com/Analyst+Comments/...
+S91	P8-3	B	https://www.g-enews.com/article/Global-Biz/2026/03/202603170648419153fbbec65dfb_1
+S92	P8-4	C	https://v.daum.net/v/20260527065137535
+S93	P8-5	A	https://www.trendforce.com/news/2026/06/05/news-sk-hynix-reportedly-to-double-dram-capacity-to-1m-monthly-wafers-by-2030-speeds-yongin-expansion/
+S94	P8-6	C	https://www.epnc.co.kr/news/articleView.html?idxno=401451
+S95	P8-10	B	https://www.cnbc.com/2025/11/11/big-short-investor-michael-burry-accuses-ai-hyperscalers-of-artificially-boosting-earnings.html
+S96	P8-11	C	https://accuristech.com/blog/ai-data-center-electronic-component-supply/
+S97	P8-12	C	https://www.futuriom.com/articles/news/ctp-is-hyperscaler-ai-spending-sustainable/2026/04
+S98	P8-13	B	https://www.astutegroup.com/news/general/sk-hynix-holds-62-of-hbm-micron-overtakes-samsung-2026-battle-pivots-to-hbm4/
+S99	P8-15	C	https://www.sedaily.com/NewsView/22STRT67DS
+S100	P8-16	C	https://www.tradingkey.com/analysis/stocks/us-stocks/261731973-...
+S101	P8-18	B	https://www.theedgesingapore.com/capital/semiconductor/boom-or-bust-analysts-have-wildly-different-views-south-korean-chip-players-sk
+S102	SK-1,VD-2	C	https://www.clien.net/service/board/cm_stock/19203277
+S103	SK-4	B	https://www.fool.com/coverage/stock-market-today/2026/06/04/...
+S104	SK-5	B	https://biz.heraldcorp.com/article/10735991
+S105	SK-6	B	https://www.techpowerup.com/346983/nvidia-lowers-hbm4-specs-for-vera-rubin-vr200-...
+S106	SK-7	B	https://eu.36kr.com/en/p/3495776917642113
+S107	SK-9	C	https://sourceability.com/post/dram-prices-surge-amid-ai-driven-shortage
+S108	SK-10	B	https://v.daum.net/v/20260424110149402
+S109	SK-11	A	https://www.trendforce.com/news/2025/12/24/news-samsung-sk-hynix-reportedly-plan-20-hbm3e-price-hike-...

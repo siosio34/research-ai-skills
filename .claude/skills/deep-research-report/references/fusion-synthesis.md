@@ -99,15 +99,28 @@ one panelist:
 The synthesizer is Claude (you) — keeping the final synthesis in-context preserves the
 file-persistence and citation-fidelity guarantees the rest of the skill depends on.
 
-**Readability guard (from the A/B eval).** A blind 5-judge pairwise test (claude×3 +
-codex + grok) on a real run scored the fused report **+8.6 over the single-pass baseline
-(88.8 vs 80.2), 5/5 unanimous** — the gain concentrated in *analytical depth*,
-*uncertainty/contradiction handling*, and *citation fidelity* (exactly where structured
-cross-pass diffing helps), while the **only** dimension where the baseline ever edged
-ahead was *structure/readability*: the fused draft got heavier (extra tables/callouts,
-drifting section numbers like `04/04b`). So when grafting the judge's contradiction-
-tracking layer, **fold it into body prose rather than spawning new tables/callouts, and
-keep section numbering continuous.** Depth is the goal; don't pay for it in legibility.
+**What the A/B evals actually showed (honest effect size + a guard that failed).**
+Three blind 5-judge pairwise tests (claude×3 + codex + grok, labels randomized):
+- *Synthesis-only* (no skeptic in the loop): fused **+8.6, 5/5** — but this **overstates**
+  fusion's value, because it credits fusion for work the full pipeline already does.
+- *Full pipeline* (Phase 2 skeptic shared by both arms, only synthesis varied): fused
+  **+3.4, 4/5** — the marginal gain **roughly halved** once the existing adversarial pass
+  was present. That overlap is real; don't sell fusion as +8.6 inside the full pipeline.
+  Length bias was **ruled out**: the fused report was *shorter* (2,369 vs 2,611 words) and
+  still won, so the gain is content, not verbosity.
+- The gain concentrates in *uncertainty/contradiction handling*, *depth*, and
+  *comprehensiveness*; the **one** dimension fusion consistently *loses* is
+  *structure/readability* (~−0.8 on a 10-pt scale, every run).
+- A follow-up tried to recover that readability with a prose-rewrite guard (fold
+  contradiction-tracking into prose, no extra tables/callouts, continuous numbering).
+  **It did not work** — readability stayed −0.8 after the rewrite. The penalty appears
+  **intrinsic** to fusion's denser argument + higher number-density, not a fixable
+  formatting artifact. Treat it as a **small accepted cost** for the depth gain, not a bug.
+
+Still: prefer body prose over new tables/callouts and keep section numbering continuous —
+good practice, just don't expect it to erase the readability gap. Net: fusion is a
+**modest, real net positive inside the full pipeline** (worth keeping since it's free),
+not a large one — calibrate claims accordingly.
 
 ## A/B logging (so the gain is auditable, not assumed)
 
